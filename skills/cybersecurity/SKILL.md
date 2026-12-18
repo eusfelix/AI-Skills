@@ -1,6 +1,6 @@
 ---
 name: cybersecurity
-description: "Triage defensive security alerts, investigate incidents and review hardening using authorized logs. Use cve-research for published vulnerability and patch applicability questions."
+description: "Use for defensive incident triage and hardening. Investigate a suspicious login, account compromise or unexplained security alert using authorized logs. „Avem o alertă de securitate după o conectare suspectă.” For published vulnerability impact and fixed versions use cve-research."
 ---
 
 # Defensive cybersecurity

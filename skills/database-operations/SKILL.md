@@ -1,6 +1,6 @@
 ---
 name: database-operations
-description: "Diagnose SQL latency, lock contention, replication lag, capacity and production schema migrations for PostgreSQL, MySQL or MariaDB."
+description: "Diagnose slow SQL queries, lock contention, replication lag, capacity or failed schema changes on PostgreSQL, MySQL and MariaDB. Plan live migrations and backfills. „Baza de date are interogări lente și blocaje.” For application logic and API bugs use software-engineering."
 ---
 
 # Database operations

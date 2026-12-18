@@ -1,6 +1,6 @@
 ---
 name: business-analysis
-description: "Compare offers, costs, unit economics and operational metrics. Use for quantitative decisions, sensitivity analysis and break-even calculations."
+description: "Compare supplier offers, costs, margins, cash impact and unit economics. Calculate break-even and test how assumptions change the decision. „Care ofertă e mai rentabilă dacă includem costurile lunare?” For choosing a target market use business-strategy. Skip simple arithmetic."
 ---
 
 # Business analysis

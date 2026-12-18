@@ -1,6 +1,6 @@
 ---
 name: whmcs
-description: "Operate WHMCS billing and hosting automation, provisioning modules, cron tasks, module queue, payments, domains, upgrades, API and hooks. Use cpanel-whm for the hosting server."
+description: "Use when a WHMCS order is paid but hosting provisioning fails, the module queue times out or cron misses a renewal. Inspect invoices, payments, domains, upgrades, API hooks and modules. „Factura e plătită dar contul de găzduire nu s-a creat.” Pair with cpanel-whm for the target server or billing-automation for cross-provider reconciliation."
 ---
 
 # WHMCS operations and development

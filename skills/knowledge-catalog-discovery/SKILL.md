@@ -1,6 +1,6 @@
 ---
 name: knowledge-catalog-discovery
-description: "Locate Google Cloud Dataplex assets, aspects, ownership, schema and relationships through read-only metadata discovery."
+description: "Find the owner, schema, aspects and relationships of a dataset or table in Google Cloud Dataplex using read-only metadata. „Cine deține tabelul din catalogul de date?” Check project and region when results are empty. Skip web research and agent skill catalogs."
 ---
 
 # Knowledge Catalog discovery

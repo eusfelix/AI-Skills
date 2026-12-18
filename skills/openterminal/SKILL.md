@@ -1,6 +1,6 @@
 ---
 name: openterminal
-description: "Execute bounded local Linux jobs in task-owned Docker containers with OpenTerminal, export files and verify cleanup. Use actual endpoints for host diagnostics."
+description: "Use OpenTerminal to run a bounded local task in a disposable Linux sandbox with Docker, convert a file, export results and verify cleanup. „Rulează un script într-un mediu temporar izolat.” For a real host problem check that host. A temporary container cannot diagnose its live state."
 ---
 
 # OpenTerminal in local Docker

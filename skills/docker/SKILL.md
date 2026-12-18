@@ -1,6 +1,6 @@
 ---
 name: docker
-description: "Build and debug Dockerfiles, images, BuildKit, Buildx and registries. Diagnose Docker Engine, Desktop, disk pressure, networks, volumes and standalone container failures. Use docker-compose for service stacks."
+description: "Use for a standalone container that fails to start, an old image after a build or a full Docker disk. Debug Dockerfiles, BuildKit, Buildx, registries, Engine, Desktop, volumes and networks. „Nu mai pornește un container după ce am schimbat imaginea.” For multi-service stacks use docker-compose. For runner setup use forgejo-actions."
 ---
 
 # Docker Engine and image engineering

@@ -1,6 +1,6 @@
 ---
 name: backup-recovery
-description: "Assess backup coverage, restore points, disaster recovery, RPO/RTO and isolated restore drills across applications and storage. Use proxmox for PBS-specific procedures."
+description: "Use after data loss or corruption, or to prove a backup can restore files, uploads, orders and databases together. Choose a recovery point, test an isolated restore and check RPO/RTO. „Am șters fișiere. Cum fac o restaurare din backup?” Pair with proxmox for PBS datastore and restore procedures."
 ---
 
 # Backup and disaster recovery

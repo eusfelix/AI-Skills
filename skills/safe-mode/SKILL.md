@@ -1,6 +1,6 @@
 ---
 name: safe-mode
-description: "Choose Safe Mode or Automatic Mode for consequential actions. Reuse the user's session preference and scoped authorizations across skills."
+description: "Use alongside the domain skill for consequential actions or a request to choose Safe Mode or Automatic Mode. Respect the session preference, existing scoped approvals and runtime limits. „Nu vreau safe mode” means work in Automatic Mode. „Lucrează automat în sesiunea asta” does not expand permissions. Skip routine explanations."
 ---
 
 # Safe mode

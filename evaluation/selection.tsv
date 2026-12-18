@@ -1,0 +1,101 @@
+language	expected	prompt
+en	ai-gateway	The model alias works in LiteLLM but the IDE says model not found.
+ro	ai-gateway	Modelul nu apare în client după ce am creat un alias în gateway.
+en	ansible	Roll out a configuration using a playbook and inventory in batches.
+ro	ansible	Vreau aceeași configurație pe 30 de servere Linux, în loturi.
+en	backup-recovery	How do we prove a restore includes both uploads and orders after data loss?
+ro	backup-recovery	Am șters fișiere din greșeală. Cum fac o restaurare din backup?
+en	billing-automation	Two payment callbacks for one subscription created duplicate invoices.
+ro	billing-automation	Clientul a fost taxat de două ori la reînnoire.
+en	business-analysis	Compare supplier offers and calculate the break-even point.
+ro	business-analysis	Care ofertă e mai rentabilă dacă includem și costurile lunare?
+en	business-management	Assign owners and shifts to reduce our support backlog.
+ro	business-management	Cum organizăm echipa de suport ca să scadă numărul de tichete?
+en	business-strategy	Which target market and pricing model should we choose for a new service?
+ro	business-strategy	Căror clienți să le vindem un serviciu nou și la ce preț?
+en	cpanel-whm	A reseller cannot transfer an account between WHM servers.
+ro	cpanel-whm	Nu se emite certificatul AutoSSL pentru un domeniu în cPanel.
+en	cve-research	Does the vendor backport fix this CVE in our package version?
+ro	cve-research	Ce versiuni sunt afectate de vulnerabilitatea publicată și ce patch există?
+en	cybersecurity	Triage a suspicious login and check our incident logs for account compromise.
+ro	cybersecurity	Avem o alertă de securitate după o conectare suspectă.
+en	database-operations	PostgreSQL queries are slow and replication lag is rising.
+ro	database-operations	Baza de date are interogări lente și blocaje.
+en	deep-research	Compare conflicting sources and verify the claims with primary evidence.
+ro	deep-research	Verifică afirmațiile din articol și dă-mi surse oficiale.
+en	docker	Buildx succeeded but Docker Desktop still runs the old image.
+ro	docker	Nu mai pornește un container după ce am schimbat imaginea.
+en	docker-compose	The compose.yaml override created an empty volume for the database.
+ro	docker-compose	Nu comunica serviciile din compose intre ele dupa restart.
+en	forgejo-actions	The CI runner cannot find Python 3.12 in the setup step.
+ro	forgejo-actions	Runnerul din Docker nu găsește Python și jobul rămâne blocat.
+en	git-forgejo	Resolve a Git merge conflict and check the push mirror.
+ro	git-forgejo	De ce nu se sincronizează repository-ul din Forgejo pe GitHub?
+en	home-assistant	Zigbee motion events arrive but the light automation never runs.
+ro	home-assistant	În HA lumina merge manual dar nu se mai aprinde când intru.
+en	knowledge-catalog-discovery	Find the owner and schema of a dataset in Google Cloud Dataplex.
+ro	knowledge-catalog-discovery	Cine deține tabelul din catalogul de date Google Cloud?
+en	linux	Investigate a kernel panic during boot and check the storage layers.
+ro	linux	Serverul Linux nu mai pornește după actualizarea de kernel.
+en	linux-sysadmin	Check disk space and the status of a systemd service on one host.
+ro	linux-sysadmin	Verifica spatiul liber si serviciile oprite pe un server Linux.
+en	mail-server-management	Outgoing messages are bouncing and Postfix has a growing queue.
+ro	mail-server-management	Mailurile firmei ajung în spam la Gmail și unele nu pleacă.
+en	mathematics	Prove the identity and justify the domain of the equation.
+ro	mathematics	Rezolvă ecuația și verifică soluțiile reale.
+en	mikrotik	Plan RouterOS bridge VLAN filtering without losing WinBox access.
+ro	mikrotik	Pe MikroTik nu merge comutarea pe conexiunea de rezervă.
+en	network-diagnostics	Clients see packet loss over VPN and HTTPS timeouts only on IPv6.
+ro	network-diagnostics	Pe un VLAN se pierd pachete după o schimbare.
+en	network-engineering	Design a subnet plan with VLAN segmentation and redundant routing.
+ro	network-engineering	Cum separăm rețeaua de oaspeți de birouri și alocăm subrețele?
+en	openterminal	Use a disposable local Linux sandbox to convert a file and export it.
+ro	openterminal	Rulează un script într-un mediu temporar izolat și exportă rezultatul.
+en	proxmox	Will the PVE cluster keep quorum during a node migration?
+ro	proxmox	De ce merge greu restaurarea din PBS pe un nod Proxmox?
+en	romanian-language	Rewrite this email in polite Romanian and restore diacritics.
+ro	romanian-language	Rescrie politicos emailul în care explicăm că mesajele ajung în spam.
+en	safe-mode	Switch from safe mode to automatic mode for this session.
+ro	safe-mode	Nu vreau safe mode, lucrează automat în sesiunea asta.
+en	server-management	Plan rolling maintenance across hosts with capacity for one outage.
+ro	server-management	Cum facem mentenanță pe rând fără întreruperi între servere?
+en	skill-creator	Improve skill descriptions and test which workflow the agent selects.
+ro	skill-creator	Vreau un skill nou pentru OpenCode și teste de selecție.
+en	software-engineering	Fix a regression in the API code and add unit tests.
+ro	software-engineering	Am un bug în codul aplicației după refactorizare.
+en	troubleshooting	Isolate an intermittent failure across several components with no clear cause.
+ro	troubleshooting	Uneori pică tot și nu știm de unde să începem diagnosticul.
+en	web-design	Redesign the landing page layout for mobile accessibility.
+ro	web-design	Pe telefon se suprapun butoanele și meniul arată rău.
+en	web-hosting	Diagnose a 502 from Nginx after a PHP-FPM upgrade.
+ro	web-hosting	Site-ul dă eroare 504 după ce am schimbat proxy-ul.
+en	whmcs	WHMCS module queue shows a provisioning timeout after an order.
+ro	whmcs	Factura e plătită în WHMCS dar contul de găzduire nu s-a creat.
+en	windows-management	Group Policy blocks RDP on Windows Server after sign-in.
+ro	windows-management	Nu mai merge accesul la foldere partajate pe Windows 11.
+ro	mail-server-management+cpanel-whm	În WHM verifică setările Exim din cPanel și de ce mailurile ajung în spam.
+en	git-forgejo+forgejo-actions	Fix the Git push mirror and debug the Forgejo Actions runner labels.
+ro	proxmox+backup-recovery	Planifică migrarea unui nod Proxmox și o probă de restaurare din backup după pierdere de date.
+en	web-design+web-hosting	Redesign the mobile layout and investigate an Nginx 502 from PHP-FPM.
+ro	billing-automation|whmcs	Plata e confirmată, dar clientul nu are serviciul de găzduire activ.
+en	linux|linux-sysadmin	A Linux host has disk errors. Where do I start?
+en	-	Write a birthday poem about a lighthouse.
+ro	-	Ce facem de mâncare azi?
+ro	-	Cât face 17 ori 23?
+en	-	Explain the word container in ordinary English.
+ro	web-hosting	Site-ul firmei afișează 502 după mutarea pe Nginx.
+ro	web-design	Fă formularul mai ușor de completat de pe mobil.
+ro	proxmox	La restaurare PBS, IOPS pe ZFS e foarte mic.
+ro	skill-creator	Ce skill facem ca să îl aleagă automat Codex?
+ro	mail-server-management+romanian-language	De ce mailurile din magazin ajung la junk, cum explic politicos clientului?
+ro	-	Fă un cântec despre un container roșu.
+en	web-design	Design a backup dashboard with a responsive layout.
+en	backup-recovery	The dashboard says backup succeeded. Can we restore orders after data loss?
+en	romanian-language	Rewrite the email in Romanian to explain why it went to spam.
+en	mail-server-management	Diagnose spam placement and sender reputation for outgoing email.
+ro	docker	Am schimbat imaginea Docker și nu mai pornește un singur container.
+ro	docker-compose	După modificări în compose.yaml serviciile nu mai comunică între ele.
+en	linux-sysadmin	On one Linux host check the systemd status of the Docker service.
+en	ansible	Use an Ansible playbook to update Docker on thirty Linux hosts.
+en	-	Write a short story about a red shipping container.
+en	-	Is the word spam a noun?

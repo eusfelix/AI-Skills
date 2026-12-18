@@ -1,6 +1,6 @@
 ---
 name: ansible
-description: "Configure multiple Linux hosts with Ansible inventories, playbooks, roles, handlers, idempotent changes and rolling updates. Diagnose unreachable hosts, drift and failed batches."
+description: "Use Ansible to apply the same configuration to many Linux hosts. Plan inventory groups, playbooks, roles, handlers, idempotent runs and rolling batches. Diagnose unreachable hosts or drift. „Vreau aceeași configurație pe 30 de servere, în loturi.” For maintenance windows and service capacity use server-management."
 ---
 
 # Ansible fleet automation

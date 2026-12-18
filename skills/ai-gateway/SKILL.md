@@ -1,6 +1,6 @@
 ---
 name: ai-gateway
-description: "Configure and diagnose LiteLLM or OpenAI-compatible gateways, aliases, client model discovery, streaming, tool calls, latency and quota errors."
+description: "Use when an LLM works in one app but the IDE reports model not found, quota errors, slow streaming or missing tool calls. Trace LiteLLM and OpenAI-compatible gateway routes, model aliases and client permissions. „Modelul nu apare în client după ce am adăugat un alias.” For a bug inside the calling app use software-engineering."
 ---
 
 # LLM gateways and model routing

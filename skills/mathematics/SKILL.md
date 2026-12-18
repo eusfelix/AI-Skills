@@ -1,6 +1,6 @@
 ---
 name: mathematics
-description: "Solve proofs, equations, optimization, probability and statistics with domain checks, justified steps and independent verification."
+description: "Use for a proof, counterexample, equation, optimization, probability or statistics problem that needs reasoning and verification. Check domain restrictions and edge cases. „Rezolvă ecuația și verifică soluțiile reale.” Skip trivial arithmetic. For comparing commercial offers use business-analysis."
 ---
 
 # Mathematics

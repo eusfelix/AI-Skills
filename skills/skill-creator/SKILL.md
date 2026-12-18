@@ -1,6 +1,6 @@
 ---
 name: skill-creator
-description: "Create, improve, evaluate and package portable SKILL.md workflows, references and helpers for OpenCode, Codex and Claude Code."
+description: "Create, improve, evaluate or package portable SKILL.md workflows for OpenCode, Codex and Claude Code. Fix missed triggers, overlapping descriptions, references and helper scripts. „Cum facem un skill nou ca agentul să îl aleagă automat?” „Adaugă teste de selecție.” Skip executing the underlying task when asked only to author a skill."
 ---
 
 # Skill Creator for Agent Skills clients
@@ -38,20 +38,20 @@ Design for agents on Windows, Linux and macOS. Separate the operator system from
 For a new skill, work in a staging directory and initialize only the resources it needs:
 
 ```text
-python "<skill_dir>/scripts/init_skill.py" report-builder --path './work/skills' --description 'Create recurring project reports from supplied metrics and notes.' --resources references
+python "<skill_dir>/scripts/init_skill.py" report-builder --path './work/skills' --description 'Turn weekly metrics and notes into a project status report with changes, risks, owners and next steps. Use when a team needs a progress update or a stakeholder summary. „Pregătește raportul săptămânal din aceste cifre.” Skip forecasting revenue or inventing missing metrics.' --resources references
 ```
 
 The initializer creates a scaffold with the required expert-team reference; complete the role assignments and workflow before installation. It refuses an existing destination. For an existing skill, preserve a recoverable copy outside its discovery tree and edit in place or in a staging copy. Do not reinitialize it or discard supported metadata, dependencies or invocation preferences.
 
 Every newly authored custom skill must reuse the session-mode choice in `safe-mode` and carry the current expert-team contract. Preserve the user’s selected mode and applicable runtime permissions when optimizing autonomy or reducing prompt length.
 
-Write `description` as a concise selection rule: capability, likely user intent and a meaningful boundary. Put operating details in the body. Include only guidance that changes a capable agent's choices: specific context, non-obvious mechanics, real constraints, decision points, recovery and observable completion. Keep the entrypoint short enough for the task; move conditional detail into linked references and load those only when relevant.
+Write `description` for someone choosing among similar skills with only names and descriptions visible. Lead with the user’s goal or symptom. Include recognizable technical terms, a natural example in the audience’s language and the nearest boundary. Identify a complementary skill only when both tasks are genuinely needed. Aim for 250–500 characters in a bilingual catalog. Keep operating details in the body. Include only guidance that changes a capable agent's choices: specific context, non-obvious mechanics, real constraints, decision points, recovery and observable completion. Keep the entrypoint short enough for the task; move conditional detail into linked references and load those only when relevant.
 
 Read [references/authoring.md](references/authoring.md) for writing choices and the audit rubric. Use scripts for repeated deterministic work; use references for conditional knowledge and assets for output materials. Do not add folders, examples, documentation or dependencies without a concrete use.
 
 ## Verify behavior, then structure
 
-For a meaningful change, choose representative scenarios before judging the result: a normal request, a nearby request that should not trigger the skill and a relevant failure or ambiguity. Add scenarios in proportion to complexity and risk. Test changed helpers in an isolated workspace, using fixtures or mocks for external services. Read [references/evaluation.md](references/evaluation.md) for the evaluation method.
+Before editing, choose an ordinary request, a near miss, a failure or ambiguity and a request without the product name. In this catalog maintain English and Romanian selection fixtures, including informal wording. Follow the [selection procedure](references/evaluation.md) and run the repository’s offline selection check when available. Add scenarios in proportion to complexity and risk. Test changed helpers in an isolated workspace, using fixtures or mocks for external services. Read [references/evaluation.md](references/evaluation.md) for the evaluation method.
 
 Use the required independent evaluator on representative requests, giving it the request and skill without the intended answer. The workflow architect and evaluator are actual delegated children whenever the runtime permits; use the disclosed fallback in the team contract if delegation is unavailable. Do not run live deployments, purchases, messages, router changes or other external effects merely to test a skill. Use existing authorization for the actual requested work; do not invent extra confirmation steps for routine local edits.
 

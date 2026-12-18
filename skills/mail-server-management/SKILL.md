@@ -1,6 +1,6 @@
 ---
 name: mail-server-management
-description: "Administer Exim, Postfix and Dovecot. Diagnose SMTP queues, IMAP, LMTP, spam, blacklists and blocklists, sender reputation, deliverability, SPF, DKIM, DMARC, TLS and mail migrations."
+description: "Use when emails are missing, bouncing, delayed or landing in spam or junk. Trace Exim, Postfix and Dovecot delivery, SMTP queues, IMAP, LMTP, TLS, migrations, Rspamd, SpamAssassin, reputation, blacklists, SPF, DKIM and DMARC. „Nu pleacă mailurile” or „ajung în spam la Gmail”. Pair with cpanel-whm for panel settings. Skip email rewriting."
 ---
 
 # Mail server management and deliverability

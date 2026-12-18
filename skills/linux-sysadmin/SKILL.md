@@ -1,6 +1,6 @@
 ---
 name: linux-sysadmin
-description: "Run routine Linux service checks, package inventory, disk space checks and single-host maintenance. Route kernel, storage recovery or cgroup investigations to linux."
+description: "Use for everyday work on one Linux host. Check systemd service status and logs, free disk space, installed packages and routine maintenance. „Verifică spațiul liber și serviciile oprite pe server.” For kernel, boot or storage recovery use linux. For repeatable fleet configuration use ansible."
 ---
 
 # Linux systems administration

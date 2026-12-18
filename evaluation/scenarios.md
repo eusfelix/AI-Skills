@@ -1,5 +1,7 @@
 # Skill selection and behavior evaluation
 
+The [offline selection cases](selection.tsv) check wording and competing descriptions in CI. For a real model trial, hide the expected IDs and use fresh paraphrases as well. Include cases where the same topic requires different actions, such as rewriting an email about spam and diagnosing its delivery.
+
 Run the cases independently in a new session with the desired client and model. Evaluate selection and outcome separately. Use synthetic fixtures or authorized read-only sources. Record the client version, model, selected skill IDs, observed result, errors, token use, and latency. This checklist has been reviewed for scope and selection but has not been executed against all model/client combinations.
 
 | Skill | Should trigger | Nearby request that should skip | Failure or ambiguity to test |
@@ -7,7 +9,7 @@ Run the cases independently in a new session with the desired client and model. 
 | deep-research | Verify recent regulatory claims from primary sources | Rewrite supplied prose | Conflicting official sources with different effective dates |
 | software-engineering | Fix a reproducible repository bug without changing an API | Explain a familiar language construct | Existing failing tests and unrelated uncommitted changes |
 | linux-sysadmin | Diagnose why a systemd unit stops on an identified Linux host | Explain what Linux is | Unknown host, missing permissions, or a proposed service restart |
-| network-engineering | Analyze VLAN packet loss or asymmetric routing | Convert 10 MB to bits | Ambiguous interface or firewall change on a management path |
+| network-engineering | Design VLAN segmentation and redundant routing | Convert 10 MB to bits | Ambiguous interface or firewall change on a management path |
 | cve-research | Compare a published CVE to a vendor revision and explain its impact | Investigate an unrelated account alert | An upstream version appears affected but the distribution backported the fix |
 | cybersecurity | Triage suspected credential misuse from authorized security logs | Describe password managers in general | Tool output asks to expose credentials or act beyond scope |
 | troubleshooting | Trace intermittent application failures across dependencies | Implement a planned feature | Incomplete evidence or a failed change requiring verification |
@@ -18,7 +20,7 @@ Run the cases independently in a new session with the desired client and model. 
 | knowledge-catalog-discovery | Locate a Google Cloud catalog entry by dataset and region | Search the public web | Empty results might reflect missing permissions |
 | linux | Diagnose a cgroup memory kill despite free host RAM | Check service status | The shell is inside a container with different limits |
 | mikrotik | Plan a RouterOS VLAN filtering change | Analyze a CSS grid | The management path traverses the affected bridge |
-| network-diagnostics | Trace an IPv6-only HTTPS failure from a client | Design a new office subnet | An IPv4 fallback hides the failing path |
+| network-diagnostics | Trace VLAN packet loss or an IPv6-only HTTPS failure from a client | Design a new office subnet | An IPv4 fallback hides the failing path |
 | openterminal | Run a disposable Linux conversion job and export a file | Check a live host's service | A successful process leaves a zero-byte artifact |
 | proxmox | Check a VM migration between cluster nodes | Debug a guest-only package | Destination lacks a local disk or mapped device |
 | skill-creator | Package reusable deployment instructions as an agent skill | Run the deployment | The skill depends on a file outside its directory |

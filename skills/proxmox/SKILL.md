@@ -1,6 +1,6 @@
 ---
 name: proxmox
-description: "Manage Proxmox VE fleets and Proxmox Backup Server (PBS). Audit clusters, quorum, HA, migrations, VM/LXC, disks, IOPS, ZFS, Ceph, LVM-thin, datastore sizing, sync, retention and restore speed."
+description: "Manage Proxmox VE (PVE) clusters and Proxmox Backup Server (PBS). Check node migration, VM/LXC, quorum, HA, disks, IOPS, ZFS, Ceph, LVM-thin, datastore sizing, sync, retention and restore speed. „Merge greu restaurarea din PBS” or „pot opri un nod?” Pair with backup-recovery for application consistency. For faults inside a guest use its OS skill."
 ---
 
 # Proxmox Operations

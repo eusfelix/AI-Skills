@@ -1,6 +1,6 @@
 ---
 name: web-hosting
-description: "Deploy or troubleshoot domains, TLS termination, virtual hosts, Nginx or Apache, PHP-FPM, reverse proxies and 502/504 errors."
+description: "Deploy or repair a hosted site when a domain serves the wrong page, HTTPS fails at the origin or a reverse proxy returns 502 or 504. Check Nginx, Apache, virtual hosts, TLS and PHP-FPM. „Site-ul dă eroare după ce am schimbat proxy-ul.” For visual layout use web-design. For client connectivity use network-diagnostics."
 ---
 
 # Web hosting and reverse proxies

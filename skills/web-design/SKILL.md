@@ -1,6 +1,6 @@
 ---
 name: web-design
-description: "Design, build or improve responsive websites, landing pages, web apps and dashboards. Use for layout, UX, visual hierarchy, accessibility and design review."
+description: "Design, build or improve a website, landing page, dashboard or web app interface. Fix mobile layout, accessibility, UX, visual hierarchy and responsive behavior. „Se suprapun butoanele pe telefon” or „fă formularul mai ușor de completat de pe mobil”. For server errors or downtime use web-hosting."
 ---
 
 # Web design and interface implementation

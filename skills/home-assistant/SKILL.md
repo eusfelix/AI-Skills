@@ -1,6 +1,6 @@
 ---
 name: home-assistant
-description: "Design and debug Home Assistant automations, YAML, Jinja templates, helpers, dashboards, MQTT, ESPHome, Zigbee, Z-Wave, Matter, Thread, energy, backups, upgrades and recovery."
+description: "Use when a Home Assistant automation fails, a light works manually, a Zigbee sensor goes offline or energy totals look wrong. Trace triggers, YAML, Jinja, helpers, dashboards, MQTT, ESPHome, Z-Wave, Matter and Thread. Plan upgrades and recovery. „În HA lumina nu se aprinde când intru.” For high availability of VM clusters use proxmox."
 ---
 
 # Home Assistant

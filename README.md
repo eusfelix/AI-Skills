@@ -14,7 +14,7 @@ Choose your agent, copy its installation prompt, and let it configure the catalo
 
 | Agent | Installation | Updates |
 | --- | --- | --- |
-| **OpenCode** | [Copy setup prompt](#opencode-setup-on-a-new-machine) | Versioned HTTP catalog |
+| **OpenCode** | [Copy setup prompt](#opencode-setup-on-a-new-machine) | Versioned HTTP catalog and two global instructions |
 | **Claude Code** | [Copy setup prompt](#claude-code-setup-on-a-new-machine) | Git marketplace with auto-update enabled |
 | **Codex / ChatGPT desktop** | [Copy setup prompt](#codex-setup-on-a-new-machine) | Git marketplace with native refresh |
 
@@ -236,40 +236,60 @@ When appropriate, invoke a skill explicitly with `@deep-research` in OpenCode or
 
 ### OpenCode setup on a new machine
 
-**Copy and paste this prompt into OpenCode** to configure the public catalog globally on Windows, Linux or macOS:
+**Copy this prompt into OpenCode** on Windows, Linux or macOS. It also upgrades a catalog-only setup. It adds two short global instructions for [reasoning](instructions/reasoning.md) and [skill selection](instructions/skill-routing.md). They follow the public `main` branch and apply across projects. Review both before enabling them. For a catalog-only setup, use just the `skills` entry from the manual example below.
 
 ```text
-Configure this OpenCode installation to use the public AI-Skills catalog:
-
+Configure the global OpenCode setup on this machine for AI-Skills.
+Add this HTTP catalog to the skills array.
 https://raw.githubusercontent.com/eusfelix/AI-Skills/main/skills/
 
-1. Detect the installed OpenCode version and confirm support for HTTP skills catalogs.
-2. Locate and back up the existing global OpenCode configuration. Add the URL to the
-   existing skills array, preserving other entries and all unrelated settings.
-3. Check that the catalog index is reachable, and reload OpenCode configuration using
-   the supported command if needed. Avoid duplicate AI-Skills sources.
-4. Use the native HTTP catalog version-refresh mechanism. Determine when the
-   installed version reloads HTTP catalogs, and explain whether it checks for
-   updates while running. If the user explicitly wants periodic updates beyond
-   the native mechanism, configure an OS-appropriate check every 15 minutes and
-   reload configuration only after the catalog changes.
-5. Verify the actual skill IDs against the current catalog index and confirm they
-   come from the HTTP catalog. Verify a periodic job only if one was requested.
-6. Report the configuration location, verified skill count, update mechanism,
-   and any remaining blockers.
+Add these files to the instructions array in the order shown.
+https://raw.githubusercontent.com/eusfelix/AI-Skills/main/instructions/reasoning.md
+https://raw.githubusercontent.com/eusfelix/AI-Skills/main/instructions/skill-routing.md
 
-Complete the setup and verification on this machine.
+1. Detect the OpenCode version and active global JSON or JSONC config path.
+   Check support for HTTP skills and remote instructions. If unsupported,
+   explain the limitation and leave unsupported settings untouched.
+2. Fetch index.json relative to the catalog URL and both instruction files.
+   Verify the skill list and both Markdown files. Reject HTML and error pages.
+   Inspect both files before enabling them. Do not send local data or secrets.
+3. Back up the active config before edits or create it if absent. Merge verified
+   entries once each. If already configured, do not duplicate them. Preserve
+   existing sources, comments, other instructions, models and permissions.
+   Report conflicting local copies. Do not delete skills or edit projects.
+4. Validate the merged config. Restore the backup if your edit made it invalid.
+   Use native version refresh and a supported config reload or fresh session.
+   Only if I explicitly request periodic checks, set up and verify a local
+   15-minute check for changes to the index and both files. Reload on change.
+5. In a fresh session if supported, compare available skill IDs and sources
+   with the index. Verify that both instructions loaded if the client exposes
+   that evidence. Separate configured URLs from confirmed loads.
+6. Test with only this prompt in that fresh session if available.
+   "Order these project milestones by dependencies. Draft notes independently,
+   test after build, and publish only after tests and notes. Plan only."
+   Inspect actual skill tool calls for task-planning. Do not run any project
+   steps. If you cannot observe the call, mark selection unverified.
+7. Report the config path, backup, verified skill count, instruction status,
+   selection test, refresh behavior and any remaining blockers.
 ```
 
-OpenCode v2 accepts the following entry in its global configuration. Merge it into the existing configuration:
+For manual setup, merge these entries into the existing OpenCode v2 configuration. Keep all other entries.
 
 ```json
 {
-  "skills": ["https://raw.githubusercontent.com/eusfelix/AI-Skills/main/skills/"]
+  "skills": ["https://raw.githubusercontent.com/eusfelix/AI-Skills/main/skills/"],
+  "instructions": [
+    "https://raw.githubusercontent.com/eusfelix/AI-Skills/main/instructions/reasoning.md",
+    "https://raw.githubusercontent.com/eusfelix/AI-Skills/main/instructions/skill-routing.md"
+  ]
 }
 ```
 
-The [catalog index](https://raw.githubusercontent.com/eusfelix/AI-Skills/main/skills/index.json) can be opened in a browser to verify availability. GitHub Raw serves individual files, so browsing the base directory itself returns HTTP 404. OpenCode uses that base URL to retrieve the index and the listed skill files. The generated index changes skill versions when their contents change, which enables OpenCode to refresh its native cache when the catalog is loaded. Continuous periodic HTTP polling is version-dependent; OpenCode maintainers documented load-time HTTP fetching in [issue #37426](https://github.com/anomalyco/opencode/issues/37426). Use the native configuration first. An optional periodic check can help when a service runs continuously and requires fresh skills without a manual configuration reload.
+**Check the right URL.** Open the [catalog index](https://raw.githubusercontent.com/eusfelix/AI-Skills/main/skills/index.json) in a browser. The directory URL can return 404 by itself. OpenCode uses that base to fetch the index and versioned skill files.
+
+**Updates.** OpenCode fetches [remote instructions](https://opencode.ai/docs/instructions/) when configuration loads. An unavailable URL may be skipped or its last content retained. The [HTTP skill catalog](https://opencode.ai/docs/skills/) uses each skill's version to refresh cached files. For an always-running client, verify the installed version's reload behavior before relying on periodic updates.
+
+**What to expect.** The rules guide the model to request the most relevant skill for the current step. Tool availability, permissions and model behavior still determine whether it loads. A correct answer alone does not prove a skill was used.
 
 ### Claude Code setup on a new machine
 
@@ -348,7 +368,7 @@ For automatic updates, follow the [setup instructions for your client](#client-c
 ## References
 
 - [Agent Skills specification](https://agentskills.io/specification)
-- [OpenCode skills and HTTP catalogs](https://dev.opencode.ai/docs/skills/)
+- [OpenCode skills and HTTP catalogs](https://opencode.ai/docs/skills/)
 - [Claude Code skills](https://code.claude.com/docs/en/skills)
 - [Codex skills](https://learn.chatgpt.com/docs/build-skills)
 - [Claude Code Git marketplaces](https://code.claude.com/docs/en/plugins/create-marketplace)

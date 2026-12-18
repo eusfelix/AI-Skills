@@ -25,6 +25,8 @@ jobs:
         run: python3 scripts/catalog.py check
       - name: Check EN and RO skill selection offline (lexical regression)
         run: python3 -B scripts/check_selection.py
+      - name: Verify global reasoning, skill routing and OpenCode setup offline
+        run: python3 -B -m unittest -v evaluation.test_instructions
       - name: Test skill examples, helpers and packaged files
         run: |
           python3 -B -m unittest discover -s tests

@@ -1,0 +1,12 @@
+# Disk pressure and persistence
+
+1. Locate the bottleneck. Compare the actual daemon host's free blocks, inodes, quotas and storage pool with Docker Desktop disk limits and the selected BuildKit worker. A free client drive proves little about a remote builder.
+2. Begin with `docker system df` and `docker buildx du --builder BUILDER` for a verified builder. Use verbose lists only if needed. Shared layers, cache records and image totals may overlap. Never add them as independent savings. Check logging driver retention and non-Docker usage separately.
+3. Map each affected path before cleanup. For one verified container use `docker inspect --format '{{range .Mounts}}{{println .Type .Name .Source .Destination .RW}}{{end}}' CT`. For a known volume check `docker ps -a --filter volume=VOLUME`, its driver, labels, deployment definition and backup owner. Redact host paths. A detached production volume may be the only copy.
+4. For missing data compare context, project, volume name, bind source on the daemon host, symlinks, case, mount target and application data directory. A mount can obscure image files. A fresh empty directory can indicate a wrong path. Halt writers and initialization within authorized scope before data diverges. Do not merge two live databases by copying files.
+5. For persistent state choose application-consistent backup, snapshot or quiesced copy according to workload. Verify permissions, metadata and a restore to a distinct target. Writable layers are disposable. A container export cannot establish backup coverage of mounted data.
+6. Present a reclaim table with owner, object ID, evidence of non-use, estimated exclusive bytes, cost to rebuild, recovery and approval. Avoid blanket prune, deleting daemon-managed files, truncating active logs or treating every unused volume as disposable. Remove only approved exact objects. Re-measure free space and application writes after each step.
+
+Example. The system reports 30 GB of reclaimable images on one daemon but the failing step runs on a separate Buildx worker. Check that worker's filesystem and cache policy first. Removing local images may recover zero bytes where the build needs them.
+
+[Volume behavior](https://docs.docker.com/engine/storage/volumes/) · [Storage drivers](https://docs.docker.com/engine/storage/drivers/) · [Build cache accounting](https://docs.docker.com/reference/cli/docker/buildx/du/)

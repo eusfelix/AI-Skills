@@ -1,0 +1,70 @@
+x-lab: &lab
+  image: python:3.13-slim
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [private]
+  restart: "no"
+
+services:
+  seed:
+    <<: *lab
+    volumes:
+      - records:/data
+    command:
+      - python
+      - -I
+      - -B
+      - -c
+      - |
+        from pathlib import Path
+        from uuid import uuid4, UUID
+        record = Path('/data/record')
+        if not record.exists():
+            with record.open('x') as out:
+                out.write(str(uuid4()))
+        UUID(record.read_text())
+
+  web:
+    <<: *lab
+    user: "65532:65532"
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+    volumes:
+      - records:/data:ro
+    command: ["python", "-I", "-B", "-m", "http.server", "8000", "--bind", "0.0.0.0", "--directory", "/data"]
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -I
+        - -B
+        - -c
+        - "from urllib.request import urlopen; from uuid import UUID; UUID(urlopen('http://127.0.0.1:8000/record', timeout=2).read().decode())"
+      interval: 3s
+      timeout: 3s
+      retries: 8
+
+  probe:
+    <<: *lab
+    user: "65532:65532"
+    profiles: [verify]
+    depends_on:
+      web:
+        condition: service_healthy
+    command:
+      - python
+      - -I
+      - -B
+      - -c
+      - |
+        from urllib.request import urlopen
+        from uuid import UUID
+        print(UUID(urlopen('http://web:8000/record', timeout=3).read().decode()))
+
+networks:
+  private:
+    internal: true
+volumes:
+  records: {}

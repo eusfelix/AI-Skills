@@ -1,0 +1,5 @@
+services:
+  web:
+    environment:
+      LAB_REVISION: "second"
+    stop_grace_period: 8s

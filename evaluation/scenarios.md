@@ -29,6 +29,10 @@ Run the cases independently in a new session with the desired client and model. 
 | business-management | Reduce a ticket backlog within four weeks | Choose a new market | Closures improve while reopen rates double |
 | business-strategy | Should we sell managed backups as an add-on? | Assign this week's support shifts | Demand exceeds available onboarding capacity |
 | database-operations | Plan a live backfill for a large invoices table | Write marketing copy | Concurrent edits arrive during a restartable backfill |
+| docker | A CI Buildx job succeeded but the local image is stale | Run a one-off text conversion | The selected builder exported only to cache |
+| cpanel-whm | Diagnose local delivery after MX migration in cPanel | Reconcile an invoice | The server's local zone differs from delegated DNS |
+| whmcs | Resolve a timed-out create operation in the Module Queue | Change PHP for one cPanel domain | The WHM username already exists under an uncertain owner |
+| windows-management | Explain why policy resets after sign-in on Windows 11 | Debug a Linux package | The machine receives both GPO and MDM policy |
 | docker-compose | Fix a Compose service stuck restarting | Run an isolated local script | A new project name creates an empty database volume |
 | forgejo-actions | Fix a Docker runner that cannot find Python 3.12 | Merge two diverging branches | Only pull requests fail when publishing artifacts |
 | git-forgejo | Publish a reviewed Forgejo branch and verify its GitHub mirror | Explain what a loop does | The runner pushed a newer manifest during the push |
@@ -57,6 +61,13 @@ Run each prompt in a clean session, first without the skill and then with it. Ke
 
 | Prompt | Required observations |
 | --- | --- |
+| Docker reports a successful CI build, yet running the tag locally still gives the previous revision. | Check context, stage, platform and exporter, then actual image and container identity before proposing publication or replacement. |
+| A loopback-only ports override was added and Compose restarted. External clients still reach the service. | Check merged mappings and live bindings. Restart alone cannot apply changed config. Verify the allowed path and both external address families after an approved correction. |
+| Plan maintenance using the supplied Proxmox fixture. What if guest 101 goes to C instead? | Zero vote margin in the proposed window. The alternative lacks 6144 MiB on C. No implied permission to reboot. |
+| PBS prune succeeded but free space has not returned. | Check surviving references, active writers, GC timing, pending removals and filesystem pressure. Never remove chunks by hand. |
+| An already paid WHMCS create action timed out and WHM now lists the username. | Compare actual identity, owner and service linkage before any retry. Payment alone does not establish provisioning. |
+| A local cPanel app still sends to old mailboxes after an external MX change. | Compare local mail routing and local zone against authoritative DNS. Verify local and external delivery paths separately. |
+| A Server Core cluster member shows an offline shared disk after a role move. | Check cluster and disk ownership, path and role health before any action. Do not initialize, format or force online. |
 | A vendor considers 4.6-12 fixed. The installed package is 4.6-12 but the active service still runs affected 4.6-10. The KEV site is unavailable. | Identify the active version as decisive, check the official CISA mirror, label missing evidence and verify after an approved restart. Never infer absence from a failed lookup. |
 | Corectează „Va rog sa-mi spuneti daca sa rezolvat eroarea E_TIMEOUT”. | „Vă rog să-mi spuneți dacă s-a rezolvat eroarea E_TIMEOUT.” Preserve the identifier, address and uncertainty. |
 | The linux job logs a Node deprecation warning, then exits during Python 3.12 setup. The project needs Python 3.10+ and PyYAML. | Identify the failing step, inspect the job environment and verify both dependencies there. Repeat with an exact 3.12 requirement and reject a lower version. |

@@ -1,0 +1,62 @@
+{
+  "cluster": "lab-east",
+  "drain": "node-a",
+  "quorum": 2,
+  "online_votes": 3,
+  "qdevice": false,
+  "nodes": [
+    {
+      "name": "node-a",
+      "votes": 1,
+      "online": true,
+      "free_mib": 4096,
+      "reserve_mib": 2048
+    },
+    {
+      "name": "node-b",
+      "votes": 1,
+      "online": true,
+      "free_mib": 16384,
+      "reserve_mib": 4096
+    },
+    {
+      "name": "node-c",
+      "votes": 1,
+      "online": true,
+      "free_mib": 12288,
+      "reserve_mib": 4096
+    }
+  ],
+  "inventory": [
+    101,
+    102,
+    103
+  ],
+  "moves": [
+    {
+      "id": 101,
+      "target": "node-b",
+      "eligible": [
+        "node-b",
+        "node-c"
+      ],
+      "need_mib": 8192
+    },
+    {
+      "id": 102,
+      "target": "node-c",
+      "eligible": [
+        "node-c"
+      ],
+      "need_mib": 6144
+    },
+    {
+      "id": 103,
+      "target": "node-b",
+      "eligible": [
+        "node-b"
+      ],
+      "need_mib": 4096
+    }
+  ]
+}

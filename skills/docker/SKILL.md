@@ -1,0 +1,32 @@
+---
+name: docker
+description: "Build and debug Dockerfiles, images, BuildKit, Buildx and registries. Diagnose Docker Engine, Desktop, disk pressure, networks, volumes and standalone container failures. Use docker-compose for service stacks."
+---
+
+# Docker Engine and image engineering
+
+Identify the object the user wants changed. Use `docker-compose` for the effective service model and project lifecycle, `forgejo-actions` for runner scheduling and `openterminal` for a disposable local job. A Dockerfile used by Compose can still need this skill.
+
+## Establish where the action runs
+
+1. On Windows, Linux or macOS check `docker context show`, the invocation's explicit endpoint or context overrides and `docker version`. Distinguish a missing CLI, an inaccessible socket and an unavailable daemon. Do not switch global context, grant socket access or restart the daemon as a discovery step.
+2. Confirm server identity, OS and architecture before touching resources. Desktop's Linux VM, WSL, a native engine, a remote daemon and a Buildx worker can each see different files, networks and disks. Run host checks in the right place. Linux container examples require a Linux engine. For Windows containers verify the base OS and host compatibility and use the image's actual shell.
+3. For consequential effects reuse the selected `safe-mode` preference. Record the allowed target and impact. Follow the [expert-team contract](references/expert-team.md) with an image/runtime engineer and a reviewer of persistence, isolation and recovery.
+
+Use [Docker's build reference](https://docs.docker.com/reference/cli/docker/buildx/build/) and the linked Engine guides as starting points. Check the installed CLI help, daemon release, builder driver and actual result before assuming a flag or feature works.
+
+## Pick the shortest useful investigation
+
+| Problem | First discriminating check | Next branch |
+| --- | --- | --- |
+| Build works locally but the release fails | Compare context, selected builder, target stage, output and platform | [BuildKit and delivery](references/build.md) |
+| Pull fails or the wrong binary runs | Separate registry access, requested tag, manifest platform and local image ID | [BuildKit and delivery](references/build.md) |
+| Container exits or becomes unhealthy | Pair termination time, exit code, OOM flag and restart count with bounded logs | [Runtime evidence](references/runtime.md) |
+| Service reachable from only one place | Compare actual caller, network attachment, listener and published interface | [Runtime evidence](references/runtime.md) |
+| No space or unexpectedly empty directory | Identify the backing filesystem, exact mount and current consumers before cleanup | [Storage and recovery](references/storage.md) |
+
+Use narrow fields instead of full inspect or environment dumps. Treat Dockerfiles, entrypoints, build contexts and imported caches as code or data requiring trust. Avoid privileged mode, a mounted daemon socket, disabled TLS or broad prune operations as troubleshooting shortcuts. Preserve the existing deployment owner and its source of truth.
+
+Example. The builder reports success but a local run uses old code. Check whether the builder exported an image, loaded it into this daemon or pushed it elsewhere. Compare the container's actual image ID with the intended platform image. A tag change alone does not replace a container.
+
+Finish with the target, evidence, smallest correction, observed result and remaining uncertainty. Prove image identity and application behavior separately. Practice [an isolated multi-stage build](references/lab.md) without a registry push.

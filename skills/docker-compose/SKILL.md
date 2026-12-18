@@ -1,24 +1,32 @@
 ---
 name: docker-compose
-description: "Diagnose Compose stacks, container restarts, service discovery, volumes, health checks and controlled image upgrades. For disposable local execution use openterminal."
+description: "Design, audit, troubleshoot and upgrade Docker Compose stacks. Resolve compose.yaml overrides, profiles, secrets, service DNS, health checks, dependency order, networking, data volumes and rollback."
 ---
 
 # Docker Compose operations
 
-Check the current Docker context and `docker compose version` on Windows, Linux or macOS. Distinguish the CLI host from the daemon. Check engine OS, architecture, mount sharing, filename case and bind path translation before changing a project.
+Use this skill when Compose owns the service or the task is to write a Compose project. For a Dockerfile, daemon or standalone runtime incident use `docker` for that layer. For an isolated local script use `openterminal`.
 
-Identify the Docker context and engine, Compose version, project name, file order, profiles, working directory and environment source. Operate on the selected project. Verify which resources are shared. Avoid printing interpolated secrets or whole inspect objects.
+## Identify the project before acting
 
-1. With the verified project options run `docker compose config --quiet`, `docker compose config --services` and `docker compose ps -a`. Compare desired service names with actual containers, images, status, mounts, networks and published ports. Check tool help for supported flags.
-2. For a failing service inspect recent bounded, redacted logs and exit state. Compare restart timestamps, memory limits, health output and dependency readiness. Exit 137 indicates a kill signal in common environments. Corroborate with OOM state and host logs before assigning cause.
-3. Trace one connection from the actual caller. On a shared Compose network use the service DNS name and container port. The published host port belongs to the host path. Verify listener bind address, DNS, network membership, authentication and service readiness in order.
-4. Before replacement, record image digest, effective configuration and persistent storage identity. Inspect bind sources and access rights. Verify backup and cross-version data compatibility. Preview affected dependencies and recreate only the approved scope. Preserve named volumes and external networks.
-5. Validate from the client after startup, check restarts over time and confirm persistent records survived. Revert to the known image/config only when the data format permits it. Preserve failure evidence if startup migrated data.
+1. On Windows, Linux or macOS establish the actual Docker context, daemon OS, architecture, Compose version and deployment owner. Check `docker compose version` and installed subcommand help. Distinguish the CLI directory from the daemon's bind paths. On Desktop check path sharing, filename case and WSL boundaries.
+2. Recover the exact project name, file order, project directory, profiles, interpolation inputs and active deployment command. Retain them for every check, change and recovery action. If management is delegated to another tool, use that owner's desired state.
+3. Reuse the selected `safe-mode` preference for consequential actions. Follow the [expert-team contract](references/expert-team.md) with a Compose engineer and an independent reviewer of data integrity, access and rollback.
 
-Example. The host can reach the database at port 15432 while the app calls localhost:15432 in its own container. With a shared network and database service db listening on 5432, test db:5432 from the app. A successful connection followed by an authentication error moves the investigation to credentials and grants.
+Use the [Compose CLI reference](https://docs.docker.com/reference/cli/docker/compose/) as a starting point. Resolve differences against the installed plugin and actual rendered model. A documented default may be overridden by project settings.
 
-For dependency ordering, use a meaningful health probe and the supported service_healthy condition where appropriate. Clients also need bounded retry after later dependency restarts. [Compose startup order](https://docs.docker.com/compose/how-tos/startup-order/)
+## Choose a branch
 
-[Compose service names and network boundaries](https://docs.docker.com/compose/how-tos/networking/)
+| Signal | Discriminating check | Guide |
+| --- | --- | --- |
+| Wrong variables, ports or unexpected project | Compare the effective model with the live project's labels | [Configuration and merge rules](references/model.md) |
+| DB appears empty after rename | Stop new writes within scope. Compare old and new mount identities before initialization or restore | [Release and recovery](references/release.md) |
+| Starts in the wrong order or loses a dependency | Separate container start, health, successful initialization and later reconnection | [Runtime checks](references/runtime.md) |
+| Host can connect but another service cannot | Check the actual caller, shared network, service DNS, internal port and listener | [Runtime checks](references/runtime.md) |
+| Upgrade or migration requested | Compare immutable images, data compatibility, recovery window and services affected | [Release and recovery](references/release.md) |
 
-Use the selected `safe-mode` session preference for consequential actions. Follow the [expert-team contract](references/expert-team.md) with a container engineer and an independent persistence and isolation reviewer.
+For a new stack deliver the actual Compose files, required inputs without secrets, volume ownership, network visibility, validation and recovery commands. For an incident deliver observed model versus live state, the first divergent layer, smallest authorized correction and client-level proof. Record what remains untested.
+
+Example. The host can reach port 15432 while the app calls localhost:15432 in its own container. For a database called db listening on port 5432 on a shared network, test db:5432 from the app. An authentication error after a successful connection moves the investigation to account scope, credentials and grants.
+
+Practice the [isolated three-service lab](references/lab.md) to verify ordering, service discovery and retention across replacement.

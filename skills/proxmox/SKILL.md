@@ -1,11 +1,20 @@
 ---
 name: proxmox
-description: "Operate Proxmox VE and PBS, including VM and LXC lifecycle, HA, migration, quorum, bridges, Ceph, ZFS, LVM-thin and restores."
+description: "Manage Proxmox VE fleets and Proxmox Backup Server (PBS). Audit clusters, quorum, HA, migrations, VM/LXC, disks, IOPS, ZFS, Ceph, LVM-thin, datastore sizing, sync, retention and restore speed."
 ---
 
 # Proxmox Operations
 
 From Windows, Linux or macOS use the authorized web UI, verified HTTPS API or SSH. Run node commands only on the identified PVE or PBS host. Resolve local upload paths separately from server storage IDs.
+
+## Start with the requested scope
+
+- For a plan or document-only task, use supplied facts, clearly labeled assumptions and synthetic examples. Do not log in, inspect infrastructure or run performance tests without live scope.
+- Several hosts, clusters or maintenance windows — use [fleet operations](references/fleet.md). Group evidence by site and cluster before comparing nodes. Include inaccessible targets in the report.
+- Evacuation or reboot — use the [maintenance procedure and offline capacity check](references/drain.md). A healthy dashboard does not establish that the remaining nodes can absorb the workloads.
+- Shared incident — use [failure isolation](references/incidents.md). Determine the common dependency before changing individual guests.
+
+Treat the official links in each branch as starting points. Check the installed version, local help, relevant API schema and current state. When the evidence conflicts, record the discrepancy and resolve the version or topology difference before mutation.
 
 ## Resolve ownership before recovery
 
@@ -38,6 +47,9 @@ Apply [the expert-team contract](references/expert-team.md) for every top-level 
 | Task | Reference |
 |---|---|
 | VM/LXC lifecycle, passthrough, migration, performance | [Guests](references/guests.md) |
+| Disk choice, redundancy, controller, cache and replacement | [Disk design](references/disks.md) |
+| Slow guests, backup or restore throughput, latency, IOPS, benchmarks | [Performance](references/performance.md) |
+| Proxmox Backup Server configuration, namespaces, sync, GC, retention | [PBS operations](references/pbs.md) |
 | ZFS, LVM-thin, Ceph, full or unavailable storage | [Storage](references/storage.md) |
 | HA, quorum, nodes, bridges, VLANs, bonds, firewall | [Cluster and network](references/cluster-network.md) |
 | PBS, vzdump, backup coverage, restore and retention | [Backup and recovery](references/backup-recovery.md) |

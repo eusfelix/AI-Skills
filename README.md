@@ -54,9 +54,12 @@ Ordinary explanations, calculations and drafting can proceed directly. Before a 
 | [server-management](skills/server-management/SKILL.md) | Plan maintenance windows, capacity and rolling updates across hosts |
 | [linux-sysadmin](skills/linux-sysadmin/SKILL.md) | Check a service, packages and disk space on one Linux machine |
 | [linux](skills/linux/SKILL.md) | Investigate boot failures, kernel behavior, cgroups, I/O and storage recovery |
-| [docker-compose](skills/docker-compose/SKILL.md) | Trace service discovery, health checks, volumes and image upgrades |
+| [windows-management](skills/windows-management/SKILL.md) | Diagnose Windows 10, 11 and Server, including Server Core, GPO, AD, updates, SMB, RDP and Hyper-V |
+| [docker](skills/docker/SKILL.md) | Build and test images with BuildKit, debug Engine, storage, resource limits and registries |
+| [docker-compose](skills/docker-compose/SKILL.md) | Review overrides, secrets, networks, health, migrations and rollback across services |
+| [cpanel-whm](skills/cpanel-whm/SKILL.md) | Manage hosting accounts, transfers, PHP, AutoSSL, DNS, mail and recovery |
 | [web-hosting](skills/web-hosting/SKILL.md) | Diagnose TLS, virtual hosts, PHP-FPM, reverse proxies and 502 errors |
-| [proxmox](skills/proxmox/SKILL.md) | Operate Proxmox VE guests, storage and backup services |
+| [proxmox](skills/proxmox/SKILL.md) | Plan fleet maintenance, [node evacuation](skills/proxmox/references/drain.md), [disk layouts](skills/proxmox/references/disks.md), [performance](skills/proxmox/references/performance.md) and [Proxmox Backup Server](skills/proxmox/references/pbs.md) |
 | [database-operations](skills/database-operations/SKILL.md) | Investigate slow SQL, locks, replication lag and production migrations |
 | [backup-recovery](skills/backup-recovery/SKILL.md) | Choose a clean restore point and prove recovery in isolation |
 
@@ -78,6 +81,7 @@ Ordinary explanations, calculations and drafting can proceed directly. Before a 
 | [business-strategy](skills/business-strategy/SKILL.md) | Choose a segment, price a service and test the offer |
 | [business-analysis](skills/business-analysis/SKILL.md) | Compare offers and calculate break-even against real capacity |
 | [business-management](skills/business-management/SKILL.md) | Plan staffing, handoffs and measurable improvements to daily operations |
+| [whmcs](skills/whmcs/SKILL.md) | Trace orders, payments, renewals, cron, provisioning, hooks and provider state |
 | [billing-automation](skills/billing-automation/SKILL.md) | Reconcile invoices, payments and duplicate subscription events |
 
 ### Research and tools
@@ -100,10 +104,29 @@ Use the same catalog from all three systems. Identify the workstation, the actua
 | MikroTik SSH | Node 22+ and OpenSSH, optional PowerShell adapter | Node 22+ and OpenSSH | Node 22+ and OpenSSH |
 | Cloud catalog | Node 22+ and npm | Node 22+ and npx | Node 22+ and npx |
 | Ansible controller | WSL, execution image or remote Linux controller | Compatible Python and Ansible | Compatible Python and Ansible |
+| Docker labs | Docker Desktop with Linux containers | Linux Engine with Buildx and Compose | Docker Desktop with Linux containers |
 | OpenTerminal | Local Docker Linux engine | Local Docker Linux engine | Local Docker Linux engine |
 | Linux, RouterOS or Proxmox administration | Approved remote connection | Local on the actual target or approved remote connection | Approved remote connection |
 
 ### Try a concrete task
+
+For product-specific work, the skills link to vendor documentation and ask the agent to check the installed version and effective configuration. For an offline review, supply redacted examples and specify that no systems may be contacted.
+
+**Proxmox** · [Offline capacity example](skills/proxmox/examples/drain.json)
+
+```text
+Use proxmox and the bundled example only. Check the vote margin and memory
+after draining node-a. What changes if guest 101 goes to node-c? List any
+storage, HA and recovery checks still needed. Do not connect to any systems.
+```
+
+**Docker** · [Build lab](skills/docker/references/lab.md) · [Compose lab](skills/docker-compose/references/lab.md)
+
+```text
+Use docker-compose. Review the supplied base and override files offline.
+Explain which ports and volumes would survive replacement, and how to prove
+that a new container still serves the same data. Do not start the stack.
+```
 
 **Limba română** · [Exemple de stil și corectură](skills/romanian-language/references/exemple.md)
 

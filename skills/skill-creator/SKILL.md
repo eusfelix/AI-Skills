@@ -31,6 +31,8 @@ Choose the requested location. For OpenCode-only global installation use `~/.con
 
 ## Create or revise
 
+For product-specific procedures link the official reference near the decision it supports. Treat it as guidance. Verify installed version, environment, overrides and observed behavior before applying a recommendation. When evidence differs, state the conflict and resolve it without inventing syntax.
+
 Design for agents on Windows, Linux and macOS. Separate the operator system from the target OS. Prefer portable runtimes, UTF-8, relative links and quoted argument arrays. Include fallbacks for OS-specific commands. Run examples from a scratch workspace with Python 3.10+ and PyYAML. Replace `python` with `python3` or `py -3` as installed. Check paths with spaces, non-ASCII text and case-sensitive filenames. Report exactly which platforms were exercised.
 
 For a new skill, work in a staging directory and initialize only the resources it needs:

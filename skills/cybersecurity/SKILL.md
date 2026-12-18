@@ -1,9 +1,23 @@
 ---
 name: cybersecurity
-description: Perform authorized defensive security analysis, vulnerability assessment, incident triage and remediation planning using relevant logs, asset inventory and authoritative advisories. Use when security is the central objective; do not extend to unauthorized activity.
+description: "Triage defensive security alerts, review hardening and check vendor advisories against authorized asset inventory and logs."
 ---
 
 # Defensive cybersecurity
+
+## Triage before containment
+
+Start a short timeline in a common time zone. Keep original timestamps, clock skew and source. Identify the affected identity or asset, the relevant interval and whether harm is ongoing. Preserve scoped evidence with access controls. Prioritize authorized containment when delay increases harm.
+
+| Observation | Corroboration | Decision boundary |
+| --- | --- | --- |
+| Failed logins spike | Success records, identity provider challenge outcomes, user activity and audit log changes | Separate failed attempts from account misuse |
+| Alert names a package | Installed build, vendor backports, enabled component and vendor bulletin | Record affected, unaffected or unconfirmed with evidence |
+| Unexpected configuration change | Change ticket, deployment identity, before/after state and dependent access | Preserve the change history and confirm ownership before reverting |
+
+Example. An alert predates the patch and the scanner uses an upstream version string. Verify the vendor's exact patched build, running process and scan timestamp. Reassess the active deployment. Report remaining exposure if the process still uses the old build.
+
+## Close the incident
 
 1. Identify assets, ownership, authorization, security objective, affected users and time window. Define whether this is an incident, a vulnerability assessment or a hardening proposal. Keep probes bounded to the authorized systems.
 2. Preserve relevant evidence before remediation. Record timestamps, versions, alert context and independent corroboration. Avoid collecting unrelated personal data, secret values or authentication material. Redact findings intended for sharing.

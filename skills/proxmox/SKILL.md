@@ -1,9 +1,20 @@
 ---
 name: proxmox
-description: Diagnose, administer and design Proxmox VE and Proxmox Backup Server environments, including VM/LXC, ZFS/LVM-thin/Ceph, clusters, HA, networking, recovery and API automation. Use for Proxmox host or platform work; ordinary Linux guest administration belongs to the Linux skill unless the virtualization layer is implicated.
+description: "Operate Proxmox VE and PBS, including VM and LXC lifecycle, HA, migration, quorum, bridges, Ceph, ZFS, LVM-thin and restores."
 ---
 
 # Proxmox Operations
+
+## Resolve ownership before recovery
+
+| Symptom | First evidence | Hold point |
+| --- | --- | --- |
+| Guest locked after migration | Source and destination tasks, final status, current owner and HA state | Unknown writer or live task blocks unlock and duplicate start |
+| Guest freezes during backup | Correlated storage latency, backup phase and guest logs | Avoid stacking further backup work on a saturated pool |
+| Pool shows free space but writes fail | Actual backing volume, thin metadata, quota, snapshots and storage health | Identify the exhausted layer before expansion or cleanup |
+| Restore job reports success | New guest ID, isolated network, mapped disks and application records | Verify the workload before any production cutover |
+
+Example. A web request to start a VM timed out. Find the corresponding task ID, check completion and inspect guest status on the owning node before repeating the action. Validate the service through its intended client path.
 
 ## Safe mode for sensitive decisions
 

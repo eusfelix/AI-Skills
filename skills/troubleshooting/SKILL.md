@@ -1,14 +1,27 @@
 ---
 name: troubleshooting
-description: Diagnose a reproducible or intermittent failure when the responsible component is unclear. Compare hypotheses using bounded observations, isolate the cause, verify recovery, and route known component-specific problems to the appropriate domain skill.
+description: "Isolate intermittent or cross-component failures when the responsible component is unknown. Use a specialist once the failing layer is clear."
 ---
 
 # Troubleshooting
 
+## Reduce uncertainty one test at a time
+
+Write down the exact failing operation, one comparable success and the last time each was observed. Use a compact working table of hypothesis, predicted observation, actual observation and next action. Drop explanations contradicted by the latest result.
+
+- Reproducible → choose a boundary halfway along the path and compare inputs and outputs on either side.
+- Intermittent → correlate failures by request ID, instance, version, time and workload. Compare the rate per instance with denominators. A single successful retry cannot establish recovery.
+- Only one environment fails → compare effective configuration, identity and dependency versions. Change one variable in an isolated reproduction.
+- Outcome unknown after a write → inspect authoritative state and pending work before retrying.
+
+Example. Every fourth request fails after a rollout. Compare failures per backend with request counts and the deployed revision. If one backend accounts for the failures, inspect its effective settings and dependencies. Re-test across all serving backends under comparable load.
+
+## Investigation sequence
+
 1. Capture the symptom, observed versus expected behavior, exact error, environment, scope, onset, most recent change and a measurable healthy result. Determine if the issue is reproducible and distinguish stale evidence from current observations.
 2. Map the path from the failing entry point through its dependencies. Check the nearest known-good point and the first known-bad point. If the component is already known, load the appropriate domain skill.
 3. Rank plausible hypotheses by evidence and impact. For each, choose a low-cost observation that discriminates between alternatives. Change one variable at a time. Preserve failure evidence before reset or retry, and keep diagnostic collection scoped.
-4. Apply the smallest authorized reversible correction. For sensitive effects, state target, effect, expected disruption, verification and recovery, then obtain concrete authorization. Do not repeatedly retry an uncertain write without checking actual state.
+4. Apply the smallest authorized reversible correction. For sensitive effects, state target, effect, expected disruption, verification and recovery, then reuse existing authorization and ask only for missing scope under the selected mode. Do not repeatedly retry an uncertain write without checking actual state.
 5. Re-run the original failed operation, check adjacent functionality and review recent errors. Report the established cause or remaining hypothesis, what changed and what was verified.
 
 Use `safe-mode` to respect the selected session mode. Use the [expert-team contract](references/expert-team.md) with a system diagnostics specialist and independent evidence/recovery reviewer.

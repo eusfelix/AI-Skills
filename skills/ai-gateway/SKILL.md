@@ -1,0 +1,30 @@
+---
+name: ai-gateway
+description: "Configure and diagnose LiteLLM or OpenAI-compatible gateways, aliases, client model discovery, streaming, tool calls, latency and quota errors."
+---
+
+# LLM gateways and model routing
+
+Trace client → configured API base → gateway → public alias → deployment → provider. Record exact versions, model identifiers, request type, caller scope, a sanitized request ID and time. Avoid dumping configurations, keys or prompts. Check current provider and gateway documentation for the installed version.
+
+## Localize before changing settings
+
+| Observation | Discriminating check |
+| --- | --- |
+| UI lists alias, client cannot | Compare effective endpoint, API prefix, same caller's model list, team/key scope and client filters |
+| 401 or 403 | Identify which hop rejected the call from response and correlated logs. Check identity and grants with values redacted |
+| 404 | Compare method and route, duplicated /v1 prefix, proxy rewrite and exact model name |
+| 400 or 422 | Start with the minimum supported request. Add one option at a time, checking context size, tools and response format |
+| 429 or timeout | Separate gateway quota, provider rate, queue delay and transport deadline. Honor retry hints and bound total attempts |
+| First tokens arrive, stream stalls | Compare streaming and non-streaming for the same model. Check proxy buffering, termination event, idle timeout and client parsing |
+
+## Prove an alias
+
+1. Compare a working control and candidate using the same authorized client identity. Start with a synthetic short input under the approved usage budget. A model listing alone does not establish inference access. Verify the routed deployment if logs allow.
+2. Test required capabilities independently. Validate returned JSON with the actual schema. Use a harmless mock tool and check arguments, call ID and the follow-up tool result. Simulate an interrupted stream before enabling retries that might duplicate effects.
+3. Keep alias changes scoped and reversible. Check fallbacks for privacy, residency, feature and cost compatibility. Never widen a shared key's access to make a smoke test pass. Verify the intended client after any authorized change.
+4. For weaker models compare identical fixtures with one variable changed. Score exact task outcomes, invalid tool calls, unsupported claims, time to first token, total latency and usage. Include failure cases and repeated trials before claiming improvement.
+
+Report which hop failed, tested caller scope, evidence, change, limitations and the previous routing target. [LiteLLM health checks](https://docs.litellm.ai/docs/proxy/health)
+
+Use the selected `safe-mode` session preference for consequential actions. Follow the [expert-team contract](references/expert-team.md) with a model gateway engineer and an independent client compatibility reviewer.

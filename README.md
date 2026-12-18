@@ -24,25 +24,88 @@ The canonical skill source is `skills/<id>/SKILL.md`. Each workflow is independe
 
 ## Skills
 
+Pick the closest match. For a smaller model, name the skill, the target, what it may change and the evidence you expect.
+
+### Build, design and ship
+
 | Skill | When to use |
 | --- | --- |
-| [deep-research](skills/deep-research/SKILL.md) | Evidence-based research and conflicting sources |
-| [software-engineering](skills/software-engineering/SKILL.md) | Implementing, reviewing and verifying repository changes |
-| [linux-sysadmin](skills/linux-sysadmin/SKILL.md) | Linux administration and service diagnosis |
-| [network-engineering](skills/network-engineering/SKILL.md) | IP networking, routing, VLANs and connectivity |
-| [cybersecurity](skills/cybersecurity/SKILL.md) | Authorized defensive security and incident triage |
-| [troubleshooting](skills/troubleshooting/SKILL.md) | Cross-component diagnosis and recovery |
-| [business-analysis](skills/business-analysis/SKILL.md) | Decision analysis, metrics and economic trade-offs |
-| [mathematics](skills/mathematics/SKILL.md) | Proofs, derivations and substantive quantitative reasoning |
-| [brave-browser](skills/brave-browser/SKILL.md) | Authorized local Brave browser automation |
-| [knowledge-catalog-discovery](skills/knowledge-catalog-discovery/SKILL.md) | Google Cloud knowledge catalog discovery |
-| [linux](skills/linux/SKILL.md) | Practical Linux administration and operational workflows |
-| [mikrotik](skills/mikrotik/SKILL.md) | RouterOS diagnostics and safe configuration |
-| [network-diagnostics](skills/network-diagnostics/SKILL.md) | Layered network troubleshooting |
-| [openterminal](skills/openterminal/SKILL.md) | Disposable Docker-based Linux execution |
-| [proxmox](skills/proxmox/SKILL.md) | Proxmox VE and backup service operations |
-| [skill-creator](skills/skill-creator/SKILL.md) | Authoring, validating and packaging reusable skills |
-| [safe-mode](skills/safe-mode/SKILL.md) | Authorization, impact, safe execution and recovery for consequential actions |
+| [web-design](skills/web-design/SKILL.md) | Build a responsive interface and test keyboard, mobile and error states |
+| [software-engineering](skills/software-engineering/SKILL.md) | Implement and verify repository changes without breaking existing contracts |
+| [git-forgejo](skills/git-forgejo/SKILL.md) | Resolve branch conflicts, review releases and verify push mirrors by commit |
+| [forgejo-actions](skills/forgejo-actions/SKILL.md) | Debug Linux runner labels, job containers, Python setup and artifacts |
+| [ai-gateway](skills/ai-gateway/SKILL.md) | Trace model aliases, client access, streaming and tool calls |
+| [skill-creator](skills/skill-creator/SKILL.md) | Author portable skills and test how agents select and use them |
+
+### Operate servers and recover data
+
+| Skill | When to use |
+| --- | --- |
+| [ansible](skills/ansible/SKILL.md) | Configure Linux groups with inventories, handlers and staged playbooks |
+| [server-management](skills/server-management/SKILL.md) | Plan maintenance windows, capacity and rolling updates across hosts |
+| [linux-sysadmin](skills/linux-sysadmin/SKILL.md) | Check a service, packages and disk space on one Linux machine |
+| [linux](skills/linux/SKILL.md) | Investigate boot failures, kernel behavior, cgroups, I/O and storage recovery |
+| [docker-compose](skills/docker-compose/SKILL.md) | Trace service discovery, health checks, volumes and image upgrades |
+| [web-hosting](skills/web-hosting/SKILL.md) | Diagnose TLS, virtual hosts, PHP-FPM, reverse proxies and 502 errors |
+| [proxmox](skills/proxmox/SKILL.md) | Operate Proxmox VE guests, storage and backup services |
+| [database-operations](skills/database-operations/SKILL.md) | Investigate slow SQL, locks, replication lag and production migrations |
+| [backup-recovery](skills/backup-recovery/SKILL.md) | Choose a clean restore point and prove recovery in isolation |
+
+### Connect, diagnose and protect
+
+| Skill | When to use |
+| --- | --- |
+| [network-engineering](skills/network-engineering/SKILL.md) | Design routing, VLANs, addressing and failover. Check overlapping prefixes |
+| [network-diagnostics](skills/network-diagnostics/SKILL.md) | Trace a failing connection across DNS, TCP, TLS and application layers |
+| [mikrotik](skills/mikrotik/SKILL.md) | Diagnose RouterOS and verify access after changes |
+| [cybersecurity](skills/cybersecurity/SKILL.md) | Triage suspected incidents and assess defensive controls |
+| [troubleshooting](skills/troubleshooting/SKILL.md) | Isolate a failure when the responsible component is still unknown |
+| [safe-mode](skills/safe-mode/SKILL.md) | Choose Safe Mode or Automatic Mode and reuse existing authorization |
+
+### Run a business
+
+| Skill | When to use |
+| --- | --- |
+| [business-strategy](skills/business-strategy/SKILL.md) | Choose a segment, price a service and test the offer |
+| [business-analysis](skills/business-analysis/SKILL.md) | Compare offers and calculate break-even against real capacity |
+| [business-management](skills/business-management/SKILL.md) | Plan staffing, handoffs and measurable improvements to daily operations |
+| [billing-automation](skills/billing-automation/SKILL.md) | Reconcile invoices, payments and duplicate subscription events |
+
+### Research and tools
+
+| Skill | When to use |
+| --- | --- |
+| [deep-research](skills/deep-research/SKILL.md) | Verify claims and resolve contradictory evidence |
+| [mathematics](skills/mathematics/SKILL.md) | Check proofs, derivations, assumptions and boundary cases |
+| [brave-browser](skills/brave-browser/SKILL.md) | Automate authorized tasks in a local Brave session |
+| [knowledge-catalog-discovery](skills/knowledge-catalog-discovery/SKILL.md) | Find Google Cloud catalog entries and inspect metadata |
+| [openterminal](skills/openterminal/SKILL.md) | Run a bounded job in a disposable local Docker environment |
+
+### Try a concrete task
+
+**Ansible** · [Three-host local lab](skills/ansible/references/operations.md)
+
+```text
+Use ansible. Prepare a rolling configuration change for the web group in staging.
+Show which hosts the limit selects, how to test one host first and how to prove
+a second run changes nothing. Prepare the files only. Do not connect to servers.
+```
+
+**Forgejo Actions** · [Runner example](skills/forgejo-actions/references/container.md)
+
+```text
+Use forgejo-actions. The linux job fails during Python 3.12 setup in Docker.
+Find the project's actual Python requirement and the first failing step.
+Propose the smallest workflow patch and a check inside the job container.
+```
+
+**Business analysis** · [Offline calculator](skills/business-analysis/scripts/break_even.py)
+
+```text
+Use business-analysis. We can deliver 36 plans a month at 85 each.
+Variable cost is 69 per plan and monthly fixed cost is 800, all in EUR.
+Calculate the shortfall and the price needed to cover costs at capacity.
+```
 
 Skills load selectively and supporting files are read only as needed. `safe-mode` provides a shared choice between Safe Mode and Automatic Mode. The collection is model-independent and contains no credentials or tool pre-approvals. Select the specialist matching the task and reuse a single expert team across related skills. When installing, check for an existing `safe-mode` ID and preserve the user's existing permission choices.
 
@@ -178,9 +241,10 @@ Python 3.10+ and PyYAML are required for the repository runner. No network is ne
 python -m pip install -r requirements.txt
 python scripts/catalog.py build
 python scripts/catalog.py check
+python -B -m unittest discover -s tests
 ```
 
-The runner validates source files, generates native catalogs and plugin manifests in Git, and builds deterministic distribution packages in `dist/`. It outputs equivalent source directories for each client and one ZIP per skill for supported skill upload interfaces.
+The runner validates source files, generates native catalogs and plugin manifests in Git, and builds deterministic distribution packages in `dist/`. It outputs equivalent source directories for each client and one ZIP per skill. The offline tests compare the packaged bytes with the sources, check README and scenario coverage, and exercise the break-even and network helpers. Use the [small-model trials](evaluation/scenarios.md#small-model-trials) to evaluate agent behavior separately.
 
 | Output | Purpose |
 | --- | --- |

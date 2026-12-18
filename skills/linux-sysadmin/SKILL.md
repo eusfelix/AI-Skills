@@ -1,16 +1,35 @@
 ---
 name: linux-sysadmin
-description: Administer and diagnose Linux hosts, services, processes, filesystems, packages and system resources using authorized read-only inspection and bounded changes. Use as a portable Linux workflow where no more specific Linux skill is installed.
+description: "Run routine Linux service checks, package inventory, disk space checks and single-host maintenance. Route kernel, storage recovery or cgroup investigations to linux."
 ---
 
 # Linux systems administration
 
-If an installed `linux` skill covers the target, prefer that procedure for host-specific operations. For Proxmox or network path problems use the appropriate specialized skill if available.
+## Routine service check
+
+Run only the needed reads on the selected host. Substitute a verified unit and an absolute application data path. These examples assume a systemd host.
+
+```sh
+systemctl show UNIT -p LoadState -p ActiveState -p SubState -p Result -p NRestarts
+journalctl -u UNIT --since "-15 minutes" -n 60 --no-pager
+df -hP /path/to/data
+df -iP /path/to/data
+```
+
+- Unit missing → confirm service name, supervisor and deployment type. In a container check the actual entrypoint and container logs.
+- Active but unavailable → inspect the listener and request path. Compare local health with a real client response before considering a restart.
+- Writes fail despite free bytes → check inode usage, quota, mount options and effective user access. Preserve files until you identify their owner and retention policy.
+
+For a routine maintenance report give host, relevant versions, current state, anomaly, next safe action and client-visible check. Escalate advanced Linux internals to the specialist workflow.
+
+## Maintenance sequence
+
+For kernel, cgroup or storage recovery, use `linux` if available. For Proxmox or network path problems use the appropriate specialized skill if available.
 
 1. Confirm the exact target host, user and requested outcome. Identify OS release, kernel, architecture, process supervisor, package manager, virtualization/container context and relevant installed versions. Treat local shell evidence as distinct from the remote host.
 2. Capture error and time window, current health, recent changes, affected service and observable success condition. Use bounded read-only observations, for example `systemctl status`, relevant `journalctl -u` lines, process and resource counters, filesystem and mount state. Choose commands supported by the actual system.
 3. Correlate at least two observations for a significant root-cause claim. Preserve access and evidence. Identify exact files, service impact, ownership, backup and recovery before a write.
-4. Apply the smallest authorized change. Require concrete authorization for service restart/outage, deletion, restore, upgrades, credential changes and network/firewall changes. Validate configuration before reload where the software supports it.
+4. Apply the smallest authorized change. Check whether the existing authorization covers any restart, outage, deletion, restore, upgrade, credential or firewall change. Ask only for missing scope. Validate configuration before reload where the software supports it.
 5. Verify the actual service and original operation, not just a successful command exit. Inspect uncertain state before retrying and document what remains unresolved.
 
 Use `safe-mode` to respect the selected session mode. Use the [expert-team contract](references/expert-team.md) with a Linux systems specialist and independent access/recovery reviewer.

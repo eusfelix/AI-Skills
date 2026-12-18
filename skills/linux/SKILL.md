@@ -1,9 +1,20 @@
 ---
 name: linux
-description: Diagnose, administer, secure and automate Linux systems, including services, performance, storage, packages, boot and access recovery. Use for advanced Linux host or guest operations; coordinate Proxmox platform changes with the proxmox skill and network incidents with network-diagnostics.
+description: "Diagnose advanced Linux internals and recovery, including boot, kernel, cgroups, I/O, storage layers, packages, SSH and access policy. Use linux-sysadmin for routine checks."
 ---
 
 # Advanced Linux administration
+
+## Match the symptom to the layer
+
+| Symptom | Compare | What changes the plan |
+| --- | --- | --- |
+| High load, CPU mostly idle | Runnable versus blocked tasks, I/O latency and pressure over the same interval | A blocked mount calls for dependency checks before CPU tuning |
+| Process killed with free RAM | Kernel events, cgroup memory limits and OOM counters near the event | A container limit can bind before host RAM runs out |
+| Space usage disagrees | Mount namespace, open deleted files, snapshots, inodes and quota | Locate the retained allocation before deleting data |
+| Access fails after policy change | Current session, second login, effective config and independent console | Preserve a working session until a new connection succeeds |
+
+Example. A worker dies every minute. Match PID and service restart timestamps to cgroup counters over two intervals. If the counter never changes and the unit logs an application exit, inspect the application failure before changing memory limits.
 
 ## Safe mode for sensitive decisions
 

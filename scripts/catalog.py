@@ -51,7 +51,8 @@ def skill_files(directory):
     if directory.is_symlink() or getattr(directory, "is_junction", lambda: False)():
         raise ValueError(f"Linked skill directory: {directory}")
     files = []
-    for path in sorted(directory.rglob("*")):
+    # WindowsPath sorts case-insensitively. Hash files in Linux order on every client.
+    for path in sorted(directory.rglob("*"), key=lambda item: item.relative_to(directory).parts):
         relative = path.relative_to(directory)
         if path.is_symlink() or getattr(path, "is_junction", lambda: False)():
             raise ValueError(f"Linked file or directory: {path}")

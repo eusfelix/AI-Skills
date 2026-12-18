@@ -1,0 +1,22 @@
+---
+name: billing-automation
+description: "Reconcile invoices, payment callbacks, WHMCS-style provisioning, subscription renewals, refunds and duplicate billing events. Use for technical workflows and ledger discrepancies."
+---
+
+# Billing and subscription automation
+
+Identify environment, tenant, currency, billing period and the authoritative system for invoice, settlement and entitlement. Use redacted identifiers. Start from the requested symptom and preserve source records.
+
+1. Trace invoice → attempt → provider transaction → captured or settled amount → internal ledger → provisioning action. Record event time and processing time separately. One invoice can have multiple attempts, partial payments, refunds and chargebacks.
+2. Reconcile amounts in the correct currency precision. Compare gross, fees, tax, allocations, net and outstanding amounts on their respective bases. Separate pending, failed, captured, refunded and disputed states. Never infer payment from a browser redirect.
+3. For callbacks verify authenticity with the provider's supported library and configured endpoint. Handle duplicates and out-of-order events. Use durable uniqueness scoped by provider, account and event ID, plus a business-level key for each provisioning effect. Two different events can describe one payment.
+4. Commit deduplication, state transition and a durable outbox entry together where supported. Acknowledge per provider contract after durable acceptance. Workers must reconcile uncertain remote results before retrying. Record failures for bounded retry and review. Keep an audit trail.
+5. Exercise a sandbox or synthetic fixture with duplicate, reordered, missing, partial and reversal cases. Compare ledger totals and count actual side effects. Keep live charges, refunds, customer messages and service suspension inside the exact authorized scope.
+
+Example. A captured payment arrives twice under different event IDs, then a late pending event arrives. Match the same transaction, verify provider state, preserve one valid allocation and check for exactly one entitlement. Investigate any duplicate before issuing a compensating transaction.
+
+Return a discrepancy table with evidence, proposed correction, affected parties, verification and outstanding decisions. Use current provider documentation for status definitions and retry semantics.
+
+[Stripe webhook delivery, retries and duplicate events](https://docs.stripe.com/webhooks)
+
+Use the selected `safe-mode` session preference for consequential actions. Follow the [expert-team contract](references/expert-team.md) with a billing systems engineer and an independent ledger and side-effect reviewer.

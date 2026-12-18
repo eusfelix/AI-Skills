@@ -1,9 +1,17 @@
 ---
 name: mikrotik
-description: Diagnose and configure MikroTik RouterOS routers over SSH or the RouterOS API. Use for MikroTik, RouterOS, WinBox, firewall, VLAN, routing, queues and router automation tasks. Detect exact version and installed features before version-specific commands; protect management access before configuration changes.
+description: "Diagnose and configure MikroTik RouterOS, including WinBox, bridge VLANs, WAN failover, firewall, NAT, VPN and queues over SSH or API."
 ---
 
 # MikroTik RouterOS
+
+## Trace a real client flow
+
+Write the failing source, ingress port, VLAN, destination, protocol and expected egress. Separate traffic to the router from forwarded traffic and router-originated tests. Map bridge membership and tagging, selected routing table, filter order, translations and return path. Check which path is hardware-offloaded or accelerated before treating a quiet counter as proof.
+
+Example. A guest receives DHCP but cannot reach HTTPS. Check gateway and DNS, then one fresh TCP connection from that guest. Compare forwarding and translation counters over the same interval, including return traffic. A router ping exercises a different path. Keep existing sessions intact while testing.
+
+The catalog's Automatic Mode preference and RouterOS interactive Safe Mode serve different purposes. Keep device recovery protection for access-sensitive work.
 
 ## Safe mode for sensitive decisions
 
@@ -48,7 +56,7 @@ Honor existing authorization for the requested change. Obtain missing authorizat
 
 Check both the changed feature and continued management access. Router-originated ping alone does not prove client traffic, DNS, NAT or VLAN forwarding. Inspect relevant logs using `topics` (not a fabricated `severity` property). Bound all monitoring commands and do not flush connections or reboot to “test” without justification and authorization.
 
-For successful changes, verify recovery timers are disarmed, then schedule cleanup for the exact backup/export filenames 30 days later using the router's verified clock and supported date syntax. Read back `next-run`; an invalid or unavailable scheduler must be reported, never hidden. Do not remove recovery protection while the outcome remains uncertain.
+After verified success, check that task recovery timers are disarmed. Schedule cleanup only when the exact backup/export files, scheduler and retention interval are authorized. Use the verified router clock and supported date syntax. Read back `next-run` and report any scheduling failure. Do not remove recovery protection while the outcome remains uncertain.
 
 Report what changed and why, observable verification, remaining uncertainty, backup names, protection status and cleanup timing. For read-only work, report findings and next action. Store only confirmed reusable lessons, tagged by version/device when specific; never store credentials or turn one past observation into a universal rule.
 

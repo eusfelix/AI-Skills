@@ -1,9 +1,17 @@
 ---
 name: skill-creator
-description: Create, audit, improve, test and package OpenCode agent skills. Use when the user asks for a new SKILL.md, reusable agent workflow, skill repair or a skill review. Ordinary work performed with an existing skill does not require this authoring workflow.
+description: "Create, improve, evaluate and package portable SKILL.md workflows, references and helpers for OpenCode, Codex and Claude Code."
 ---
 
 # Skill Creator for Agent Skills clients
+
+## Design for a small context window
+
+Start with a real failure the new skill should prevent. Give the agent the first discriminating check, how to interpret the result, the next action and what proves success. Keep one short worked example near the decision. Put optional branches behind local links. Make any required helper runnable from the installed skill directory.
+
+Test selection with only names and descriptions visible. For example, “design a backup dashboard” should favor interface design, while “verify that backups restore” should favor recovery. If selection fails, narrow overlapping descriptions before adding instructions. Test execution separately with the chosen skill and raw inputs.
+
+For smaller models, compare the same task before and after the edit with the same model, tools and context budget. Record selected ID, decisive observation, correct outcome, unsupported claims and tool failures. A structural pass is only packaging evidence. Report whether a target-model trial actually ran.
 
 ## Safe mode for sensitive decisions
 

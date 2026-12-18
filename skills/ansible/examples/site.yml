@@ -1,0 +1,46 @@
+---
+- name: Practice a rolling configuration change on local aliases
+  hosts: lab
+  gather_facts: false
+  become: false
+  strategy: linear
+  serial: [1, 2]
+  any_errors_fatal: true
+  vars:
+    lab_file: "{{ playbook_dir }}/{{ inventory_hostname }}.conf"
+    desired_content: "node={{ inventory_hostname }}\n"
+  tasks:
+    - name: Restrict the example to the bundled local aliases
+      ansible.builtin.assert:
+        that:
+          - ansible_connection == 'local'
+          - inventory_hostname in ['lab01', 'lab02', 'lab03']
+
+    - name: Render one non-sensitive file per simulated node
+      ansible.builtin.copy:
+        content: "{{ desired_content }}"
+        dest: "{{ lab_file }}"
+        mode: "0600"
+        follow: false
+      notify: Report configuration change
+
+    - name: Run pending handlers before verification
+      ansible.builtin.meta: flush_handlers
+
+    - name: Verify the applied file
+      when: not ansible_check_mode
+      block:
+        - name: Read back the managed example
+          ansible.builtin.slurp:
+            src: "{{ lab_file }}"
+          register: applied
+
+        - name: Compare bytes with the intended state
+          ansible.builtin.assert:
+            that:
+              - (applied.content | b64decode) == desired_content
+
+  handlers:
+    - name: Report configuration change
+      ansible.builtin.debug:
+        msg: "Updated {{ inventory_hostname }}"

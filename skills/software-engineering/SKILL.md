@@ -1,9 +1,24 @@
 ---
 name: software-engineering
-description: Implement, debug, review or refactor software in an existing codebase while preserving contracts, handling regressions and verifying behavior. Use for repository changes and substantial design work; skip general coding explanations and simple snippets.
+description: "Implement, debug, review and refactor application code, APIs and data migrations. Use web-design for visual composition and git-forgejo for repository operations."
 ---
 
 # Software engineering
+
+## Decide what must stay true
+
+Trace one concrete input through the public entry point, validation, state change and returned result. Write a minimal failing example or name the observable gap. Identify who else calls the same function and which old records must still load.
+
+| Change | Failure to exercise | Proof |
+| --- | --- | --- |
+| API contract | Missing field, explicit null, zero, old client | Compare status, body and persisted state |
+| Async write | Timeout after commit, duplicate delivery, two workers | One intended effect and a recoverable result |
+| Schema migration | Old row, interrupted backfill, mixed app versions | Reconciliation query plus application read |
+| UI interaction | Slow response, invalid input, refresh or back | Actual controls, durable result and error recovery |
+
+Example. Retrying an order after a timeout creates two rows. Trace when the idempotency key is created and enforce uniqueness at the durable boundary. Test concurrent replay of the same key and the same key with conflicting payloads. A disabled button only covers one client.
+
+## Implementation and review
 
 1. Inspect project instructions, entry points, callers, existing tests and working-tree state. Identify the expected behavior and a reproducible failing case or concrete acceptance criterion. Preserve independent user edits.
 2. Trace the behavior through the normal entry point. Identify affected interfaces, data, error paths and concurrency or retry assumptions. Choose the smallest coherent change and reuse existing logic that preserves the required behavior.

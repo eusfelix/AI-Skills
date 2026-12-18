@@ -1,9 +1,15 @@
 ---
 name: knowledge-catalog-discovery
-description: Find and inspect Google Cloud Knowledge Catalog (Dataplex) assets, Entry metadata, relationships and aspect types. Use for catalog discovery and metadata questions; executing SQL, sampling table contents or changing catalog entries requires another workflow.
+description: "Locate Google Cloud Dataplex assets, aspects, ownership, schema and relationships through read-only metadata discovery."
 ---
 
 # Knowledge Catalog discovery
+
+## Resolve ambiguous asset names
+
+Start with the exact business question and allowed project. Preserve the full resource name at each step. If two datasets both have an orders entry, compare their environment, owner, location, grain, schema, lineage and metadata timestamps. Rank by intended use. A newer staging entry may be less suitable than a documented production dataset.
+
+For a request such as “Which table supplies monthly net revenue?”, check currency, time grain, refunds, tax definition and the documented downstream consumer. Show each supporting field and mark missing definitions. If the returned metadata cannot distinguish candidates, ask for the relevant environment or owner. Validate identity before recommending a resource. Keep dry-run output local when queries contain private terms.
 
 ## Safe mode for sensitive decisions
 

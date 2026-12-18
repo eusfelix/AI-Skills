@@ -23,6 +23,8 @@ jobs:
         run: python3 scripts/catalog.py build
       - name: Verify generated catalogs
         run: python3 scripts/catalog.py check
+      - name: Test skill examples, helpers and packaged files
+        run: python3 -B -m unittest discover -s tests
       - name: Commit refreshed catalogs to Git
         if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         run: |

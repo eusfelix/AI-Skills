@@ -1,0 +1,27 @@
+---
+name: database-operations
+description: "Diagnose SQL latency, lock contention, replication lag, capacity and production schema migrations for PostgreSQL, MySQL or MariaDB."
+---
+
+# Database operations
+
+Identify engine and version, database, environment, primary or replica, tenant scope and connection path. Ask for the smallest redacted sample including parameter types and timing. Check clock, deployment window, transaction semantics and actual privileges. Use read-only metadata first.
+
+## Diagnose by symptom
+
+- **Slow query** — Compare latency distribution, frequency and rows returned with a healthy interval. Inspect a plan without execution first. Check estimates, filter selectivity, join order, casts, sort spills and existing index prefixes. Execution-based plan tools can run the statement. Use an isolated representative copy for expensive or mutating tests.
+- **Blocked writes** — Map waiter → blocker → transaction start → owning request. Separate lock waits from long execution and pool starvation. Resolve the cause with the application owner. Terminating a session can initiate expensive rollback.
+- **Stale reads** — Compare committed state at the writer and the actual reader, replica replay position, transaction snapshot and application cache. Establish lag units and observation time. For read-after-write requirements consider scoped writer reads before topology changes.
+- **Connection exhaustion** — Compare pool sizes times process replicas to the usable database budget. Include migrations, workers and management reserve. Inspect checkout time and idle transactions before increasing limits.
+
+## Change data or schema
+
+1. Review compatibility, lock behavior and implicit commits for the exact engine. Estimate affected rows, temporary space, replication impact and recovery. Preview the same predicate and tenant scope. Recheck counts in the write context to detect races.
+2. Prefer additive changes, compatible readers and writers, then bounded backfill by stable unique key with a saved cursor. Make retries idempotent and avoid overwriting newer writes. Pause on excess lag, blocking, errors or unexpected affected counts.
+3. Verify totals by partition, nulls, duplicates, constraints and application success under both old and new clients. Retire old structures only after rollback dependencies expire and removal is authorized.
+
+Example. A list endpoint slows after deep pagination. Compare first and late pages. For cursor pagination, use a stable tie breaker such as creation time plus ID, matching the sort direction and index. Test equal timestamps and concurrent inserts for skipped or repeated rows. Return the plan evidence, residual risk and a reproducible check.
+
+[PostgreSQL EXPLAIN and the execution effects of ANALYZE](https://www.postgresql.org/docs/current/sql-explain.html)
+
+Use the selected `safe-mode` session preference for consequential actions. Follow the [expert-team contract](references/expert-team.md) with a database engineer and an independent migration and integrity reviewer.

@@ -11,6 +11,7 @@ python -m pip install -r requirements.txt
 python scripts/catalog.py build
 python scripts/catalog.py check
 python -B scripts/check_selection.py
+python -B -m unittest -v evaluation.test_instructions
 python -B -m unittest discover -s tests
 python -B skills/skill-creator/scripts/self_test.py
 node --test tests/portable.test.js
@@ -31,6 +32,14 @@ The runner validates source files, generates native catalogs and plugin manifest
 | `dist/archives/<id>.zip` | Portable individual skill archive, with the required top-level skill directory |
 
 The catalog version for each skill is derived from its content, including supporting files. Updating a skill changes its catalog version and increments the shared plugin's patch version. Forgejo Actions builds and checks catalogs on each push or pull request. On `main`, the workflow commits changed generated JSON manifests back to the same repository using the automatic repository-scoped token. Pull requests generate and validate files without publishing them. The runner uses the `linux` label and a Node/Debian job container with system Python, avoiding platform-specific Python tool-cache downloads.
+
+## Global instructions
+
+OpenCode loads [reasoning](instructions/reasoning.md) and [routing](instructions/skill-routing.md) directly from their public URLs when configured. They stay outside the versioned skill folders. Changes to these files alone do not bump plugin versions. Keep them short because they apply across projects.
+
+The runner checks their combined 450-word budget, the eight helper routes, all referenced skill IDs in both indexes, and the URLs and order in the [setup prompt](README.md#opencode-setup-on-a-new-machine) and JSON example. Reserve inline code in both instruction files for exact skill IDs and the `skill` tool. Keep one Markdown row per helper. When adding a route, update the expected set in [the tests](evaluation/test_instructions.py) and include bilingual cases in [selection.tsv](evaluation/selection.tsv).
+
+The routing test ranks the actual trigger phrases against the helper, combination and unrelated prompts. It includes a deliberate swapped-route check. This offline suite cannot verify HTTP availability, model decisions or the installed client's active context. Use the README smoke test to observe an actual skill call separately.
 
 ## Selection regression checks
 

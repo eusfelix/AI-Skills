@@ -237,6 +237,25 @@
       ]
     },
     {
+      "id": "home-assistant",
+      "description": "Design and debug Home Assistant automations, YAML, Jinja templates, helpers, dashboards, MQTT, ESPHome, Zigbee, Z-Wave, Matter, Thread, energy, backups, upgrades and recovery.",
+      "version": "27255fc204303b3e3ec9d295aad02efdbedeaf0bf967f3cd0abd4a8f56817aff",
+      "path": "skills/home-assistant/SKILL.md",
+      "files": [
+        "skills/home-assistant/SKILL.md",
+        "skills/home-assistant/examples/demand_lab.yaml",
+        "skills/home-assistant/references/automations.md",
+        "skills/home-assistant/references/devices.md",
+        "skills/home-assistant/references/energy.md",
+        "skills/home-assistant/references/expert-team.md",
+        "skills/home-assistant/references/lab.md",
+        "skills/home-assistant/references/operations.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
       "id": "knowledge-catalog-discovery",
       "description": "Locate Google Cloud Dataplex assets, aspects, ownership, schema and relationships through read-only metadata discovery.",
       "version": "b5b19f805d2d0fbc857ceeedb8cf759b61be88615d78ddcfae7b0129c2acf7ea",
@@ -281,6 +300,27 @@
       "files": [
         "skills/linux-sysadmin/SKILL.md",
         "skills/linux-sysadmin/references/expert-team.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
+      "id": "mail-server-management",
+      "description": "Administer Exim, Postfix and Dovecot. Diagnose SMTP queues, IMAP, LMTP, spam, blacklists and blocklists, sender reputation, deliverability, SPF, DKIM, DMARC, TLS and mail migrations.",
+      "version": "9594f01e23ef14263c5a5bb6d43ee20d2707730afa439e3d593e77270ed94766",
+      "path": "skills/mail-server-management/SKILL.md",
+      "files": [
+        "skills/mail-server-management/SKILL.md",
+        "skills/mail-server-management/examples/aggregate.xml",
+        "skills/mail-server-management/references/authentication.md",
+        "skills/mail-server-management/references/expert-team.md",
+        "skills/mail-server-management/references/mailbox.md",
+        "skills/mail-server-management/references/operations.md",
+        "skills/mail-server-management/references/reports.md",
+        "skills/mail-server-management/references/reputation.md",
+        "skills/mail-server-management/references/transport.md",
+        "skills/mail-server-management/scripts/dmarc_summary.py"
       ],
       "dependencies": [
         "safe-mode"

@@ -1,0 +1,66 @@
+# Isolated test instance only. This package controls a virtual helper.
+input_boolean:
+  ai_lab_enabled:
+    name: AI lab enabled
+    initial: false
+  ai_lab_demand:
+    name: AI lab demand
+    initial: false
+
+input_number:
+  ai_lab_temperature:
+    name: AI lab temperature
+    min: 0
+    max: 40
+    step: 0.5
+    initial: 21
+    unit_of_measurement: "°C"
+
+automation:
+  - id: ai_skills_demand_lab_v1
+    alias: AI skills - virtual demand with hysteresis
+    mode: restart
+    triggers:
+      - trigger: homeassistant
+        event: start
+      - trigger: state
+        entity_id:
+          - input_boolean.ai_lab_enabled
+          - input_number.ai_lab_temperature
+        to: null
+    actions:
+      - choose:
+          # Any state other than enabled + a valid helper value clears demand.
+          - conditions:
+              - condition: not
+                conditions:
+                  - condition: and
+                    conditions:
+                      - condition: state
+                        entity_id: input_boolean.ai_lab_enabled
+                        state: "on"
+                      - condition: numeric_state
+                        entity_id: input_number.ai_lab_temperature
+                        above: -1
+                        below: 41
+            sequence:
+              - action: input_boolean.turn_off
+                target:
+                  entity_id: input_boolean.ai_lab_demand
+          - conditions:
+              - condition: numeric_state
+                entity_id: input_number.ai_lab_temperature
+                below: 20
+            sequence:
+              - action: input_boolean.turn_on
+                target:
+                  entity_id: input_boolean.ai_lab_demand
+          - conditions:
+              - condition: numeric_state
+                entity_id: input_number.ai_lab_temperature
+                above: 22
+            sequence:
+              - action: input_boolean.turn_off
+                target:
+                  entity_id: input_boolean.ai_lab_demand
+        # The inclusive 20-22 band intentionally has no action.

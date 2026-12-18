@@ -155,6 +155,20 @@
       ]
     },
     {
+      "name": "home-assistant",
+      "version": "27255fc204303b3e3ec9d295aad02efdbedeaf0bf967f3cd0abd4a8f56817aff",
+      "files": [
+        "SKILL.md",
+        "examples/demand_lab.yaml",
+        "references/automations.md",
+        "references/devices.md",
+        "references/energy.md",
+        "references/expert-team.md",
+        "references/lab.md",
+        "references/operations.md"
+      ]
+    },
+    {
       "name": "knowledge-catalog-discovery",
       "version": "b5b19f805d2d0fbc857ceeedb8cf759b61be88615d78ddcfae7b0129c2acf7ea",
       "files": [
@@ -187,6 +201,22 @@
       "files": [
         "SKILL.md",
         "references/expert-team.md"
+      ]
+    },
+    {
+      "name": "mail-server-management",
+      "version": "9594f01e23ef14263c5a5bb6d43ee20d2707730afa439e3d593e77270ed94766",
+      "files": [
+        "SKILL.md",
+        "examples/aggregate.xml",
+        "references/authentication.md",
+        "references/expert-team.md",
+        "references/mailbox.md",
+        "references/operations.md",
+        "references/reports.md",
+        "references/reputation.md",
+        "references/transport.md",
+        "scripts/dmarc_summary.py"
       ]
     },
     {

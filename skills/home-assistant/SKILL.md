@@ -1,0 +1,30 @@
+---
+name: home-assistant
+description: "Design and debug Home Assistant automations, YAML, Jinja templates, helpers, dashboards, MQTT, ESPHome, Zigbee, Z-Wave, Matter, Thread, energy, backups, upgrades and recovery."
+---
+
+# Home Assistant
+
+Start with the intended behavior in everyday language. Identify the input, exact entity or event, required conditions, desired output, manual override and safe behavior if data, power or connectivity disappears. For troubleshooting, use one failed occurrence and a known-good one with local time, time zone and offset.
+
+## Pick the first broken link
+
+1. Identify Home Assistant Core version, installation type, configuration owner, integration and firmware. Windows, Linux and macOS can all be operator machines. Separate browser, host, container, integration, bridge and device. Avoid assuming a local shell can see the server's devices or files.
+2. Follow physical observation -> device update -> integration -> entity state and attributes -> trigger -> conditions -> chosen action -> device acknowledgement -> independent observation. Stop at the first discrepancy. For a dashboard-only problem compare the underlying state with the card first.
+3. For design work, return a minimal patch for the correct editor or file, the input/output contract, failure behavior and a reversible test. For offline work use only sanitized exports or the included lab.
+
+| Task or symptom | Start here |
+| --- | --- |
+| YAML, Jinja, blueprint, missed or repeated action, race or restart | [Automation traces and resilient design](references/automations.md) |
+| MQTT, ESPHome, Zigbee, Z-Wave, Matter, Thread, unavailable devices | [Device and network isolation](references/devices.md) |
+| Energy spikes, history, dashboard cards or database growth | [Measurement and storage](references/energy.md) |
+| Install, upgrade, secure remote access, recover a failed instance | [Operations and recovery](references/operations.md) |
+| Practice thresholds, overrides and failure states without hardware | [Virtual demand lab](references/lab.md) |
+
+## Protect people and property
+
+Use `safe-mode` and the [expert-team contract](references/expert-team.md). Assign an automation/integration specialist and an independent reviewer for physical hazards, privacy and recovery. A design request gives no access to a home. Do not trigger actions, change states, publish messages, pair devices or restart services to collect evidence without appropriate authorization. Even a virtual state change can start other automations.
+
+Keep locks, gates, alarms, smoke/CO protection, heat, water, vehicles and high loads under local safety controls. Preserve physical interlocks and emergency/manual operation. If the safe fallback is unknown, stop at simulation and identify the missing decision. Turning everything off can itself be unsafe. Keep household routines, addresses, camera media, device keys and signed URLs private.
+
+Finish with what was observed, which path actually ran, what is inferred, the smallest correction, a negative test and rollback. Distinguish static checks, simulated transitions, a native trace and actual physical confirmation. Match official references to the installed release and local configuration.

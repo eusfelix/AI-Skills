@@ -57,6 +57,8 @@ Ordinary explanations, calculations and drafting can proceed directly. Before a 
 | [windows-management](skills/windows-management/SKILL.md) | Diagnose Windows 10, 11 and Server, including Server Core, GPO, AD, updates, SMB, RDP and Hyper-V |
 | [docker](skills/docker/SKILL.md) | Build and test images with BuildKit, debug Engine, storage, resource limits and registries |
 | [docker-compose](skills/docker-compose/SKILL.md) | Review overrides, secrets, networks, health, migrations and rollback across services |
+| [mail-server-management](skills/mail-server-management/SKILL.md) | Trace Exim, Postfix and Dovecot deliveries, diagnose spam and blocklists, inspect SPF, DKIM and DMARC |
+| [home-assistant](skills/home-assistant/SKILL.md) | Debug automations, templates, MQTT and radio networks, reconcile energy data and plan recovery |
 | [cpanel-whm](skills/cpanel-whm/SKILL.md) | Manage hosting accounts, transfers, PHP, AutoSSL, DNS, mail and recovery |
 | [web-hosting](skills/web-hosting/SKILL.md) | Diagnose TLS, virtual hosts, PHP-FPM, reverse proxies and 502 errors |
 | [proxmox](skills/proxmox/SKILL.md) | Plan fleet maintenance, [node evacuation](skills/proxmox/references/drain.md), [disk layouts](skills/proxmox/references/disks.md), [performance](skills/proxmox/references/performance.md) and [Proxmox Backup Server](skills/proxmox/references/pbs.md) |
@@ -111,6 +113,22 @@ Use the same catalog from all three systems. Identify the workstation, the actua
 ### Try a concrete task
 
 For product-specific work, the skills link to vendor documentation and ask the agent to check the installed version and effective configuration. For an offline review, supply redacted examples and specify that no systems may be contacted.
+
+**Mail servers** · [DMARC report lab](skills/mail-server-management/references/reports.md)
+
+```text
+Use mail-server-management and the bundled XML example offline. Count messages
+by alignment outcome. Why can SPF and DKIM both pass while DMARC fails?
+What evidence would you need before changing policy? Do not send mail or run DNS queries.
+```
+
+**Home Assistant** · [Virtual demand lab](skills/home-assistant/references/lab.md)
+
+```text
+Use home-assistant and the bundled demand lab. Simulate enabling at 21 °C,
+then readings of 19, 21, 22, 23 and unavailable. Show each branch and output.
+What if the sensor disappears while demand is on? Do not connect to a home.
+```
 
 **Proxmox** · [Offline capacity example](skills/proxmox/examples/drain.json)
 

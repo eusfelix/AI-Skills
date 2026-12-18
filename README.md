@@ -2,7 +2,7 @@
 
 Portable, task-specific skills for OpenCode, Claude Code, Codex and other clients implementing the [Agent Skills standard](https://agentskills.io/). The canonical source is `skills/<id>/SKILL.md`. Keep the instructions independent of the inference model and gateway.
 
-## First release
+## Skills
 
 | Skill | When to use |
 | --- | --- |
@@ -14,9 +14,17 @@ Portable, task-specific skills for OpenCode, Claude Code, Codex and other client
 | [troubleshooting](skills/troubleshooting/SKILL.md) | Cross-component diagnosis and recovery |
 | [business-analysis](skills/business-analysis/SKILL.md) | Decision analysis, metrics and economic trade-offs |
 | [mathematics](skills/mathematics/SKILL.md) | Proofs, derivations and substantive quantitative reasoning |
+| [brave-browser](skills/brave-browser/SKILL.md) | Authorized local Brave browser automation |
+| [knowledge-catalog-discovery](skills/knowledge-catalog-discovery/SKILL.md) | Google Cloud knowledge catalog discovery |
+| [linux](skills/linux/SKILL.md) | Practical Linux administration and operational workflows |
+| [mikrotik](skills/mikrotik/SKILL.md) | RouterOS diagnostics and safe configuration |
+| [network-diagnostics](skills/network-diagnostics/SKILL.md) | Layered network troubleshooting |
+| [openterminal](skills/openterminal/SKILL.md) | Disposable Docker-based Linux execution |
+| [proxmox](skills/proxmox/SKILL.md) | Proxmox VE and backup service operations |
+| [skill-creator](skills/skill-creator/SKILL.md) | Authoring, validating and packaging reusable skills |
 | [safe-mode](skills/safe-mode/SKILL.md) | Authorization, impact, safe execution and recovery for consequential actions |
 
-The set has no tool pre-approvals, secrets, organization-specific facts, or required model names. Skills load selectively and supporting files are read only as needed. `safe-mode` is included as a shared safety workflow for the domain skills. If a client already supplies a more specialized Linux or networking skill, prefer the existing specialist. When installing, check for an existing `safe-mode` ID and preserve the user's existing permission choices.
+The set has no tool pre-approvals, secrets, organization-specific facts, or required model names. Skills load selectively and supporting files are read only as needed. `safe-mode` is included as a shared safety workflow for the domain skills. Select the specialist matching the task and reuse a single expert team across related skills. When installing, check for an existing `safe-mode` ID and preserve the user's existing permission choices.
 
 ## Build and validate
 
@@ -58,7 +66,7 @@ Invoke explicitly when appropriate: OpenCode `@deep-research`, Claude Code `/dee
 
 The Git repository is the distribution source. Claude Code can register its Git marketplace directly, and Codex supports a Git-backed marketplace using the same repository. Both marketplaces reference the shared bundle at the repository root, which contains all source skills. The neutral `catalog.json` can be used by other agent clients or a future adapter.
 
-Client registration and installation are deferred. The catalog files are prepared and maintained automatically, independently of any running inference gateway.
+Clients can register the generated catalog or a periodically updated Git checkout. The catalog files are prepared and maintained automatically, independently of any running inference gateway.
 
 ## Maintenance
 

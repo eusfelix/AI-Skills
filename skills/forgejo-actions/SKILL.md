@@ -5,6 +5,8 @@ description: "Build, debug and verify Forgejo Actions workflows, Docker runners,
 
 # Forgejo Actions and runners
 
+Separate the workstation, runner host and job environment. Inspect `runs-on`, the executor, container OS and selected shell. Shell examples for a Linux job run there even if the workflow is edited from Windows or macOS.
+
 Identify the repository, event, ref, workflow path, run ID and failing commit. Compare the job with the last successful run on the same runner class. Recover the first failing step and exit status before editing YAML. Redact logs.
 
 ## Pick the failing layer

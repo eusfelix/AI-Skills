@@ -5,6 +5,8 @@ description: "Solve proofs, equations, optimization, probability and statistics 
 
 # Mathematics
 
+No OS-specific software is required. Keep intermediate values exact where feasible. State decimal conventions, units and rounding when transferring results between software or locales.
+
 ## Choose the proof or calculation
 
 | Task | Start with | Typical invalid shortcut |

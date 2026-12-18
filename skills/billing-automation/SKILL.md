@@ -5,6 +5,8 @@ description: "Reconcile invoices, payment callbacks, WHMCS-style provisioning, s
 
 # Billing and subscription automation
 
+Use a sandbox provider or offline fixtures on any OS. Preserve raw payload bytes across transports. Avoid shell pipelines that re-encode JSON, change line endings or convert identifiers to numbers.
+
 Identify environment, tenant, currency, billing period and the authoritative system for invoice, settlement and entitlement. Use redacted identifiers. Start from the requested symptom and preserve source records.
 
 1. Trace invoice → attempt → provider transaction → captured or settled amount → internal ledger → provisioning action. Record event time and processing time separately. One invoice can have multiple attempts, partial payments, refunds and chargebacks.

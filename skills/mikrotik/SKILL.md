@@ -1,6 +1,6 @@
 ---
 name: mikrotik
-description: "Diagnose and configure MikroTik RouterOS, including WinBox, bridge VLANs, WAN failover, firewall, NAT, VPN and queues over SSH or API."
+description: "Diagnose and configure MikroTik RouterOS, from Windows, Linux or macOS, including WinBox, bridge VLANs, WAN failover, firewall, NAT, VPN and queues over SSH or API."
 ---
 
 # MikroTik RouterOS
@@ -17,7 +17,7 @@ The catalog's Automatic Mode preference and RouterOS interactive Safe Mode serve
 
 Use `safe-mode` alongside this skill to respect the user's selected Safe Mode or Automatic Mode for the session. Follow applicable runtime permissions and verify technical outcomes.
 
-Resolve the user's concrete networking problem with the smallest verified change. Prefer SSH and the LAN management path. Use the target, username and authentication supplied for this task or an explicitly selected saved connection. Never guess a target or default password. Local helpers require Node.js 22+, PowerShell and OpenSSH.
+Resolve the user's concrete networking problem with the smallest verified change. Prefer SSH and the LAN management path. Use the target, username and authentication supplied for this task or an explicitly selected saved connection. Never guess a target or default password. The shared SSH helper uses Node.js 22+ and OpenSSH on Windows, Linux and macOS. PowerShell is optional. The API helper needs only Node.js.
 
 ## Required expert team
 
@@ -27,12 +27,19 @@ For every top-level invocation, use a RouterOS/networking specialist and an inde
 
 Read-only diagnosis needs no backup, rollback scheduler or router writes. Batch independent, bounded reads in one SSH connection when syntax is known. Start with identity, resource/version and the relevant subsystem; avoid full exports for a narrow question.
 
-```powershell
-& "<skill_dir>/scripts/ros.ps1" -Router ROUTER_IP -User USER -Port 22 -Cmd '/system resource print'
-& "<skill_dir>/scripts/ros.ps1" -Router ROUTER_IP -User USER -Port 22 -Cmd '@C:/path/to/work/probe.rsc'
+Verify the router host-key fingerprint through a trusted channel before enrollment. Use the existing verified OpenSSH known_hosts entry. Replace the placeholders and run from a private workspace in PowerShell, Bash or zsh.
+
+```text
+node "<skill_dir>/scripts/ssh.js" --router=ROUTER_IP --user=USER --dry-run '/system resource print'
+node "<skill_dir>/scripts/ssh.js" --router=ROUTER_IP --user=USER '/system resource print'
+node "<skill_dir>/scripts/ssh.js" --router=ROUTER_IP --user=USER '@work/probe.rsc'
 ```
 
-Use key/agent authentication when available. Verify the router host-key fingerprint through a trusted channel and enroll it in OpenSSH known_hosts before first contact. The helper requires an existing verified key. For supplied password authentication, use `MIKROTIK_PASS` in the process environment rather than putting secrets in command lines; the helper scopes askpass to the SSH child. Existing `-Pass` calls remain compatible but command-line secrets are discouraged. `-DryRun` shows the request without connecting and omits the authentication password. `-TimeoutSec` bounds connection setup; `-CommandTimeoutSec` bounds the whole command (default 60 seconds). A timeout does not prove the remote command failed.
+- Prefer the agent or `--key=FILE`. For an alternate trusted host file use `--known-hosts=FILE`. Quote the entire argument when paths contain spaces. A dry run prints the command or file contents, so use only non-sensitive probes.
+- For password login explicitly pass `--password-env` with `MIKROTIK_PASS` injected by the existing secret manager into that process. Use a current OpenSSH client with [forced askpass support](https://man.openbsd.org/ssh#SSH_ASKPASS_REQUIRE). On Linux and macOS the short-lived executable needs a private writable temporary location permitting execution. If unavailable, use key/agent authentication. Never put credentials into arguments, examples or history.
+- Use `--port=22`, `--connect-timeout=10` and `--timeout=60` to adjust the port, setup and whole-command limits in seconds. A timeout leaves the remote outcome uncertain. Read back state before retrying.
+- The optional PowerShell adapter still accepts `& "<skill_dir>/scripts/ros.ps1" -Router ROUTER_IP -User USER -Cmd '/system resource print' -DryRun`. It also reads MIKROTIK_PASS automatically. The shared Node CLI requires the explicit password switch.
+- If Node is unavailable, an existing key and OpenSSH suffice for a bounded read. Use an outer execution deadline and `ssh -T -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=10 USER@ROUTER_IP '/system resource print'`.
 
 Probe exact RouterOS version, board and installed packages before feature-specific syntax. Check the current topology and management route even for a previously seen router. Read [references/version-and-diagnostics.md](references/version-and-diagnostics.md) for common traps and subsystem probes. An explicitly selected private inventory may be supplied separately via `MIKROTIK_INVENTORY_FILE` or `~/.config/ai-skills/private/mikrotik/local-routers.md`. Read only the relevant target and verify live state. Keep deployment inventories outside the public catalog.
 

@@ -5,6 +5,8 @@ description: "Choose a target market, product positioning, pricing model, new se
 
 # Business strategy and pricing
 
+No desktop application is required. Present offers and assumptions in a portable comparison table. Keep currency, market and billing period visible when transferring to a worksheet.
+
 Frame a real choice. Identify who buys, who uses the service, which problem creates urgency, current alternative, geography, time horizon and constraints. State the decision that changes if an assumption proves false.
 
 1. Segment by buying trigger, pain, willingness to pay, reachability and cost to serve. Use interviews, lost deals, support requests or actual transactions. Label hypotheses. Competitor list prices need date, scope, contract length, tax and service level before comparison.

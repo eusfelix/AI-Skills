@@ -5,6 +5,8 @@ description: "Implement, debug, review and refactor application code, APIs and d
 
 # Software engineering
 
+Detect the project runtime and active shell. Respect the repository's Windows, Linux and macOS support matrix. Test path quoting, file case, line endings and executable permissions where relevant. Report untested platforms.
+
 ## Decide what must stay true
 
 Trace one concrete input through the public entry point, validation, state change and returned result. Write a minimal failing example or name the observable gap. Identify who else calls the same function and which old records must still load.

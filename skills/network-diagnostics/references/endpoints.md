@@ -16,6 +16,20 @@ The TCP and route-diagnostic switches are separate parameter sets. A route diagn
 
 Use `curl.exe` explicitly on Windows if curl is present; `curl` may resolve to a different PowerShell command. Inspect the app's actual proxy and trust configuration when its behavior differs from a CLI probe. Do not dump environment variables containing credentials.
 
+## macOS
+
+Use the actual Mac or a shell on the affected Mac. A Linux VM on that Mac has its own interfaces and resolver.
+
+| Question | Read-only observation |
+| --- | --- |
+| Which interface is active? | `networksetup -listallhardwareports`, then `ifconfig en0` using the observed interface |
+| Which gateway or VPN path wins? | `route -n get 192.0.2.10` and `route -n get -inet6 2001:db8::10`. Compare the selected interface with the expected tunnel |
+| Which DNS scope applies? | `scutil --dns` and `dscacheutil -q host -a name app.example.test` |
+| Which process listens? | `lsof -nP -iTCP:443 -sTCP:LISTEN` on the service host. Visibility depends on permissions |
+| Does the service answer? | Use the bounded curl probe in [DNS and HTTP checks](dns-tls-http.md) against the intended hostname |
+
+Check the local manual for available options. Redact internal addresses and domains when sharing results. Use the host tool's deadline instead of assuming GNU timeout is installed.
+
 ## Linux
 
 Inspect `uname -r` and `/etc/os-release`, then narrow to relevant devices/services:

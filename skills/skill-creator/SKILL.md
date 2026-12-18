@@ -31,10 +31,12 @@ Choose the requested location. For OpenCode-only global installation use `~/.con
 
 ## Create or revise
 
+Design for agents on Windows, Linux and macOS. Separate the operator system from the target OS. Prefer portable runtimes, UTF-8, relative links and quoted argument arrays. Include fallbacks for OS-specific commands. Run examples from a scratch workspace with Python 3.10+ and PyYAML. Replace `python` with `python3` or `py -3` as installed. Check paths with spaces, non-ASCII text and case-sensitive filenames. Report exactly which platforms were exercised.
+
 For a new skill, work in a staging directory and initialize only the resources it needs:
 
-```powershell
-python "<skill_dir>/scripts/init_skill.py" report-builder --path 'C:/path/to/work/skills' --description 'Create recurring project reports from supplied metrics and notes.' --resources references
+```text
+python "<skill_dir>/scripts/init_skill.py" report-builder --path './work/skills' --description 'Create recurring project reports from supplied metrics and notes.' --resources references
 ```
 
 The initializer creates a scaffold with the required expert-team reference; complete the role assignments and workflow before installation. It refuses an existing destination. For an existing skill, preserve a recoverable copy outside its discovery tree and edit in place or in a staging copy. Do not reinitialize it or discard supported metadata, dependencies or invocation preferences.
@@ -53,8 +55,8 @@ Use the required independent evaluator on representative requests, giving it the
 
 Run the bundled validator on the finished directory:
 
-```powershell
-python "<skill_dir>/scripts/validate_skill.py" 'C:/path/to/work/skills/report-builder' --json
+```text
+python "<skill_dir>/scripts/validate_skill.py" './work/skills/report-builder' --json
 ```
 
 It checks the portable authoring profile: YAML, aligned identity, metadata, inline local links, scaffolds, Python syntax and resource paths. This profile is deliberately stricter than OpenCode v2 runtime discovery. It never executes skill helpers. Errors block packaging; warnings need judgment. Structural validity does not prove correct selection, sound decisions, secure code or successful runtime behavior. Fix demonstrated failures, rerun affected checks and stop when the acceptance criteria are met.
@@ -65,8 +67,8 @@ Review the final diff, preserve the original when updating, then install only th
 
 For a portable archive, validate and package:
 
-```powershell
-python "<skill_dir>/scripts/package_skill.py" 'C:/path/to/work/skills/report-builder' --output 'C:/path/to/outputs/report-builder.zip'
+```text
+python "<skill_dir>/scripts/package_skill.py" './work/skills/report-builder' --output './outputs/report-builder.zip'
 ```
 
 The packager refuses overwriting an archive, paths outside the skill and linked resources. It excludes runtime caches and version-control files. Report what improved, what was tested, installation location and any material limitation. Keep test artifacts outside the installed skill. Learn from confirmed failures by correcting the relevant rule; do not automatically append every session's history.

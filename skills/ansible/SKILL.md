@@ -9,7 +9,7 @@ Translate the request into desired state, exact inventory, allowed hosts, permit
 
 ## Select the right hosts
 
-1. Use a supported control environment such as Linux, a configured WSL distribution or an approved execution image. Check `ansible --version` for the controller, Python and effective config file. Check required collections, OS families, managed Python and privilege escalation needs. Inspect trusted playbooks, plugins, inventory scripts and includes before executing them.
+1. Use a supported control environment such as Linux or macOS with compatible Python. From Windows use a configured WSL distribution, approved execution image or remote Linux controller. Use paths, SSH configuration and inventory visible to that controller. See [controller requirements](https://docs.ansible.com/projects/ansible/latest/installation_guide/intro_installation.html). Check `ansible --version` for the controller, Python and effective config file. Check required collections, OS families, managed Python and privilege escalation needs. Inspect trusted playbooks, plugins, inventory scripts and includes before executing them.
 2. Keep environments in separate inventories. Put shared defaults in group_vars, real exceptions in host_vars and secrets in Vault or the existing secret manager. Avoid exposing decrypted data in diffs, log output and extra vars. Scope become to tasks requiring it. Keep SSH host verification active.
 3. Resolve the inventory and the exact play + limit combination. Use [targeting and failure checks](references/operations.md). Stop on empty, unexpected or duplicate physical targets. A limit narrows the play's matched hosts. Audit delegate_to, local actions, dynamic groups, external APIs and handlers separately.
 

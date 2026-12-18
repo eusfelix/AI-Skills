@@ -5,6 +5,8 @@ description: "Choose Safe Mode or Automatic Mode for consequential actions. Reus
 
 # Safe mode
 
+Apply this choice across all skills and operating systems. Check which machine, account and shell will actually perform each action, including WSL, remote sessions and containers. Changing tools or platforms does not reset the preference or expand authorization.
+
 ## Choose the session mode
 
 At the first consequential action for which this skill is relevant, establish the user's preference. If the user has not already stated one, ask once in their language. In Romanian, ask **„Vrei Safe Mode sau Automat?”**. Explain briefly that Safe Mode uses the additional approval workflow below and Automatic Mode proceeds autonomously within the user's request and runtime permissions. Continue independent read-only work while awaiting the choice.

@@ -5,6 +5,8 @@ description: "Design, build or improve responsive websites, landing pages, web a
 
 # Web design and interface implementation
 
+Use the project's existing build and preview tools on the available OS. Check font fallback, keyboard shortcuts, scrolling and viewport behavior on target browsers. Label simulated viewport checks separately from real device tests.
+
 Identify the audience, their primary task and what success looks like. Inspect the existing route, design system, assets, data and build command. For a requested implementation, build the working interface through the real application route. For a critique, prioritize findings by blocked task and user impact.
 
 ## Compose the screen

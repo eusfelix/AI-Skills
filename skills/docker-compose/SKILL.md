@@ -5,6 +5,8 @@ description: "Diagnose Compose stacks, container restarts, service discovery, vo
 
 # Docker Compose operations
 
+Check the current Docker context and `docker compose version` on Windows, Linux or macOS. Distinguish the CLI host from the daemon. Check engine OS, architecture, mount sharing, filename case and bind path translation before changing a project.
+
 Identify the Docker context and engine, Compose version, project name, file order, profiles, working directory and environment source. Operate on the selected project. Verify which resources are shared. Avoid printing interpolated secrets or whole inspect objects.
 
 1. With the verified project options run `docker compose config --quiet`, `docker compose config --services` and `docker compose ps -a`. Compare desired service names with actual containers, images, status, mounts, networks and published ports. Check tool help for supported flags.

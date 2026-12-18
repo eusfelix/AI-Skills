@@ -5,6 +5,8 @@ description: "Verify complex or time-sensitive claims with primary sources, reco
 
 # Deep research
 
+Use available search tools on any OS. Keep references as stable URLs and preserve the original document encoding. State which attachments or interactive sources could not be read.
+
 ## Evidence that changes the answer
 
 Use one row per disputed claim in working notes. Capture the claim, population or version, date in force, primary URL and section, supporting fact and strongest contrary evidence. Label a search snippet as a lead until the underlying material can be read.

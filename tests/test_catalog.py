@@ -24,11 +24,31 @@ class CatalogTests(unittest.TestCase):
                 self.assertEqual(len(rows), 1)
                 self.assertRegex(rows[0], r"^\| [^|]+ \| [^|]+ \| [^|]+ \| [^|]+ \|$")
 
+    def test_shared_mode_and_portable_paths(self):
+        catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+        self.assertIn("safe-mode", {item["id"] for item in catalog["skills"]})
+        seen = set()
+        for item in catalog["skills"]:
+            with self.subTest(skill=item["id"]):
+                if item["id"] == "safe-mode":
+                    self.assertNotIn("safe-mode", item["dependencies"])
+                else:
+                    self.assertIn("safe-mode", item["dependencies"])
+                    self.assertIn("`safe-mode`", (ROOT / item["path"]).read_text(encoding="utf-8"))
+                for filename in item["files"]:
+                    self.assertNotIn(filename.casefold(), seen)
+                    seen.add(filename.casefold())
+                    for part in filename.split("/"):
+                        self.assertNotRegex(part, r'[<>:"\\|?*]|[. ]$')
+                        self.assertNotRegex(part.upper(), r"^(CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(\.|$)")
+
     def test_distribution_matches_sources(self):
         index = json.loads((ROOT / "skills/index.json").read_text(encoding="utf-8"))
         clients = ("opencode/.opencode/skills", "claude/.claude/skills", "codex/.agents/skills")
         names = {entry["name"] for entry in index["skills"]}
         self.assertEqual(names, {p.stem for p in (DIST / "archives").glob("*.zip")})
+        for client in clients:
+            self.assertEqual(names, {p.name for p in (DIST / client).iterdir() if p.is_dir()})
         for entry in index["skills"]:
             name = entry["name"]
             with self.subTest(name=name), ZipFile(DIST / "archives" / f"{name}.zip") as archive:

@@ -32,16 +32,19 @@ For every top-level invocation, use a catalog/query specialist and an independen
 
 Reuse exact resource names returned by the catalog. Do not construct an Entry name from a display name or assume that the user's current cloud project is the intended scope. Ask for scope only when ambiguity materially affects the answer; a narrow initial search can often resolve it.
 
-## Invoke reliably in PowerShell
+## Invoke on Windows, Linux or macOS
 
-Prefer a UTF-8 JSON file to inline JSON, especially for quotes, Unicode or complex queries:
+From your task directory save this UTF-8 JSON as `work/catalog-params.json`. Use Node and npm in the same environment. Windows uses the npm CLI via Node. Linux and macOS need npx on PATH.
 
-```powershell
-@'
+```json
 {"query":"type:table (name:books OR fiction)","scope":"projects/PROJECT_ID","pageSize":5}
-'@ | Set-Content -LiteralPath 'C:/path/to/work/catalog-params.json' -Encoding utf8
-node "<skill_dir>/scripts/search_entries.js" '@C:/path/to/work/catalog-params.json' --dry-run
-node "<skill_dir>/scripts/search_entries.js" '@C:/path/to/work/catalog-params.json'
+```
+
+In PowerShell, Bash or zsh, start with the dry run. Run the second command only for an authorized lookup.
+
+```text
+node "<skill_dir>/scripts/search_entries.js" '@work/catalog-params.json' --dry-run
+node "<skill_dir>/scripts/search_entries.js" '@work/catalog-params.json'
 ```
 
 Replace the project and workspace path with the actual values. `--stdin` is also supported. `--dry-run` validates locally without npm, authentication or network; it does not prove cloud access. The launchers preserve existing environment variables and the legacy Gemini/Claude option mappings. They do not automatically discover arbitrary `.env` files. Never print credentials or read authentication files into the response.

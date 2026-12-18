@@ -5,6 +5,8 @@ description: "Design and review IP addressing, VLANs, routing, segmentation, fai
 
 # Network engineering
 
+Run the offline helper with Python 3 (`py -3` or `python` on Windows, `python3` on Linux or macOS). Run device-specific checks at the intended endpoint using that platform’s tools.
+
 ## Design the packet path
 
 1. Build a flow matrix with source zone, destination, family, protocol, port, direction, expected decision and owner. Include management, DNS, time and return traffic. Record explicit isolation requirements.

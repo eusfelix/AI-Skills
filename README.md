@@ -26,6 +26,15 @@ The canonical skill source is `skills/<id>/SKILL.md`. Each workflow is independe
 
 Pick the closest match. For a smaller model, name the skill, the target, what it may change and the evidence you expect.
 
+### Shared across the entire catalog
+
+| Skill | When to use |
+| --- | --- |
+| [safe-mode](skills/safe-mode/SKILL.md) | Apply the session choice to consequential actions in **every** domain, from publishing Git changes to restoring backups or issuing refunds |
+| [romanian-language](skills/romanian-language/SKILL.md) | Write naturally in Romanian, adapt tone, restore diacritics or polish technical and business messages |
+
+Ordinary explanations, calculations and drafting can proceed directly. Before a consequential action, reuse the user's existing choice or ask once. Changing skills or operating systems does not change modes. The [neutral catalog](catalog.json) declares `safe-mode` as a dependency for every other skill. Clients vary in how they load instructions. This is agent guidance, not an operating-system permission control.
+
 ### Build, design and ship
 
 | Skill | When to use |
@@ -60,7 +69,6 @@ Pick the closest match. For a smaller model, name the skill, the target, what it
 | [mikrotik](skills/mikrotik/SKILL.md) | Diagnose RouterOS and verify access after changes |
 | [cybersecurity](skills/cybersecurity/SKILL.md) | Triage suspected incidents and assess defensive controls |
 | [troubleshooting](skills/troubleshooting/SKILL.md) | Isolate a failure when the responsible component is still unknown |
-| [safe-mode](skills/safe-mode/SKILL.md) | Choose Safe Mode or Automatic Mode and reuse existing authorization |
 
 ### Run a business
 
@@ -77,11 +85,34 @@ Pick the closest match. For a smaller model, name the skill, the target, what it
 | --- | --- |
 | [deep-research](skills/deep-research/SKILL.md) | Verify claims and resolve contradictory evidence |
 | [mathematics](skills/mathematics/SKILL.md) | Check proofs, derivations, assumptions and boundary cases |
-| [brave-browser](skills/brave-browser/SKILL.md) | Automate authorized tasks in a local Brave session |
 | [knowledge-catalog-discovery](skills/knowledge-catalog-discovery/SKILL.md) | Find Google Cloud catalog entries and inspect metadata |
 | [openterminal](skills/openterminal/SKILL.md) | Run a bounded job in a disposable local Docker environment |
 
+### Windows, Linux and macOS
+
+Use the same catalog from all three systems. Identify the workstation, the actual execution environment and the target before choosing a command. Replace paths with quoted native paths. Keep JSON, YAML and scripts in UTF-8. Launch helpers with their interpreter so downloaded files need no executable bit.
+
+| Task | Windows | Linux | macOS |
+| --- | --- | --- | --- |
+| Documentation, reasoning and Romanian writing | Any compatible client | Any compatible client | Any compatible client |
+| Python helpers | `py -3` or `python` | `python3` | `python3` |
+| MikroTik SSH | Node 22+ and OpenSSH, optional PowerShell adapter | Node 22+ and OpenSSH | Node 22+ and OpenSSH |
+| Cloud catalog | Node 22+ and npm | Node 22+ and npx | Node 22+ and npx |
+| Ansible controller | WSL, execution image or remote Linux controller | Compatible Python and Ansible | Compatible Python and Ansible |
+| OpenTerminal | Local Docker Linux engine | Local Docker Linux engine | Local Docker Linux engine |
+| Linux, RouterOS or Proxmox administration | Approved remote connection | Local on the actual target or approved remote connection | Approved remote connection |
+
+The Forgejo job exercises Linux. Use the same offline tests on Windows and macOS when available. The offline suite checks transport arguments and packaging. Test a real router and each native OS separately before claiming live compatibility.
+
 ### Try a concrete task
+
+**Limba română** · [Exemple de stil și corectură](skills/romanian-language/references/exemple.md)
+
+```text
+Folosește romanian-language. Rescrie pentru un client, pe un ton politicos,
+fără să promiți un termen și păstrând codul exact. „A picat deploy-ul cu
+E_TIMEOUT. Merge încă versiunea veche. Nu știm de ce.”
+```
 
 **Ansible** · [Three-host local lab](skills/ansible/references/operations.md)
 
@@ -235,13 +266,14 @@ Clients can register the generated catalog or a periodically updated Git checkou
 
 ## Build and validate
 
-Python 3.10+ and PyYAML are required for the repository runner. No network is needed for the build after the dependency is available.
+The repository runner uses Python 3.10+, PyYAML and Node.js 22+ for the JavaScript tests. Use the installed Python launcher from the platform table. No network is needed for the build after the dependency is available.
 
 ```sh
 python -m pip install -r requirements.txt
 python scripts/catalog.py build
 python scripts/catalog.py check
 python -B -m unittest discover -s tests
+node --test tests/portable.test.js
 ```
 
 The runner validates source files, generates native catalogs and plugin manifests in Git, and builds deterministic distribution packages in `dist/`. It outputs equivalent source directories for each client and one ZIP per skill. The offline tests compare the packaged bytes with the sources, check README and scenario coverage, and exercise the break-even and network helpers. Use the [small-model trials](evaluation/scenarios.md#small-model-trials) to evaluate agent behavior separately.

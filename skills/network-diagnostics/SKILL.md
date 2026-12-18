@@ -1,6 +1,6 @@
 ---
 name: network-diagnostics
-description: "Trace failures from Windows or Linux clients across DNS, TCP, TLS, HTTP, VPN, IPv4/IPv6, MTU and VLAN paths. Use network-engineering for design."
+description: "Trace failures from Windows, Linux or macOS clients across DNS, TCP, TLS, HTTP, VPN, IPv4/IPv6, MTU and VLAN paths. Use network-engineering for design."
 ---
 
 # Network diagnostics
@@ -44,7 +44,7 @@ Load only the relevant reference:
 
 | Symptom or branch | Reference |
 |---|---|
-| Initial Windows/Linux endpoint checks | [references/endpoints.md](references/endpoints.md) |
+| Initial Windows/Linux/macOS endpoint checks | [references/endpoints.md](references/endpoints.md) |
 | Names resolve incorrectly; connection succeeds but HTTPS/application fails | [references/dns-tls-http.md](references/dns-tls-http.md) |
 | Wrong source/path, VPN-only failure, asymmetry, IPv6 or large transfers stall | [references/routing-vpn-mtu.md](references/routing-vpn-mtu.md) |
 | Guest-only fault, VLAN/bridge/bond issues | [references/layer2.md](references/layer2.md) |

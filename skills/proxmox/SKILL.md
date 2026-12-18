@@ -5,6 +5,8 @@ description: "Operate Proxmox VE and PBS, including VM and LXC lifecycle, HA, mi
 
 # Proxmox Operations
 
+From Windows, Linux or macOS use the authorized web UI, verified HTTPS API or SSH. Run node commands only on the identified PVE or PBS host. Resolve local upload paths separately from server storage IDs.
+
 ## Resolve ownership before recovery
 
 | Symptom | First evidence | Hold point |

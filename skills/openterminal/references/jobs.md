@@ -29,8 +29,8 @@ Captured output is bounded to 4 MiB per command and 8 MiB across the batch, incl
 
 For interruption recovery:
 
-```powershell
-python "<skill_dir>/scripts/terminal.py" cleanup --workspace 'C:/path/to/task' --run-id RUN_UUID
+```text
+python "<skill_dir>/scripts/terminal.py" cleanup --workspace '<task_dir>' --run-id RUN_UUID
 ```
 
 After confirming deliverables/evidence were recovered, append `--remove` to remove only that stopped owned container. Do not target other containers or manually edit the manifest to adopt one. If the command outcome was uncertain, inspect exported evidence or the retained stopped filesystem before repeating a mutation.

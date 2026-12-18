@@ -80,13 +80,13 @@ https://raw.githubusercontent.com/eusfelix/AI-Skills/main/skills/
    existing skills array, preserving other entries and all unrelated settings.
 3. Check that the catalog index is reachable, and reload OpenCode configuration using
    the supported command if needed. Avoid duplicate AI-Skills sources.
-4. Check whether this version refreshes HTTP catalog versions while its service is
-   running. Use the native mechanism where available. If periodic refresh is not
-   guaranteed, configure an OS-appropriate scheduled job every 15 minutes. It must
-   check for changed catalog versions and reload configuration only when needed.
-   Do not restart the service or interrupt active sessions unnecessarily.
+4. Use the native HTTP catalog version-refresh mechanism. Determine when the
+   installed version reloads HTTP catalogs, and explain whether it checks for
+   updates while running. If the user explicitly wants periodic updates beyond
+   the native mechanism, configure an OS-appropriate check every 15 minutes and
+   reload configuration only after the catalog changes.
 5. Verify the actual skill IDs against the current catalog index and confirm they
-   come from the HTTP catalog. Verify the scheduled job if one was needed.
+   come from the HTTP catalog. Verify a periodic job only if one was requested.
 6. Report the configuration location, verified skill count, update mechanism,
    and any remaining blockers.
 
@@ -101,7 +101,7 @@ OpenCode v2 accepts the following entry in its global configuration. Merge it in
 }
 ```
 
-The [catalog index](https://raw.githubusercontent.com/eusfelix/AI-Skills/main/skills/index.json) can be opened in a browser to verify availability. GitHub Raw serves individual files, so browsing the base directory itself returns HTTP 404. OpenCode uses that base URL to retrieve the index and the listed skill files. The generated index changes skill versions when their contents change, which enables OpenCode to refresh its native cache.
+The [catalog index](https://raw.githubusercontent.com/eusfelix/AI-Skills/main/skills/index.json) can be opened in a browser to verify availability. GitHub Raw serves individual files, so browsing the base directory itself returns HTTP 404. OpenCode uses that base URL to retrieve the index and the listed skill files. The generated index changes skill versions when their contents change, which enables OpenCode to refresh its native cache when the catalog is loaded. Continuous periodic HTTP polling is version-dependent; OpenCode maintainers documented load-time HTTP fetching in [issue #37426](https://github.com/anomalyco/opencode/issues/37426). Use the native configuration first. An optional periodic check can help when a service runs continuously and requires fresh skills without a manual configuration reload.
 
 ## Git catalogs
 

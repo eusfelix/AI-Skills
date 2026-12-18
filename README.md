@@ -18,9 +18,9 @@ Choose your agent, copy its installation prompt, and let it configure the catalo
 | **Claude Code** | [Copy setup prompt](#claude-code-setup-on-a-new-machine) | Git marketplace with auto-update enabled |
 | **Codex / ChatGPT desktop** | [Copy setup prompt](#codex-setup-on-a-new-machine) | Git marketplace with native refresh |
 
-[Browse skills](#skills) · [Choose an operating mode](#choose-safe-mode-or-automatic-mode) · [Build and validate](#build-and-validate) · [Contribute](#maintenance)
+[Browse skills](#skills) · [Choose an operating mode](#choose-safe-mode-or-automatic-mode) · [Try an example](#try-a-concrete-task) · [Catalog links](#catalog-links)
 
-The canonical skill source is `skills/<id>/SKILL.md`. Each workflow is independent of the inference model and gateway.
+Select a skill below to read its instructions and see what it can do.
 
 ## Skills
 
@@ -103,8 +103,6 @@ Use the same catalog from all three systems. Identify the workstation, the actua
 | OpenTerminal | Local Docker Linux engine | Local Docker Linux engine | Local Docker Linux engine |
 | Linux, RouterOS or Proxmox administration | Approved remote connection | Local on the actual target or approved remote connection | Approved remote connection |
 
-The Forgejo job exercises Linux. Use the same offline tests on Windows and macOS when available. The offline suite checks transport arguments and packaging. Test a real router and each native OS separately before claiming live compatibility.
-
 ### Try a concrete task
 
 **Limba română** · [Exemple de stil și corectură](skills/romanian-language/references/exemple.md)
@@ -152,7 +150,7 @@ Skills load selectively and supporting files are read only as needed. `safe-mode
 
 ## Client configuration
 
-For project installation, copy the corresponding generated skill directories into a project's `.opencode/skills`, `.claude/skills`, or `.agents/skills`. The `dist` tree is generated locally by the build. For global use, place skill directories under `~/.config/opencode/skills`, `~/.claude/skills` or `~/.agents/skills` respectively, after checking for existing IDs. OpenCode and Codex both discover `~/.agents/skills`, so a single shared copy can serve both.
+For manual installation, copy each complete skill folder from [skills](skills) into a project's `.opencode/skills`, `.claude/skills`, or `.agents/skills`. Manual copies need to be updated by hand. For global use, place skill directories under `~/.config/opencode/skills`, `~/.claude/skills` or `~/.agents/skills` respectively, after checking for existing IDs. OpenCode and Codex both discover `~/.agents/skills`, so a single shared copy can serve both.
 
 When installing a subset or registering individual skills in a central catalog, include `safe-mode` alongside the selected domain skills.
 
@@ -268,45 +266,12 @@ Complete the setup and verification on this machine.
 
 Codex tracks the Git repository as a configured marketplace. Native refresh behavior varies by client version. Current source supports a marketplace-specific `auto_update` option that checks for Git plugin updates when plugins are listed. The explicit `codex plugin marketplace upgrade ai-skills` command provides a refresh path. See [marketplace commands](https://learn.chatgpt.com/docs/developer-commands#codex-plugin-marketplace) and the [Codex configuration schema](https://github.com/openai/codex/blob/main/codex-rs/core/config.schema.json).
 
-## Git catalogs
+## Catalog links
 
-Forgejo is the authoritative development repository. Its automatic push mirror publishes the `main` branch to [GitHub](https://github.com/eusfelix/AI-Skills) on commits and at 15-minute intervals. Make repository changes in Forgejo so both catalogs stay synchronized. Claude Code can register its Git marketplace directly, and Codex supports a Git-backed marketplace using the same repository. Both marketplaces reference the shared bundle at the repository root, which contains all source skills. The neutral `catalog.json` can be used by other agent clients or a future adapter.
+For automatic updates, follow the [setup instructions for your client](#client-configuration). If you are integrating another client, use the [catalog with descriptions and dependencies](catalog.json).
 
-Clients can register the generated catalog or a periodically updated Git checkout. The catalog files are prepared and maintained automatically, independently of any running inference gateway.
-
-## Build and validate
-
-The repository runner uses Python 3.10+, PyYAML and Node.js 22+ for the JavaScript tests. Use the installed Python launcher from the platform table. No network is needed for the build after the dependency is available.
-
-```sh
-python -m pip install -r requirements.txt
-python scripts/catalog.py build
-python scripts/catalog.py check
-python -B -m unittest discover -s tests
-node --test tests/portable.test.js
-```
-
-The runner validates source files, generates native catalogs and plugin manifests in Git, and builds deterministic distribution packages in `dist/`. It outputs equivalent source directories for each client and one ZIP per skill. The offline tests compare the packaged bytes with the sources, check README and scenario coverage, and exercise the break-even and network helpers. Use the [small-model trials](evaluation/scenarios.md#small-model-trials) to evaluate agent behavior separately.
-
-| Output | Purpose |
-| --- | --- |
-| `skills/index.json` | OpenCode HTTP catalog, hosted beside skill directories |
-| `catalog.json` | Client-neutral catalog with descriptions, versions, source paths and dependencies |
-| `.claude-plugin/marketplace.json` | Claude Code Git marketplace |
-| `.agents/plugins/marketplace.json` | Codex/ChatGPT desktop Git marketplace |
-| `plugin.json` and `.claude-plugin/plugin.json` | Portable Agent Plugins manifest and Claude Code compatibility manifest for the shared bundle |
-| `dist/opencode/.opencode/skills/` | OpenCode project or global installation source |
-| `dist/claude/.claude/skills/` | Claude Code project or global installation source |
-| `dist/codex/.agents/skills/` | Codex project or global installation source |
-| `dist/archives/<id>.zip` | Portable individual skill archive, with the required top-level skill directory |
-
-The catalog version for each skill is derived from its content, including supporting files. Updating a skill changes its catalog version and increments the shared plugin's patch version. Forgejo Actions builds and checks catalogs on each push or pull request. On `main`, the workflow commits changed generated JSON manifests back to the same repository using the automatic repository-scoped token. Pull requests generate and validate files without publishing them. The runner uses the `linux` label and a Node/Debian job container with system Python, avoiding platform-specific Python tool-cache downloads.
-
-## Maintenance
-
-1. Edit the canonical `SKILL.md` and supporting files for one skill. Keep the description specific and concise, with activation boundaries.
-2. Verify representative prompts, neighboring nonmatches and failure cases in [evaluation/scenarios.md](evaluation/scenarios.md).
-3. Generate and review the catalogs locally when possible, and inspect the change before merging. CI refreshes generated manifests on `main`. Never add personal information, credentials, internal hostnames, or permission grants to a shared skill.
+- **OpenCode** uses the [HTTP index](https://raw.githubusercontent.com/eusfelix/AI-Skills/main/skills/index.json). Open this file to check availability. The raw directory URL alone can return 404.
+- **Claude Code and Codex** use the [GitHub repository](https://github.com/eusfelix/AI-Skills) as a marketplace for the complete collection.
 
 ## References
 
@@ -316,4 +281,5 @@ The catalog version for each skill is derived from its content, including suppor
 - [Codex skills](https://learn.chatgpt.com/docs/build-skills)
 - [Claude Code Git marketplaces](https://code.claude.com/docs/en/plugins/create-marketplace)
 - [OpenAI plugin and Git marketplace packaging](https://developers.openai.com/plugins/build/plugins)
-- [Forgejo Actions reference](https://forgejo.org/docs/latest/user/actions/reference/)
+
+[Build, test and contribute](MAINTAINING.md)

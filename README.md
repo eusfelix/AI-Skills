@@ -62,9 +62,46 @@ OpenCode also reads explicit local sources or HTTP catalogs from its `skills` co
 
 Invoke explicitly when appropriate: OpenCode `@deep-research`, Claude Code `/deep-research`, Codex `$deep-research` in supported interfaces. Automatic selection depends on the client and configured model.
 
+### OpenCode setup on a new machine
+
+**Copy and paste this prompt into OpenCode** to configure the public catalog globally on Windows, Linux or macOS:
+
+```text
+Configure this OpenCode installation to use the public AI-Skills catalog:
+
+https://raw.githubusercontent.com/eusfelix/AI-Skills/main/skills/
+
+1. Detect the installed OpenCode version and confirm support for HTTP skills catalogs.
+2. Locate and back up the existing global OpenCode configuration. Add the URL to the
+   existing skills array, preserving other entries and all unrelated settings.
+3. Check that the catalog index is reachable, and reload OpenCode configuration using
+   the supported command if needed. Avoid duplicate AI-Skills sources.
+4. Check whether this version refreshes HTTP catalog versions while its service is
+   running. Use the native mechanism where available. If periodic refresh is not
+   guaranteed, configure an OS-appropriate scheduled job every 15 minutes. It must
+   check for changed catalog versions and reload configuration only when needed.
+   Do not restart the service or interrupt active sessions unnecessarily.
+5. Verify the actual skill IDs against the current catalog index and confirm they
+   come from the HTTP catalog. Verify the scheduled job if one was needed.
+6. Report the configuration location, verified skill count, update mechanism,
+   and any remaining blockers.
+
+Complete the setup and verification on this machine.
+```
+
+OpenCode v2 accepts the following entry in its global configuration. Merge it into the existing configuration:
+
+```json
+{
+  "skills": ["https://raw.githubusercontent.com/eusfelix/AI-Skills/main/skills/"]
+}
+```
+
+The [catalog index](https://raw.githubusercontent.com/eusfelix/AI-Skills/main/skills/index.json) can be opened in a browser to verify availability. GitHub Raw serves individual files, so browsing the base directory itself returns HTTP 404. OpenCode uses that base URL to retrieve the index and the listed skill files. The generated index changes skill versions when their contents change, which enables OpenCode to refresh its native cache.
+
 ## Git catalogs
 
-The Git repository is the distribution source. Claude Code can register its Git marketplace directly, and Codex supports a Git-backed marketplace using the same repository. Both marketplaces reference the shared bundle at the repository root, which contains all source skills. The neutral `catalog.json` can be used by other agent clients or a future adapter.
+Forgejo is the authoritative development repository. Its automatic push mirror publishes the `main` branch to [GitHub](https://github.com/eusfelix/AI-Skills) on commits and at 15-minute intervals. Make repository changes in Forgejo so both catalogs stay synchronized. Claude Code can register its Git marketplace directly, and Codex supports a Git-backed marketplace using the same repository. Both marketplaces reference the shared bundle at the repository root, which contains all source skills. The neutral `catalog.json` can be used by other agent clients or a future adapter.
 
 Clients can register the generated catalog or a periodically updated Git checkout. The catalog files are prepared and maintained automatically, independently of any running inference gateway.
 

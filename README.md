@@ -14,7 +14,7 @@ Choose your agent, copy its installation prompt, and let it configure the catalo
 
 | Agent | Installation | Updates |
 | --- | --- | --- |
-| **OpenCode** | [Copy setup prompt](#opencode-setup-on-a-new-machine) | Versioned HTTP catalog and two global instructions |
+| **OpenCode** | [Copy setup prompt](#opencode-setup-on-a-new-machine) | Versioned HTTP catalog · [Optional reasoning prompt](#optional-opencode-reasoning-and-routing) |
 | **Claude Code** | [Copy setup prompt](#claude-code-setup-on-a-new-machine) | Git marketplace with auto-update enabled |
 | **Codex / ChatGPT desktop** | [Copy setup prompt](#codex-setup-on-a-new-machine) | Git marketplace with native refresh |
 
@@ -236,48 +236,63 @@ When appropriate, invoke a skill explicitly with `@deep-research` in OpenCode or
 
 ### OpenCode setup on a new machine
 
-**Copy this prompt into OpenCode** on Windows, Linux or macOS. It also upgrades a catalog-only setup. It adds two short global instructions for [reasoning](instructions/reasoning.md) and [skill selection](instructions/skill-routing.md). They follow the public `main` branch and apply across projects. Review both before enabling them. For a catalog-only setup, use just the `skills` entry from the manual example below.
+**Standard setup · Catalog only** on Windows, Linux or macOS. Copy this prompt into OpenCode. All skills remain available through native discovery. Existing global instructions stay unchanged.
 
 ```text
-Configure the global OpenCode setup on this machine for AI-Skills.
-Add this HTTP catalog to the skills array.
+Configure only the AI-Skills HTTP catalog in my global OpenCode skills array.
 https://raw.githubusercontent.com/eusfelix/AI-Skills/main/skills/
 
-Add these files to the instructions array in the order shown.
-https://raw.githubusercontent.com/eusfelix/AI-Skills/main/instructions/reasoning.md
-https://raw.githubusercontent.com/eusfelix/AI-Skills/main/instructions/skill-routing.md
-
-1. Detect the OpenCode version and active global JSON or JSONC config path.
-   Check support for HTTP skills and remote instructions. If unsupported,
-   explain the limitation and leave unsupported settings untouched.
-2. Fetch index.json relative to the catalog URL and both instruction files.
-   Verify the skill list and both Markdown files. Reject HTML and error pages.
-   Inspect both files before enabling them. Do not send local data or secrets.
-3. Back up the active config before edits or create it if absent. Merge verified
-   entries once each. If already configured, do not duplicate them. Preserve
-   existing sources, comments, other instructions, models and permissions.
-   Report conflicting local copies. Do not delete skills or edit projects.
-4. Validate the merged config. Restore the backup if your edit made it invalid.
-   Use native version refresh and a supported config reload or fresh session.
-   Only if I explicitly request periodic checks, set up and verify a local
-   15-minute check for changes to the index and both files. Reload on change.
-5. In a fresh session if supported, compare available skill IDs and sources
-   with the index. Verify that both instructions loaded if the client exposes
-   that evidence. Separate configured URLs from confirmed loads.
-6. Test with only this prompt in that fresh session if available.
-   "Order these project milestones by dependencies. Draft notes independently,
-   test after build, and publish only after tests and notes. Plan only."
-   Inspect actual skill tool calls for task-planning. Do not run any project
-   steps. If you cannot observe the call, mark selection unverified.
-7. Report the config path, backup, verified skill count, instruction status,
-   selection test, refresh behavior and any remaining blockers.
+1. Detect the installed version and global JSON or JSONC config path. Check
+   HTTP catalog support and verify index.json relative to the URL above.
+2. Back up the config before editing or create it if missing. Add the URL
+   once. Preserve all other sources, comments, models and permissions.
+   Leave the instructions array unchanged. Do not add global rules.
+3. Validate the config and restore the backup if the edit made it invalid.
+   Use native version refresh. Reload configuration when supported.
+   Only if explicitly requested, set up a 15-minute index change check.
+4. Compare available skill IDs and sources with the index in a fresh session
+   if supported. Report the config path, verified count, refresh behavior,
+   duplicate sources and any checks you could not perform.
 ```
 
-For manual setup, merge these entries into the existing OpenCode v2 configuration. Keep all other entries.
+For manual setup, merge only this entry into your existing OpenCode v2 configuration.
 
 ```json
 {
-  "skills": ["https://raw.githubusercontent.com/eusfelix/AI-Skills/main/skills/"],
+  "skills": ["https://raw.githubusercontent.com/eusfelix/AI-Skills/main/skills/"]
+}
+```
+
+Open the [catalog index](https://raw.githubusercontent.com/eusfelix/AI-Skills/main/skills/index.json) to check availability. The directory URL can return 404 by itself. OpenCode uses that base to fetch the index and [versioned skill files](https://opencode.ai/docs/skills/).
+
+### Optional OpenCode reasoning and routing
+
+**Skip this section for standard setup.** If you want extra guidance across projects, review [reasoning](instructions/reasoning.md) and [skill selection](instructions/skill-routing.md). Then copy this separate prompt after installing the catalog.
+
+```text
+Enable optional AI-Skills guidance in my global OpenCode instructions array.
+https://raw.githubusercontent.com/eusfelix/AI-Skills/main/instructions/reasoning.md
+https://raw.githubusercontent.com/eusfelix/AI-Skills/main/instructions/skill-routing.md
+
+1. Confirm the catalog is available and the installed version supports
+   remote instructions. Fetch and review both Markdown files. If either
+   is unavailable or invalid, report the issue and leave settings unchanged.
+2. Back up the active config. Merge the two URLs once each in the order
+   shown. Preserve other instructions, comments, models and permissions.
+   Leave the skills array unchanged.
+3. Validate the config, restore the backup if the edit made it invalid,
+   and reload when supported. Check whether both instructions loaded.
+4. In a fresh test session if available, ask only this question.
+   "Order these project milestones by dependencies. Draft notes independently,
+   test after build, and publish only after tests and notes. Plan only."
+   Do not execute project steps. Check for an actual task-planning skill call.
+   Report the config path, backup, load status and any unverified checks.
+```
+
+For manual opt-in, merge the following URLs into your existing configuration. Keep any other entries.
+
+```json
+{
   "instructions": [
     "https://raw.githubusercontent.com/eusfelix/AI-Skills/main/instructions/reasoning.md",
     "https://raw.githubusercontent.com/eusfelix/AI-Skills/main/instructions/skill-routing.md"
@@ -285,11 +300,7 @@ For manual setup, merge these entries into the existing OpenCode v2 configuratio
 }
 ```
 
-**Check the right URL.** Open the [catalog index](https://raw.githubusercontent.com/eusfelix/AI-Skills/main/skills/index.json) in a browser. The directory URL can return 404 by itself. OpenCode uses that base to fetch the index and versioned skill files.
-
-**Updates.** OpenCode fetches [remote instructions](https://opencode.ai/docs/instructions/) when configuration loads. An unavailable URL may be skipped or its last content retained. The [HTTP skill catalog](https://opencode.ai/docs/skills/) uses each skill's version to refresh cached files. For an always-running client, verify the installed version's reload behavior before relying on periodic updates.
-
-**What to expect.** The rules guide the model to request the most relevant skill for the current step. Tool availability, permissions and model behavior still determine whether it loads. A correct answer alone does not prove a skill was used.
+These files follow the public `main` branch. OpenCode fetches [remote instructions](https://opencode.ai/docs/instructions/) when configuration loads. Skill selection depends on the client and model. To disable the extra guidance, remove only these two URLs from `instructions` and reload. Your catalog stays installed.
 
 ### Claude Code setup on a new machine
 

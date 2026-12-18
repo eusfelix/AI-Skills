@@ -92,14 +92,24 @@ class InstructionTests(unittest.TestCase):
         _, failures = check_selection.evaluate(swapped, [c for c in cases if c[1] in (a, b)])
         self.assertTrue(failures, "Swapped triggers must fail even with valid IDs")
 
-    def test_readme_prompt_and_config_use_the_same_files(self):
+    def setup_section(self, title, expected):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        section = readme.split("### OpenCode setup on a new machine\n", 1)[1].split("\n### ", 1)[0]
+        section = readme.split(f"### {title}\n", 1)[1].split("\n### ", 1)[0]
         prompt, = re.findall(r"```text\n(.*?)\n```", section, re.S)
         example, = re.findall(r"```json\n(.*?)\n```", section, re.S)
-        expected = {"skills": [BASE + "skills/"], "instructions": [BASE + path for path in FILES]}
         self.assertEqual(json.loads(example), expected)
-        self.assertEqual(re.findall(r"https?://\S+", prompt), expected["skills"] + expected["instructions"])
+        self.assertEqual(re.findall(r"https?://\S+", prompt), next(iter(expected.values())))
+        return section, prompt
+
+    def test_standard_setup_only_registers_catalog(self):
+        section, prompt = self.setup_section("OpenCode setup on a new machine", {"skills": [BASE + "skills/"]})
+        self.assertIn("Leave the instructions array unchanged", prompt)
+        self.assertNotIn("instructions/", section)
         self.assertIn(BASE + "skills/index.json", section)
+
+    def test_optional_setup_only_registers_instructions(self):
+        section, prompt = self.setup_section("Optional OpenCode reasoning and routing",
+                                             {"instructions": [BASE + path for path in FILES]})
+        self.assertIn("Leave the skills array unchanged", prompt)
         for path in FILES:
             self.assertIn(f"]({path})", section)

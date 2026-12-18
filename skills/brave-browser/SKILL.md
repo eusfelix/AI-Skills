@@ -7,7 +7,7 @@ description: Inspect and operate the user's Brave browser on Windows through loc
 
 ## Safe mode for sensitive decisions
 
-Apply `safe-mode` alongside this skill. Verify the exact target, effect and scope of sensitive operations, reuse existing authorization, and continue independent read-only work when approval is missing.
+Use `safe-mode` alongside this skill to respect the user's selected Safe Mode or Automatic Mode for the session. Follow applicable runtime permissions and verify technical outcomes.
 
 Use the existing Brave session and verify the visible result of each meaningful action. These helpers require Node.js 22+ with built-in fetch and WebSocket. Resolve `<skill_dir>` to this skill's absolute directory; quote paths in PowerShell.
 

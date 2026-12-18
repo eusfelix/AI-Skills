@@ -11,4 +11,4 @@ description: Solve substantive mathematics, proofs, symbolic derivations, probab
 4. Verify the result independently using substitution, alternative derivation, limiting behavior, dimensional analysis or a small reproducible numerical check. For numerical results, report precision and error if consequential.
 5. State the result in the requested format, with sufficient explanation to verify it. If a claimed statement is false, supply a counterexample or corrected claim.
 
-Apply `safe-mode` when computation requires sensitive external effects or access. Use the [expert-team contract](references/expert-team.md) with a mathematics specialist and independent solution verifier.
+Use `safe-mode` when computation requires sensitive external effects or access, honoring the selected session mode. Use the [expert-team contract](references/expert-team.md) with a mathematics specialist and independent solution verifier.

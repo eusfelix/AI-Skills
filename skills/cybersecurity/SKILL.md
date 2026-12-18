@@ -11,4 +11,4 @@ description: Perform authorized defensive security analysis, vulnerability asses
 4. Prioritize findings by exploitability, exposure, impact and confidence. Propose the smallest effective containment or fix with impact, dependencies, verification and recovery. Confirm authorization before changes affecting access, network, credentials, data or service availability.
 5. Verify the chosen action using fresh evidence. Report residual risk and evidence gaps explicitly. Do not perform intrusive or external actions outside scope.
 
-Apply `safe-mode`. Use the [expert-team contract](references/expert-team.md) with a defensive security specialist and independent scope/evidence/recovery verifier.
+Use `safe-mode` to respect the selected session mode. Use the [expert-team contract](references/expert-team.md) with a defensive security specialist and independent scope/evidence/recovery verifier.

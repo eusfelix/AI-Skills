@@ -7,7 +7,7 @@ description: Create, audit, improve, test and package OpenCode agent skills. Use
 
 ## Safe mode for sensitive decisions
 
-Apply `safe-mode` alongside this skill. Verify the exact target, effect and scope of sensitive operations, reuse existing authorization, and continue independent read-only work when approval is missing.
+Use `safe-mode` alongside this skill to respect the user's selected Safe Mode or Automatic Mode for the session. Follow applicable runtime permissions and verify technical outcomes.
 
 Build skills that measurably improve the agent's decisions and output. Optimize for correct activation, useful instructions, working resources and verified behavior. Longer prompts and more rules are not evidence of quality.
 
@@ -31,7 +31,7 @@ python "<skill_dir>/scripts/init_skill.py" report-builder --path 'C:/path/to/wor
 
 The initializer creates a scaffold with the required expert-team reference; complete the role assignments and workflow before installation. It refuses an existing destination. For an existing skill, preserve a recoverable copy outside its discovery tree and edit in place or in a staging copy. Do not reinitialize it or discard supported metadata, dependencies or invocation preferences.
 
-Every newly authored custom skill must include the sensitive-decision gate, reuse `safe-mode` and carry the current expert-team contract. Do not weaken the user’s approval preference when optimizing autonomy or reducing prompt length.
+Every newly authored custom skill must reuse the session-mode choice in `safe-mode` and carry the current expert-team contract. Preserve the user’s selected mode and applicable runtime permissions when optimizing autonomy or reducing prompt length.
 
 Write `description` as a concise selection rule: capability, likely user intent and a meaningful boundary. Put operating details in the body. Include only guidance that changes a capable agent's choices: specific context, non-obvious mechanics, real constraints, decision points, recovery and observable completion. Keep the entrypoint short enough for the task; move conditional detail into linked references and load those only when relevant.
 

@@ -22,7 +22,7 @@ def create(name, parent, description, resources=(), slash=False):
     title = name.replace('-', ' ').title()
     content = '---\n' + yaml.safe_dump(front, sort_keys=False, allow_unicode=True).rstrip() + '\n---\n\n'
     content += f'# {title}\n\n[TODO: State the concrete outcome and relevant context.]\n\n'
-    content += 'Apply `safe-mode` for consequential actions; verify scoped authorization and recovery.\n\n'
+    content += 'Use `safe-mode` for consequential actions and honor the selected session mode; respect runtime permissions.\n\n'
     content += '## Required expert team\n\nFollow [references/expert-team.md](references/expert-team.md) for every top-level invocation. The primary agent is manager and sole live executor; assigned child reviewers do not recursively delegate.\n\n[TODO: Assign a domain specialist and an independent verification/recovery specialist appropriate to this workflow.]\n\n'
     content += '## Workflow\n\n[TODO: Add decision points, essential steps, failure handling and observable completion. Remove unused sections.]\n'
     (root / 'SKILL.md').write_text(content, encoding='utf-8', newline='\n')

@@ -2,88 +2,87 @@
   "skills": [
     {
       "name": "brave-browser",
-      "version": "a2a390404a00d888183719d6bdf885e80c4ad9c21f286f790eb70817a8a2be25",
+      "version": "dddcee07b10ed67f1c7f89640144401cffc031c56d0bc215d66cc71df52a7c62",
       "files": [
-        "SKILL.md",
         "references/expert-team.md",
         "references/forms.md",
         "scripts/brave.js",
         "scripts/cdp.js",
-        "scripts/shot.js"
+        "scripts/shot.js",
+        "SKILL.md"
       ]
     },
     {
       "name": "business-analysis",
-      "version": "1befe00d0ba877495bfdf20bcc81c18e595240493984c555514bea3d34e77807",
+      "version": "675f2040d9618e8abb74eae088631467619ea6ed21e80c8c71d6a730657ed80c",
       "files": [
-        "SKILL.md",
-        "references/expert-team.md"
+        "references/expert-team.md",
+        "SKILL.md"
       ]
     },
     {
       "name": "cybersecurity",
-      "version": "147b0bf6675964c30f00cd2eb64ce07abb1c7cdbd338051405c27ad0c02708af",
+      "version": "91bb9893c16961f770aa4c50828318675d6f922fd8fb40062645c2e4ac057c35",
       "files": [
-        "SKILL.md",
-        "references/expert-team.md"
+        "references/expert-team.md",
+        "SKILL.md"
       ]
     },
     {
       "name": "deep-research",
-      "version": "8771661ff55f315aaf5515e439b9f1f8345d442b47a6c6ebd6e14230157da514",
+      "version": "a3d1ad45a899b807da9fd9eee7f428077f22ce20839daae040a227e21466ff4f",
       "files": [
-        "SKILL.md",
-        "references/expert-team.md"
+        "references/expert-team.md",
+        "SKILL.md"
       ]
     },
     {
       "name": "knowledge-catalog-discovery",
-      "version": "ee4111a415b9da2a258f7f26ffdcd2a6db3c823b9a9db68e91d3b532c0d7c388",
+      "version": "ff686e6c2efdc460bbbd3d27a595913e08da91a5e6dcee27a47218c6e1ccbad4",
       "files": [
         "LICENSE",
         "NOTICE",
-        "SKILL.md",
         "references/expert-team.md",
         "references/parameters.md",
         "scripts/catalog.js",
         "scripts/lookup_context.js",
         "scripts/lookup_entry.js",
         "scripts/search_aspect_types.js",
-        "scripts/search_entries.js"
+        "scripts/search_entries.js",
+        "SKILL.md"
       ]
     },
     {
       "name": "linux",
-      "version": "7c9113b1aea6909072581945443aac9c7ecd606488995746ee19eb0ae0229f2f",
+      "version": "3d08104ebdda53dbdaa13b33dbb0700bdc8dcd4c2a8a6cf7b709c62281710527",
       "files": [
-        "SKILL.md",
         "references/access-automation.md",
         "references/expert-team.md",
         "references/services-performance.md",
-        "references/storage-updates.md"
+        "references/storage-updates.md",
+        "SKILL.md"
       ]
     },
     {
       "name": "linux-sysadmin",
-      "version": "aad417d794af74a69cde36efbd31f9810f004a77ca28e2e9f5ed7f5949f15a93",
+      "version": "c344678d81c2d95589ca1c167d35d54deff22d554a987a6a2f109a24fbb8f82b",
       "files": [
-        "SKILL.md",
-        "references/expert-team.md"
+        "references/expert-team.md",
+        "SKILL.md"
       ]
     },
     {
       "name": "mathematics",
-      "version": "5d0d0d4fe9be4422a4c5b884c2d049a8bcf46e30219f7789dd6dbd9dac65a72c",
+      "version": "9f9162077be8d8b28e3a1ac912937f8b36c9f0f848fa1701b57c2d8ec1c34132",
       "files": [
-        "SKILL.md",
-        "references/expert-team.md"
+        "references/expert-team.md",
+        "SKILL.md"
       ]
     },
     {
       "name": "mikrotik",
-      "version": "a6d9af53a08993a234df32d0c59c5dcadd3b7943cb32eda29a47d1bde8ccd38d",
+      "version": "c88f730bb36f448c56b3210be22e4209fe6304498415f68ab0cab8e6f3281e0f",
       "files": [
-        "SKILL.md",
         "references/change-safety.md",
         "references/expert-team.md",
         "references/version-and-diagnostics.md",
@@ -91,69 +90,69 @@
         "scripts/askpass.ps1",
         "scripts/ros-api.js",
         "scripts/ros.ps1",
-        "scripts/ssh.js"
+        "scripts/ssh.js",
+        "SKILL.md"
       ]
     },
     {
       "name": "network-diagnostics",
-      "version": "2a18a71e21d10a9e39be0f92997496a004b2b29b03fe4a9ea4c7333a3bab9f12",
+      "version": "10c8cf295a1d190c3c60d6a869111d53bf36d35597c395d7c5af0af5d4ad29e2",
       "files": [
-        "SKILL.md",
         "references/capture.md",
         "references/dns-tls-http.md",
         "references/endpoints.md",
         "references/expert-team.md",
         "references/layer2.md",
-        "references/routing-vpn-mtu.md"
+        "references/routing-vpn-mtu.md",
+        "SKILL.md"
       ]
     },
     {
       "name": "network-engineering",
-      "version": "66eda75a20bfeec2388e1cd124023bf22ba3043a9a4ee15ef0fcb0d1eef662fb",
+      "version": "a5394d3fe501e00213afd98217bc4d9c142127d3e4218c254493a16b121f3a7e",
       "files": [
-        "SKILL.md",
-        "references/expert-team.md"
+        "references/expert-team.md",
+        "SKILL.md"
       ]
     },
     {
       "name": "openterminal",
-      "version": "5a2e118c4fd626aef3db66b86fe2246105a47848a2064d9245efc69fd9a14e4f",
+      "version": "aea3e12968b18935c3cdaaaa0e41b7a9213e3f7a92a85441b4154730d1d439ce",
       "files": [
-        "SKILL.md",
         "references/expert-team.md",
         "references/jobs.md",
         "references/lifecycle.md",
-        "scripts/terminal.py"
+        "scripts/terminal.py",
+        "SKILL.md"
       ]
     },
     {
       "name": "proxmox",
-      "version": "e476a0b6c96dadc76e11df1ea96422977256061968835e79b90ccd135918e2dd",
+      "version": "d3457e528f97b613e85bc52c297db256f1ac122e157b64e8c519ea841524de53",
       "files": [
-        "SKILL.md",
         "references/api-upgrades.md",
         "references/backup-recovery.md",
         "references/cluster-network.md",
         "references/discovery.md",
         "references/expert-team.md",
         "references/guests.md",
-        "references/storage.md"
+        "references/storage.md",
+        "SKILL.md"
       ]
     },
     {
       "name": "safe-mode",
-      "version": "a99d7737150d6c287265a3676a646732c3213ba9d999bd17b80d0398f160cd55",
+      "version": "1785db73d0d2b471744d8ce04555562117d9be8c675cac85ef7ab9308ad79e2f",
       "files": [
-        "SKILL.md",
         "references/approval-decisions.md",
-        "references/expert-team.md"
+        "references/expert-team.md",
+        "SKILL.md"
       ]
     },
     {
       "name": "skill-creator",
-      "version": "d4dd1c763e45dfd7e2bc9d4d23967ae4a3336c497edd79d3c091d514730c0a82",
+      "version": "78471ccba1cd6bbd117be9d0b1d81846d3f251840282596aed996afcbcc8f2f5",
       "files": [
-        "SKILL.md",
         "references/authoring.md",
         "references/evaluation.md",
         "references/expert-team.md",
@@ -162,23 +161,24 @@
         "scripts/package_skill.py",
         "scripts/self_test.py",
         "scripts/skill_lib.py",
-        "scripts/validate_skill.py"
+        "scripts/validate_skill.py",
+        "SKILL.md"
       ]
     },
     {
       "name": "software-engineering",
-      "version": "adfb27c6428061e15059a86b27f03e54891f5aa1225e8867c2a32c6e1f924fec",
+      "version": "cb284bab749acb145111ae627758c13de8764879878eeac776cdaaf3365ec007",
       "files": [
-        "SKILL.md",
-        "references/expert-team.md"
+        "references/expert-team.md",
+        "SKILL.md"
       ]
     },
     {
       "name": "troubleshooting",
-      "version": "8558c5ae01c12d20d64b6fc1534d9509d4aa6de97986dc175682fbd473cfd75c",
+      "version": "255c131eff15b60fe8735f4ba295cb97eea637c0d299f19555a486d6fdaf07bd",
       "files": [
-        "SKILL.md",
-        "references/expert-team.md"
+        "references/expert-team.md",
+        "SKILL.md"
       ]
     }
   ]

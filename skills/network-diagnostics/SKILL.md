@@ -7,7 +7,7 @@ description: Diagnose Windows and Linux connectivity, DNS, TCP/TLS/HTTP, IPv4/IP
 
 ## Safe mode for sensitive decisions
 
-Apply `safe-mode` alongside this skill. Verify the exact target, effect and scope of sensitive operations, reuse existing authorization, and continue independent read-only work when approval is missing.
+Use `safe-mode` alongside this skill to respect the user's selected Safe Mode or Automatic Mode for the session. Follow applicable runtime permissions and verify technical outcomes.
 
 Locate the failing boundary and verify the user's actual service from the affected endpoint. Do not substitute a successful ping or an unverified configuration theory for an answer.
 

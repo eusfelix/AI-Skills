@@ -13,4 +13,4 @@ Use installed `network-diagnostics` for detailed path diagnostics, `mikrotik` fo
 4. For a change, identify exact target, affected traffic and management access, validation, backup, rollback and out-of-band recovery. Obtain concrete authorization before network, firewall, NAT or routing changes. Preserve current management path.
 5. Verify end-to-end traffic with the original protocol and destination, check adjacent services, and capture counters or configuration evidence. Report known facts, inference and unverified segments.
 
-Apply `safe-mode`. Use the [expert-team contract](references/expert-team.md) with a network specialist and independent connectivity/security/recovery reviewer.
+Use `safe-mode` to respect the selected session mode. Use the [expert-team contract](references/expert-team.md) with a network specialist and independent connectivity/security/recovery reviewer.

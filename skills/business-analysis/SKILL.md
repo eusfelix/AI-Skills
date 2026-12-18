@@ -11,4 +11,4 @@ description: Compare business options, analyze supplied metrics, requirements, p
 4. Present the decision in a concise comparison table or structured analysis. Explain the strongest trade-offs, uncertainty and evidence needed to resolve them. Provide traceable calculations and identify dependencies.
 5. Reconcile totals and verify that the recommendation matches constraints. Deliver the requested format and concrete next decision or action.
 
-Apply `safe-mode` for purchases, publication, commitments, sensitive data or other external writes. Use the [expert-team contract](references/expert-team.md) with a business analyst and independent assumptions/calculation verifier.
+Use `safe-mode` for purchases, publication, commitments, sensitive data or other external writes, honoring the selected session mode. Use the [expert-team contract](references/expert-team.md) with a business analyst and independent assumptions/calculation verifier.

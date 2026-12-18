@@ -7,7 +7,7 @@ description: Run local Linux commands through OpenTerminal in local Docker, espe
 
 ## Safe mode for sensitive decisions
 
-Apply `safe-mode` alongside this skill. Verify the exact target, effect and scope of sensitive operations, reuse existing authorization, and continue independent read-only work when approval is missing.
+Use `safe-mode` alongside this skill to respect the user's selected Safe Mode or Automatic Mode for the session. Follow applicable runtime permissions and verify technical outcomes.
 
 Use OpenTerminal as the user's on-demand Linux execution environment. Prefer the bundled transaction helper: every job owns its container and stops it in cleanup, including command/API failures. The image stays cached for reuse; stopping the container does not mean stopping Docker Desktop or deleting user data.
 

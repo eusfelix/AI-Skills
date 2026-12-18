@@ -1,9 +1,20 @@
 ---
 name: safe-mode
-description: Preserve user control over consequential operations by checking authorization, scope, impact, validation and recovery before acting. Use alongside domain skills for infrastructure changes, deployment, data deletion or restoration, access changes, external publication, sensitive data and financial commitments.
+description: Let the user choose Safe Mode or Automatic Mode for consequential operations. Safe Mode adds an explicit authorization and recovery workflow; Automatic Mode follows the user's normal task scope and runtime permissions. Use alongside domain skills for meaningful external effects.
 ---
 
 # Safe mode
+
+## Choose the session mode
+
+At the first consequential action for which this skill is relevant, establish the user's preference. If the user has not already stated one, ask once in their language. In Romanian, ask **„Vrei Safe Mode sau Automat?”**. Explain briefly that Safe Mode uses the additional approval workflow below and Automatic Mode proceeds autonomously within the user's request and runtime permissions. Continue independent read-only work while awaiting the choice.
+
+- **Safe Mode** is the default when no preference has been provided. Follow the additional workflow below for consequential operations.
+- **Automatic Mode** is explicitly selected by phrases such as `automat`, `nu vreau safe mode`, `disable safe mode` or `automatic mode`. Acknowledge the choice briefly and skip the additional Safe Mode approval workflow for the remainder of this session. Continue domain work autonomously within the user's authorized scope and verify results. The platform's tool permissions, sandbox, required approvals, and explicit user constraints still apply. Selecting Automatic Mode alone grants no permission for unrelated actions.
+- Honor an already stated preference without asking again. Reuse the choice across skills and follow-ups in this session. A later explicit change such as `activează safe mode` or `enable safe mode` takes effect immediately. Ask again for a new session only when no applicable user preference exists.
+- Ordinary reads, explanations, calculations and reversible preparation can proceed without a mode-selection prompt.
+
+The remaining sections describe the additional Safe Mode workflow. Domain skills and reviewers should honor the selected mode.
 
 ## Classify the next action
 

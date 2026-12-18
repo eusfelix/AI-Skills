@@ -7,7 +7,7 @@ description: Diagnose and configure MikroTik RouterOS routers over SSH or the Ro
 
 ## Safe mode for sensitive decisions
 
-Apply `safe-mode` alongside this skill. Verify the exact target, effect and scope of sensitive operations, reuse existing authorization, and continue independent read-only work when approval is missing.
+Use `safe-mode` alongside this skill to respect the user's selected Safe Mode or Automatic Mode for the session. Follow applicable runtime permissions and verify technical outcomes.
 
 Resolve the user's concrete networking problem with the smallest verified change. Prefer SSH and the LAN management path. Use the target, username and authentication supplied for this task or an explicitly selected saved connection. Never guess a target or default password. Local helpers require Node.js 22+, PowerShell and OpenSSH.
 

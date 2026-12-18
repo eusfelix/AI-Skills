@@ -32,6 +32,19 @@
       ]
     },
     {
+      "id": "anti-hallucination",
+      "description": "Audit unsupported claims in a draft against supplied evidence. Identify invented facts, citations, command flags, versions and API fields. „Ai inventat parametrul ăsta? Separă faptele de presupuneri.” For broad research or finding new sources use deep-research.",
+      "version": "40f1167714d49688c23443ef79dd8d5a48217d5b7f606487916051100fd3161b",
+      "path": "skills/anti-hallucination/SKILL.md",
+      "files": [
+        "skills/anti-hallucination/SKILL.md",
+        "skills/anti-hallucination/references/expert-team.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
       "id": "backup-recovery",
       "description": "Use after data loss or corruption, or to prove a backup can restore files, uploads, orders and databases together. Choose a recovery point, test an isolated restore and check RPO/RTO. „Am șters fișiere. Cum fac o restaurare din backup?” Pair with proxmox for PBS datastore and restore procedures.",
       "version": "aa7fe2982f205f72dc16c2007678f658d197318dc45ffc7326d7097b9c44b29b",
@@ -60,8 +73,8 @@
     },
     {
       "id": "business-analysis",
-      "description": "Compare supplier offers, costs, margins, cash impact and unit economics. Calculate break-even and test how assumptions change the decision. „Care ofertă e mai rentabilă dacă includem costurile lunare?” For choosing a target market use business-strategy. Skip simple arithmetic.",
-      "version": "6b44533870e5419af84d3c0181af7604ee447653a75a76ac1da70b2d8d1b3e58",
+      "description": "Compare supplier offers, costs, margins, cash impact and unit economics. Calculate break-even and test how assumptions change the decision. „Care ofertă e mai rentabilă?” or „Cum se schimbă pragul de rentabilitate dacă avem costuri lunare diferite?” For choosing a target market use business-strategy. Skip simple arithmetic.",
+      "version": "5ca4d4baf5066f9ce1ec41442a28a641214f685d93771aab4efbbcb17c0cd24f",
       "path": "skills/business-analysis/SKILL.md",
       "files": [
         "skills/business-analysis/SKILL.md",
@@ -94,6 +107,19 @@
         "skills/business-strategy/SKILL.md",
         "skills/business-strategy/references/expert-team.md",
         "skills/business-strategy/references/offers.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
+      "id": "context-management",
+      "description": "Summarize a long conversation into a compact handoff or resume interrupted work in a fresh session. Retain the current goal, decisions, constraints, verified results and pending actions. „Rezumă conversația pentru predare. Păstrează deciziile și restricțiile.” Skip ordinary text summaries.",
+      "version": "d4492c88bd8463aedd630001c550830689b3d491c8d88b7398150cc18c350efb",
+      "path": "skills/context-management/SKILL.md",
+      "files": [
+        "skills/context-management/SKILL.md",
+        "skills/context-management/references/expert-team.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -151,6 +177,19 @@
       "files": [
         "skills/database-operations/SKILL.md",
         "skills/database-operations/references/expert-team.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
+      "id": "decision-making",
+      "description": "Choose between concrete options under competing priorities. Compare cost, risk, time and reversibility, reject infeasible choices and explain when the recommendation changes. „Ce variantă alegem dacă ne preocupă riscul și timpul de revenire?” For supplier economics use business-analysis.",
+      "version": "008f2fc492e376661ef215488b917a824ba2903b1b775c2c5cd207289547e00f",
+      "path": "skills/decision-making/SKILL.md",
+      "files": [
+        "skills/decision-making/SKILL.md",
+        "skills/decision-making/references/expert-team.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -449,6 +488,19 @@
       ]
     },
     {
+      "id": "root-cause-analysis",
+      "description": "Use after service recovery or when an incident recurs. Build a blameless postmortem, test the causal chain and separate the trigger from contributing conditions. „Care a fost cauza reală? Cum prevenim repetarea incidentului?” For initial isolation of an active fault use troubleshooting.",
+      "version": "1dbeaa040b90d45ea21b3a3f28e8d017866f770561a2ada92c9655280267ea24",
+      "path": "skills/root-cause-analysis/SKILL.md",
+      "files": [
+        "skills/root-cause-analysis/SKILL.md",
+        "skills/root-cause-analysis/references/expert-team.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
       "id": "safe-mode",
       "description": "Use alongside the domain skill for consequential actions or a request to choose Safe Mode or Automatic Mode. Respect the session preference, existing scoped approvals and runtime limits. „Nu vreau safe mode” means work in Automatic Mode. „Lucrează automat în sesiunea asta” does not expand permissions. Skip routine explanations.",
       "version": "b0a5b9f6e77406a8ec5d5cd4f154327f6d163b1b24e0ac78ec23a3f0c109bb34",
@@ -459,6 +511,19 @@
         "skills/safe-mode/references/expert-team.md"
       ],
       "dependencies": []
+    },
+    {
+      "id": "self-verification",
+      "description": "Double-check a proposed result against the original requirements before claiming success. Independently verify calculations, units, artifacts, tests and missed edge cases. „Verifică din nou rezultatul și calculele înainte să spui că e gata.” For unsupported factual claims use anti-hallucination.",
+      "version": "4ad9e8e42fb2bed4bfa0ed574cdc1b0cc28a7d0630f00715cc66645e4a60b02f",
+      "path": "skills/self-verification/SKILL.md",
+      "files": [
+        "skills/self-verification/SKILL.md",
+        "skills/self-verification/references/expert-team.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
     },
     {
       "id": "server-management",
@@ -496,6 +561,19 @@
       ]
     },
     {
+      "id": "skill-orchestrator",
+      "description": "Select the smallest set of available skills for a mixed request. Identify the primary skill, decide which companions to load and in what order, and avoid overlapping instructions. „Ce skill-uri aleg pentru sarcina asta și cum le combin?” For writing a new skill use skill-creator.",
+      "version": "340d19c86e0867c95e0d9eee8fcc085b79027887cafd6ff227741ef54a69d7b2",
+      "path": "skills/skill-orchestrator/SKILL.md",
+      "files": [
+        "skills/skill-orchestrator/SKILL.md",
+        "skills/skill-orchestrator/references/expert-team.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
       "id": "software-engineering",
       "description": "Implement features, debug application code, refactor APIs, review changes and add unit tests for a regression. „Am un bug în codul aplicației după refactorizare.” Pair with database-operations for live schema migrations or web-design for visual layout. For branch and merge operations use git-forgejo.",
       "version": "1f7d502b6be495033d1830a2719727b5355e6cebbeca4d6ee170be4cf472b87d",
@@ -503,6 +581,35 @@
       "files": [
         "skills/software-engineering/SKILL.md",
         "skills/software-engineering/references/expert-team.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
+      "id": "structured-reasoning",
+      "description": "Use when several constraints interact, requirements conflict or a conclusion depends on a hidden assumption. Break down the problem, test competing interpretations and find a counterexample. „Descompune problema. Cerințele se contrazic?” For choosing between feasible options use decision-making.",
+      "version": "6c4380a35c20264d8e0b1525224f31cdc24e7f353105f721a6eb91ac3ba27397",
+      "path": "skills/structured-reasoning/SKILL.md",
+      "files": [
+        "skills/structured-reasoning/SKILL.md",
+        "skills/structured-reasoning/references/expert-team.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
+      "id": "task-planning",
+      "description": "Turn a multi-step project into a plan with milestones, dependencies, parallel work, blockers and acceptance checks. „Fă un plan pe etape. Ce putem face în paralel și ce ne blochează?” Use when the goal is known but the order of work is unclear. For choosing an option use decision-making.",
+      "version": "ae2c056e5261ac1b0eed027d9c56c2b7ee3c33136a17ba8124de5615c4f76672",
+      "path": "skills/task-planning/SKILL.md",
+      "files": [
+        "skills/task-planning/SKILL.md",
+        "skills/task-planning/examples/release.json",
+        "skills/task-planning/references/checker.md",
+        "skills/task-planning/references/expert-team.md",
+        "skills/task-planning/scripts/check_plan.py"
       ],
       "dependencies": [
         "safe-mode"

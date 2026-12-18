@@ -1,0 +1,24 @@
+---
+name: task-planning
+description: "Turn a multi-step project into a plan with milestones, dependencies, parallel work, blockers and acceptance checks. „Fă un plan pe etape. Ce putem face în paralel și ce ne blochează?” Use when the goal is known but the order of work is unclear. For choosing an option use decision-making."
+---
+
+# Plan dependent work
+
+Use when a known goal needs sequencing across multiple deliverables. For a routine action, proceed directly. Planning alone gives no authority to execute.
+
+1. State the target, definition of done, exclusions and constraints. Work backward from a concrete acceptance check. List only steps that produce an observable output or retire a material risk.
+2. Give each step a short ID, deliverable, prerequisite IDs and completion evidence. Add an owner or estimate only if known. Separate an actual dependency from a preferred order. If A needs B and B needs A, split out the missing prerequisite or flag the cycle.
+3. Identify the first unblocked steps. Parallelize only independent work. Check shared writers, operator time, locks and limited capacity even when no dependency exists on paper. Use the longest dependent path as a lower bound only when durations are known.
+4. Before consequential work identify a checkpoint, stop condition and recovery path. Place validation before widening scope. Separate publication from preparation. An irreversible step needs explicit impact analysis.
+5. If execution is in scope, update status from evidence. Recompute downstream steps when something slips. Mark blocked work with its specific blocker and continue unrelated work. Finish with the next feasible action and any remaining decision.
+
+## Example
+
+For a release, A builds an artifact, B tests that exact artifact, C drafts notes independently and D publishes only after B and C. Failed B blocks D. A new artifact invalidates the old test result. Drafting can continue.
+
+For complex dependency lists, optionally use the [offline checker](references/checker.md) to catch cycles, missing prerequisites and inconsistent status. It never schedules or executes tasks.
+
+## Working boundaries
+
+Use `safe-mode` for consequential actions. On Windows, Linux and macOS, follow the [expert-team contract](references/expert-team.md) with a delivery planner and a reviewer of dependencies, capacity and recovery. Reuse the existing team across related tasks.

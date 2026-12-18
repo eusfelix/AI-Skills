@@ -35,6 +35,21 @@ Pick the closest match. For a smaller model, name the skill, the target, what it
 
 Ordinary explanations, calculations and drafting can proceed directly. Before a consequential action, reuse the user's existing choice or ask once. Changing skills or operating systems does not change modes. The [neutral catalog](catalog.json) declares `safe-mode` as a dependency for every other skill. Clients vary in how they load instructions. This is agent guidance, not an operating-system permission control.
 
+### Reason, plan and check your work
+
+Start with the skill for the job. Add one of these helpers when you need its particular check. For a smaller model, pass the verified result to the next skill instead of loading the whole group. Selection depends on your client and model.
+
+| Skill | When to use |
+| --- | --- |
+| [structured-reasoning](skills/structured-reasoning/SKILL.md) | Check whether interacting requirements can all hold and find hidden assumptions |
+| [self-verification](skills/self-verification/SKILL.md) | Check a proposed result against the request with an independent test |
+| [anti-hallucination](skills/anti-hallucination/SKILL.md) | Identify unsupported claims, invented flags or missing evidence in a draft |
+| [task-planning](skills/task-planning/SKILL.md) | Order dependent steps and [check a plan offline](skills/task-planning/references/checker.md) |
+| [context-management](skills/context-management/SKILL.md) | Resume interrupted work with a compact handoff and current constraints |
+| [skill-orchestrator](skills/skill-orchestrator/SKILL.md) | Choose a primary skill and only the companions needed for a mixed request |
+| [root-cause-analysis](skills/root-cause-analysis/SKILL.md) | Explain recurring incidents and test prevention measures after recovery |
+| [decision-making](skills/decision-making/SKILL.md) | Compare feasible options and identify what would change the recommendation |
+
 ### Build, design and ship
 
 | Skill | When to use |
@@ -113,6 +128,22 @@ Use the same catalog from all three systems. Identify the workstation, the actua
 ### Try a concrete task
 
 For product-specific work, the skills link to vendor documentation and ask the agent to check the installed version and effective configuration. For an offline review, supply redacted examples and specify that no systems may be contacted.
+
+**Planning** · [Release example](skills/task-planning/examples/release.json)
+
+```text
+Use task-planning with the bundled release example. Which step can proceed?
+What changes if testing timed out and its result is unknown? Work offline.
+Do not publish anything.
+```
+
+**Checking a claim**
+
+```text
+Use self-verification. We exported three orders and the report says all
+orders were copied. The source IDs were A, B, C. The export has A, C, C.
+Check the claim and give the smallest test that would catch the problem.
+```
 
 **Mail servers** · [DMARC report lab](skills/mail-server-management/references/reports.md)
 

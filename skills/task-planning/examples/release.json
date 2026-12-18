@@ -1,0 +1,6 @@
+[
+  {"id": "build", "needs": [], "state": "done", "note": "Fixture artifact v7 exists"},
+  {"id": "test", "needs": ["build"], "state": "blocked", "note": "Isolated fixture missing"},
+  {"id": "notes", "needs": [], "state": "pending"},
+  {"id": "publish", "needs": ["test", "notes"], "state": "pending"}
+]

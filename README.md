@@ -10,11 +10,12 @@ Research, troubleshoot, write code, manage infrastructure, analyze evidence and 
 
 ### 🚀 Get started in seconds
 
-Choose your agent, copy its installation prompt, and let it configure the catalog:
+Choose your client and follow its setup instructions.
 
 | Agent | Installation | Updates |
 | --- | --- | --- |
 | **OpenCode** | [Copy setup prompt](#opencode-setup-on-a-new-machine) | Versioned HTTP catalog · [Optional reasoning prompt](#optional-opencode-reasoning-and-routing) |
+| **Open WebUI** | [Import from URL](#open-webui-import) | Manual reimport |
 | **Claude Code** | [Copy setup prompt](#claude-code-setup-on-a-new-machine) | Git marketplace with auto-update enabled |
 | **Codex / ChatGPT desktop** | [Copy setup prompt](#codex-setup-on-a-new-machine) | Git marketplace with native refresh |
 
@@ -301,6 +302,18 @@ For manual opt-in, merge the following URLs into your existing configuration. Ke
 ```
 
 These files follow the public `main` branch. OpenCode fetches [remote instructions](https://opencode.ai/docs/instructions/) when configuration loads. Skill selection depends on the client and model. To disable the extra guidance, remove only these two URLs from `instructions` and reload. Your catalog stays installed.
+
+### Open WebUI import
+
+As an administrator, open **Workspace > Skills**, open the menu beside **Create** and choose **Import from URL**. Paste this GitHub folder URL to import the catalog with its supporting files.
+
+```text
+https://github.com/eusfelix/AI-Skills/tree/main/skills
+```
+
+Review the preview and create the skills you want. New skills start private. The optional OpenCode instructions are outside this folder.
+
+**Updates are manual.** Reimport the same URL. Existing matches default to **Skip**. Review local edits before choosing **Replace** for skills you can edit. This creates a new version and preserves sharing. See the [Open WebUI import guide](https://docs.openwebui.com/features/skills/#importing-from-a-url).
 
 ### Claude Code setup on a new machine
 

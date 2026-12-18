@@ -1,0 +1,29 @@
+name: Validate and build skills
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  skills:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install build dependency
+        run: python -m pip install -r requirements.txt
+      - name: Validate committed catalog
+        run: python scripts/catalog.py check
+      - name: Build distribution packages
+        run: python scripts/catalog.py build
+      - name: Confirm reproducible catalog
+        run: git diff --exit-code -- skills/index.json
+      - name: Upload distribution artifacts
+        uses: actions/upload-artifact@v3
+        with:
+          name: ai-skills-distribution
+          path: dist/
+          if-no-files-found: error

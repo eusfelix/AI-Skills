@@ -1,0 +1,7 @@
+# Repository instructions
+
+The `skills` directory is the authoritative source. Keep each skill portable and selective. Use Agent Skills frontmatter (`name`, `description` and optional standard metadata) and relative links contained within that skill directory. Do not add client-specific permission or model overrides to source skills.
+
+When changing a skill, check the selection and failure scenarios, run `python scripts/catalog.py build` and `python scripts/catalog.py check`, and review the generated `skills/index.json`. Build artifacts in `dist` are disposable and must not be committed.
+
+Skills do not grant permission to access systems or execute sensitive operations. Respect the user's existing authorization and runtime policy. Keep secrets, private data and internal infrastructure details out of portable skills. Do not publish, install, or alter client configuration unless authorized.

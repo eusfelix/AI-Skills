@@ -1,0 +1,68 @@
+{
+  "skills": [
+    {
+      "name": "business-analysis",
+      "version": "8f552cdad789b44dc11c2250a8686d269069ff8e79db2c82bd0ae841e3b42f1d",
+      "files": [
+        "references/expert-team.md",
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "cybersecurity",
+      "version": "20e1b0a0ca93170a8bc0ce0411205ac951e01888978877bbaa45ee309475b506",
+      "files": [
+        "references/expert-team.md",
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "deep-research",
+      "version": "88d98c99914e343ec57223e7205d0196703e539ea0bcfaf0d602d371e3bb4bb9",
+      "files": [
+        "references/expert-team.md",
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "linux-sysadmin",
+      "version": "be5168344c70ab1f99e52c7ab512069fb4ca4c122941837631838319e558be8b",
+      "files": [
+        "references/expert-team.md",
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "mathematics",
+      "version": "29206fdcdc15475f908d236c54724e46330a0b9e2baae874b1881785e8374838",
+      "files": [
+        "references/expert-team.md",
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "network-engineering",
+      "version": "a2000762ef2eed69c05e7674084c20be1e222ff8c426f14cf6bbc414555a2922",
+      "files": [
+        "references/expert-team.md",
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "software-engineering",
+      "version": "200b6fdcf4eabdf7b568e324d6c7959eda6cf1e1850e37b804c1905ea665c33f",
+      "files": [
+        "references/expert-team.md",
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "troubleshooting",
+      "version": "8fcb118d94f504907c37b9486bca2c5dc43d9bff403f51e6947f2c3c86f66b5f",
+      "files": [
+        "references/expert-team.md",
+        "SKILL.md"
+      ]
+    }
+  ]
+}

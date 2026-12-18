@@ -5,15 +5,15 @@
     {
       "id": "brave-browser",
       "description": "Inspect and operate the user's Brave browser on Windows through local CDP. Use when Brave is requested or the browser task clearly refers to their Brave session. Supports tabs, navigation, page inspection, screenshots and form filling; another explicitly selected browser takes precedence.",
-      "version": "dddcee07b10ed67f1c7f89640144401cffc031c56d0bc215d66cc71df52a7c62",
+      "version": "87806131174ded57faa672bdb376db7cbb6bbec4beefe18076d4c0f3faef0721",
       "path": "skills/brave-browser/SKILL.md",
       "files": [
+        "skills/brave-browser/SKILL.md",
         "skills/brave-browser/references/expert-team.md",
         "skills/brave-browser/references/forms.md",
         "skills/brave-browser/scripts/brave.js",
         "skills/brave-browser/scripts/cdp.js",
-        "skills/brave-browser/scripts/shot.js",
-        "skills/brave-browser/SKILL.md"
+        "skills/brave-browser/scripts/shot.js"
       ],
       "dependencies": [
         "safe-mode"
@@ -22,11 +22,11 @@
     {
       "id": "business-analysis",
       "description": "Compare business options, analyze supplied metrics, requirements, project economics or operational trade-offs, and prepare evidence-based decision support. Use for decisions with criteria and assumptions; skip routine extraction or arithmetic.",
-      "version": "675f2040d9618e8abb74eae088631467619ea6ed21e80c8c71d6a730657ed80c",
+      "version": "2bb56ac5b611ddf47d35ff7055caf04f8ef5d6b8c5d81724274ee8e99bc3f480",
       "path": "skills/business-analysis/SKILL.md",
       "files": [
-        "skills/business-analysis/references/expert-team.md",
-        "skills/business-analysis/SKILL.md"
+        "skills/business-analysis/SKILL.md",
+        "skills/business-analysis/references/expert-team.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -35,11 +35,11 @@
     {
       "id": "cybersecurity",
       "description": "Perform authorized defensive security analysis, vulnerability assessment, incident triage and remediation planning using relevant logs, asset inventory and authoritative advisories. Use when security is the central objective; do not extend to unauthorized activity.",
-      "version": "91bb9893c16961f770aa4c50828318675d6f922fd8fb40062645c2e4ac057c35",
+      "version": "1b80cea0bdcfa512740bc89e6cb48f932c5ce652b8b6fc51aea7b6dd530efced",
       "path": "skills/cybersecurity/SKILL.md",
       "files": [
-        "skills/cybersecurity/references/expert-team.md",
-        "skills/cybersecurity/SKILL.md"
+        "skills/cybersecurity/SKILL.md",
+        "skills/cybersecurity/references/expert-team.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -48,11 +48,11 @@
     {
       "id": "deep-research",
       "description": "Research complex or time-sensitive questions, verify factual claims against primary sources, compare conflicting evidence, and deliver auditable citations. Use for explicit research and source-backed investigation; skip simple explanations or rewriting.",
-      "version": "a3d1ad45a899b807da9fd9eee7f428077f22ce20839daae040a227e21466ff4f",
+      "version": "2da0d827f2efdd71c6863a88d79b7c4503f9fae32993f1c25e1d545554689886",
       "path": "skills/deep-research/SKILL.md",
       "files": [
-        "skills/deep-research/references/expert-team.md",
-        "skills/deep-research/SKILL.md"
+        "skills/deep-research/SKILL.md",
+        "skills/deep-research/references/expert-team.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -61,19 +61,19 @@
     {
       "id": "knowledge-catalog-discovery",
       "description": "Find and inspect Google Cloud Knowledge Catalog (Dataplex) assets, Entry metadata, relationships and aspect types. Use for catalog discovery and metadata questions; executing SQL, sampling table contents or changing catalog entries requires another workflow.",
-      "version": "ff686e6c2efdc460bbbd3d27a595913e08da91a5e6dcee27a47218c6e1ccbad4",
+      "version": "e3a8a96a902a05d910d3e5e97b7a31cd5e0a4fc105f6c945c0c81911a1beee7e",
       "path": "skills/knowledge-catalog-discovery/SKILL.md",
       "files": [
         "skills/knowledge-catalog-discovery/LICENSE",
         "skills/knowledge-catalog-discovery/NOTICE",
+        "skills/knowledge-catalog-discovery/SKILL.md",
         "skills/knowledge-catalog-discovery/references/expert-team.md",
         "skills/knowledge-catalog-discovery/references/parameters.md",
         "skills/knowledge-catalog-discovery/scripts/catalog.js",
         "skills/knowledge-catalog-discovery/scripts/lookup_context.js",
         "skills/knowledge-catalog-discovery/scripts/lookup_entry.js",
         "skills/knowledge-catalog-discovery/scripts/search_aspect_types.js",
-        "skills/knowledge-catalog-discovery/scripts/search_entries.js",
-        "skills/knowledge-catalog-discovery/SKILL.md"
+        "skills/knowledge-catalog-discovery/scripts/search_entries.js"
       ],
       "dependencies": [
         "safe-mode"
@@ -82,14 +82,14 @@
     {
       "id": "linux",
       "description": "Diagnose, administer, secure and automate Linux systems, including services, performance, storage, packages, boot and access recovery. Use for advanced Linux host or guest operations; coordinate Proxmox platform changes with the proxmox skill and network incidents with network-diagnostics.",
-      "version": "3d08104ebdda53dbdaa13b33dbb0700bdc8dcd4c2a8a6cf7b709c62281710527",
+      "version": "526d1e147425c431573bec6d25bf483f5af3276eb8a9b71788e977bf0128b0b2",
       "path": "skills/linux/SKILL.md",
       "files": [
+        "skills/linux/SKILL.md",
         "skills/linux/references/access-automation.md",
         "skills/linux/references/expert-team.md",
         "skills/linux/references/services-performance.md",
-        "skills/linux/references/storage-updates.md",
-        "skills/linux/SKILL.md"
+        "skills/linux/references/storage-updates.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -98,11 +98,11 @@
     {
       "id": "linux-sysadmin",
       "description": "Administer and diagnose Linux hosts, services, processes, filesystems, packages and system resources using authorized read-only inspection and bounded changes. Use as a portable Linux workflow where no more specific Linux skill is installed.",
-      "version": "c344678d81c2d95589ca1c167d35d54deff22d554a987a6a2f109a24fbb8f82b",
+      "version": "c7bb632a931e92cbb4696c8caf34d7b22ca9959ee357bb96775d06cf346ec0b0",
       "path": "skills/linux-sysadmin/SKILL.md",
       "files": [
-        "skills/linux-sysadmin/references/expert-team.md",
-        "skills/linux-sysadmin/SKILL.md"
+        "skills/linux-sysadmin/SKILL.md",
+        "skills/linux-sysadmin/references/expert-team.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -111,11 +111,11 @@
     {
       "id": "mathematics",
       "description": "Solve substantive mathematics, proofs, symbolic derivations, probability, statistics and numerical problems with explicit assumptions and independent checks. Use for complex reasoning, suspicious results or requested derivation; skip straightforward arithmetic unless verification is needed.",
-      "version": "9f9162077be8d8b28e3a1ac912937f8b36c9f0f848fa1701b57c2d8ec1c34132",
+      "version": "1d4a58f1528cc71c37deb9f9d03ef5ba8856b0e975081c32dd6b9a949e31934a",
       "path": "skills/mathematics/SKILL.md",
       "files": [
-        "skills/mathematics/references/expert-team.md",
-        "skills/mathematics/SKILL.md"
+        "skills/mathematics/SKILL.md",
+        "skills/mathematics/references/expert-team.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -124,9 +124,10 @@
     {
       "id": "mikrotik",
       "description": "Diagnose and configure MikroTik RouterOS routers over SSH or the RouterOS API. Use for MikroTik, RouterOS, WinBox, firewall, VLAN, routing, queues and router automation tasks. Detect exact version and installed features before version-specific commands; protect management access before configuration changes.",
-      "version": "c88f730bb36f448c56b3210be22e4209fe6304498415f68ab0cab8e6f3281e0f",
+      "version": "23fce70ee0e1e57f8ab7f2412b53559a3712b2981fad620c55537768b71ad8de",
       "path": "skills/mikrotik/SKILL.md",
       "files": [
+        "skills/mikrotik/SKILL.md",
         "skills/mikrotik/references/change-safety.md",
         "skills/mikrotik/references/expert-team.md",
         "skills/mikrotik/references/version-and-diagnostics.md",
@@ -134,8 +135,7 @@
         "skills/mikrotik/scripts/askpass.ps1",
         "skills/mikrotik/scripts/ros-api.js",
         "skills/mikrotik/scripts/ros.ps1",
-        "skills/mikrotik/scripts/ssh.js",
-        "skills/mikrotik/SKILL.md"
+        "skills/mikrotik/scripts/ssh.js"
       ],
       "dependencies": [
         "safe-mode"
@@ -144,16 +144,16 @@
     {
       "id": "network-diagnostics",
       "description": "Diagnose Windows and Linux connectivity, DNS, TCP/TLS/HTTP, IPv4/IPv6, VPN, MTU, routing and VLAN path failures using bounded evidence. Use for unreachable or slow services and intermittent network faults. Coordinate with MikroTik, Linux or Proxmox skills for configuration changes; unrelated application bugs and broad security scans are outside this workflow.",
-      "version": "10c8cf295a1d190c3c60d6a869111d53bf36d35597c395d7c5af0af5d4ad29e2",
+      "version": "0f82c52a31a572a53b714af5529ddec1ffd4c2e3b94a55742cbbcffc7507b920",
       "path": "skills/network-diagnostics/SKILL.md",
       "files": [
+        "skills/network-diagnostics/SKILL.md",
         "skills/network-diagnostics/references/capture.md",
         "skills/network-diagnostics/references/dns-tls-http.md",
         "skills/network-diagnostics/references/endpoints.md",
         "skills/network-diagnostics/references/expert-team.md",
         "skills/network-diagnostics/references/layer2.md",
-        "skills/network-diagnostics/references/routing-vpn-mtu.md",
-        "skills/network-diagnostics/SKILL.md"
+        "skills/network-diagnostics/references/routing-vpn-mtu.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -162,11 +162,11 @@
     {
       "id": "network-engineering",
       "description": "Plan, analyze and diagnose IP networking, routing, VLANs, DNS, MTU, reachability and traffic flows. Use for portable network engineering workflows; prefer existing platform-specific skills for router, firewall or hypervisor configuration.",
-      "version": "a5394d3fe501e00213afd98217bc4d9c142127d3e4218c254493a16b121f3a7e",
+      "version": "58a042a6c406a96f3f73773cd3d933d38f1aab7674805310377a588b0a18455b",
       "path": "skills/network-engineering/SKILL.md",
       "files": [
-        "skills/network-engineering/references/expert-team.md",
-        "skills/network-engineering/SKILL.md"
+        "skills/network-engineering/SKILL.md",
+        "skills/network-engineering/references/expert-team.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -175,14 +175,14 @@
     {
       "id": "openterminal",
       "description": "Run local Linux commands through OpenTerminal in local Docker, especially from Windows. Install the official image when missing, start a task-owned container, execute and verify commands, export requested files and stop the container automatically. Use when Linux tooling is needed locally; remote server administration and Windows host diagnostics must run against their actual targets.",
-      "version": "aea3e12968b18935c3cdaaaa0e41b7a9213e3f7a92a85441b4154730d1d439ce",
+      "version": "24509b05a9f186c69d19e8e93085991ec610318c660194c5ac71d240a91daf50",
       "path": "skills/openterminal/SKILL.md",
       "files": [
+        "skills/openterminal/SKILL.md",
         "skills/openterminal/references/expert-team.md",
         "skills/openterminal/references/jobs.md",
         "skills/openterminal/references/lifecycle.md",
-        "skills/openterminal/scripts/terminal.py",
-        "skills/openterminal/SKILL.md"
+        "skills/openterminal/scripts/terminal.py"
       ],
       "dependencies": [
         "safe-mode"
@@ -191,17 +191,17 @@
     {
       "id": "proxmox",
       "description": "Diagnose, administer and design Proxmox VE and Proxmox Backup Server environments, including VM/LXC, ZFS/LVM-thin/Ceph, clusters, HA, networking, recovery and API automation. Use for Proxmox host or platform work; ordinary Linux guest administration belongs to the Linux skill unless the virtualization layer is implicated.",
-      "version": "d3457e528f97b613e85bc52c297db256f1ac122e157b64e8c519ea841524de53",
+      "version": "d1dd3647ea92ab1a1c7e429963f39ddde24cbd7830b5c5187212adbda195ebe6",
       "path": "skills/proxmox/SKILL.md",
       "files": [
+        "skills/proxmox/SKILL.md",
         "skills/proxmox/references/api-upgrades.md",
         "skills/proxmox/references/backup-recovery.md",
         "skills/proxmox/references/cluster-network.md",
         "skills/proxmox/references/discovery.md",
         "skills/proxmox/references/expert-team.md",
         "skills/proxmox/references/guests.md",
-        "skills/proxmox/references/storage.md",
-        "skills/proxmox/SKILL.md"
+        "skills/proxmox/references/storage.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -210,21 +210,22 @@
     {
       "id": "safe-mode",
       "description": "Let the user choose Safe Mode or Automatic Mode for consequential operations. Safe Mode adds an explicit authorization and recovery workflow; Automatic Mode follows the user's normal task scope and runtime permissions. Use alongside domain skills for meaningful external effects.",
-      "version": "1785db73d0d2b471744d8ce04555562117d9be8c675cac85ef7ab9308ad79e2f",
+      "version": "27d724573ef5f59222fad10bea49930322dac043d043daa6d350329878cc2016",
       "path": "skills/safe-mode/SKILL.md",
       "files": [
+        "skills/safe-mode/SKILL.md",
         "skills/safe-mode/references/approval-decisions.md",
-        "skills/safe-mode/references/expert-team.md",
-        "skills/safe-mode/SKILL.md"
+        "skills/safe-mode/references/expert-team.md"
       ],
       "dependencies": []
     },
     {
       "id": "skill-creator",
       "description": "Create, audit, improve, test and package OpenCode agent skills. Use when the user asks for a new SKILL.md, reusable agent workflow, skill repair or a skill review. Ordinary work performed with an existing skill does not require this authoring workflow.",
-      "version": "78471ccba1cd6bbd117be9d0b1d81846d3f251840282596aed996afcbcc8f2f5",
+      "version": "87a81f5a5e2e6980d7555183e47479519a6a238149a632a34b6a845fde121291",
       "path": "skills/skill-creator/SKILL.md",
       "files": [
+        "skills/skill-creator/SKILL.md",
         "skills/skill-creator/references/authoring.md",
         "skills/skill-creator/references/evaluation.md",
         "skills/skill-creator/references/expert-team.md",
@@ -233,8 +234,7 @@
         "skills/skill-creator/scripts/package_skill.py",
         "skills/skill-creator/scripts/self_test.py",
         "skills/skill-creator/scripts/skill_lib.py",
-        "skills/skill-creator/scripts/validate_skill.py",
-        "skills/skill-creator/SKILL.md"
+        "skills/skill-creator/scripts/validate_skill.py"
       ],
       "dependencies": [
         "safe-mode"
@@ -243,11 +243,11 @@
     {
       "id": "software-engineering",
       "description": "Implement, debug, review or refactor software in an existing codebase while preserving contracts, handling regressions and verifying behavior. Use for repository changes and substantial design work; skip general coding explanations and simple snippets.",
-      "version": "cb284bab749acb145111ae627758c13de8764879878eeac776cdaaf3365ec007",
+      "version": "ee4547ff3ef94c5ff445a0d99651ccbfd6dfefccbb5f8dc8bab66cbf9d6aa65c",
       "path": "skills/software-engineering/SKILL.md",
       "files": [
-        "skills/software-engineering/references/expert-team.md",
-        "skills/software-engineering/SKILL.md"
+        "skills/software-engineering/SKILL.md",
+        "skills/software-engineering/references/expert-team.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -256,11 +256,11 @@
     {
       "id": "troubleshooting",
       "description": "Diagnose a reproducible or intermittent failure when the responsible component is unclear. Compare hypotheses using bounded observations, isolate the cause, verify recovery, and route known component-specific problems to the appropriate domain skill.",
-      "version": "255c131eff15b60fe8735f4ba295cb97eea637c0d299f19555a486d6fdaf07bd",
+      "version": "803c3f54863f204938246e8819a49f5195430a5f63eaaa1c710f88209ee3bf7d",
       "path": "skills/troubleshooting/SKILL.md",
       "files": [
-        "skills/troubleshooting/references/expert-team.md",
-        "skills/troubleshooting/SKILL.md"
+        "skills/troubleshooting/SKILL.md",
+        "skills/troubleshooting/references/expert-team.md"
       ],
       "dependencies": [
         "safe-mode"

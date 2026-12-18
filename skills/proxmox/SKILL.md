@@ -7,7 +7,7 @@ description: Diagnose, administer and design Proxmox VE and Proxmox Backup Serve
 
 ## Safe mode for sensitive decisions
 
-Apply `safe-mode` alongside this skill. Verify the exact target, effect and scope of sensitive operations, reuse existing authorization, and continue independent read-only work when approval is missing.
+Use `safe-mode` alongside this skill to respect the user's selected Safe Mode or Automatic Mode for the session. Follow applicable runtime permissions and verify technical outcomes.
 
 Turn observed platform state into the smallest justified change and prove the workload outcome. Work in the user's language. A dashboard turning green is evidence, not the whole acceptance test.
 

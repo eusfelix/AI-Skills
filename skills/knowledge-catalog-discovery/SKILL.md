@@ -7,7 +7,7 @@ description: Find and inspect Google Cloud Knowledge Catalog (Dataplex) assets, 
 
 ## Safe mode for sensitive decisions
 
-Apply `safe-mode` alongside this skill. Verify the exact target, effect and scope of sensitive operations, reuse existing authorization, and continue independent read-only work when approval is missing.
+Use `safe-mode` alongside this skill to respect the user's selected Safe Mode or Automatic Mode for the session. Follow applicable runtime permissions and verify technical outcomes.
 
 Answer with evidence from catalog resources and distinguish metadata from actual table contents. This skill provides four read-only Toolbox tools through Node.js 22+ and npm; the first real invocation may download the pinned `@toolbox-sdk/server@1.1.0` package. Existing cloud authentication and Toolbox configuration must already be usable.
 

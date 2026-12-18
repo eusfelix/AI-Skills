@@ -11,4 +11,4 @@ description: Diagnose a reproducible or intermittent failure when the responsibl
 4. Apply the smallest authorized reversible correction. For sensitive effects, state target, effect, expected disruption, verification and recovery, then obtain concrete authorization. Do not repeatedly retry an uncertain write without checking actual state.
 5. Re-run the original failed operation, check adjacent functionality and review recent errors. Report the established cause or remaining hypothesis, what changed and what was verified.
 
-Apply `safe-mode`. Use the [expert-team contract](references/expert-team.md) with a system diagnostics specialist and independent evidence/recovery reviewer.
+Use `safe-mode` to respect the selected session mode. Use the [expert-team contract](references/expert-team.md) with a system diagnostics specialist and independent evidence/recovery reviewer.

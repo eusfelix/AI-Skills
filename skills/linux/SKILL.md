@@ -7,7 +7,7 @@ description: Diagnose, administer, secure and automate Linux systems, including 
 
 ## Safe mode for sensitive decisions
 
-Apply `safe-mode` alongside this skill. Verify the exact target, effect and scope of sensitive operations, reuse existing authorization, and continue independent read-only work when approval is missing.
+Use `safe-mode` alongside this skill to respect the user's selected Safe Mode or Automatic Mode for the session. Follow applicable runtime permissions and verify technical outcomes.
 
 Solve the observed failure, preserve access and data, and prove the requested outcome. Use the user's language. Favor a small, evidence-based change over a broad tuning or hardening sweep.
 

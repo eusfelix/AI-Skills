@@ -4,6 +4,6 @@ The `skills` directory is the authoritative source. Keep each skill portable and
 
 When changing a skill, check the selection and failure scenarios, run `python scripts/catalog.py build` and `python scripts/catalog.py check`, and review the generated catalogs and plugin manifests. The Forgejo workflow refreshes generated JSON on `main`. Build artifacts in `dist` are disposable and must not be committed.
 
-Skills do not grant permission to access systems or execute sensitive operations. Apply the included `safe-mode` skill for consequential actions and respect the user's existing authorization and runtime policy. Keep secrets, private data and internal infrastructure details out of portable skills. Do not publish, install, or alter client configuration unless authorized.
+Skills do not grant permission to access systems or execute sensitive operations. Use the included `safe-mode` skill for consequential actions to honor the user's chosen Safe Mode or Automatic Mode, existing authorization and runtime policy. Keep secrets, private data and internal infrastructure details out of portable skills. Do not publish, install, or alter client configuration unless authorized.
 
 Forgejo is the canonical Git remote for all repository changes. Push authorized updates to Forgejo; its automatic push mirror publishes `main` to GitHub. Verify the mirror after publishing when relevant.

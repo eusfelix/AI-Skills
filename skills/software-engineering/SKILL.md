@@ -11,4 +11,4 @@ description: Implement, debug, review or refactor software in an existing codeba
 4. Run relevant existing tests, compilation or static checks and focused regression tests where needed. Verify normal entry-point behavior and relevant failure cases. On failure, isolate the cause and rerun affected checks after fixing it.
 5. Review the final diff and report changed behavior, evidence, remaining limitations and any migration/recovery decisions.
 
-Apply `safe-mode` for sensitive effects, including overwrites with material impact, deployment, destructive migration or access changes. Obtain concrete authorization for such effects. Use the [expert-team contract](references/expert-team.md) with an implementation specialist and independent regression/recovery reviewer.
+Use `safe-mode` for sensitive effects such as material overwrites, deployment, destructive migration or access changes, respecting the selected session mode and applicable authorization requirements. Use the [expert-team contract](references/expert-team.md) with an implementation specialist and independent regression/recovery reviewer.

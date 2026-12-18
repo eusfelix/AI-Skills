@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "name": "ai-skills",
+  "skills": [
+    {
+      "id": "business-analysis",
+      "description": "Compare business options, analyze supplied metrics, requirements, project economics or operational trade-offs, and prepare evidence-based decision support. Use for decisions with criteria and assumptions; skip routine extraction or arithmetic.",
+      "version": "dc8a2a6f6bb200c986c2f1cd3bb5d4199e53d240400b818c7d3ffebfa5322f1c",
+      "path": "skills/business-analysis/SKILL.md",
+      "files": [
+        "skills/business-analysis/references/expert-team.md",
+        "skills/business-analysis/SKILL.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
+      "id": "cybersecurity",
+      "description": "Perform authorized defensive security analysis, vulnerability assessment, incident triage and remediation planning using relevant logs, asset inventory and authoritative advisories. Use when security is the central objective; do not extend to unauthorized activity.",
+      "version": "bb53a76fb36fceba8a4ca43c2d8df2bc3281e96a65145a550f9b3e2c91c5fe4e",
+      "path": "skills/cybersecurity/SKILL.md",
+      "files": [
+        "skills/cybersecurity/references/expert-team.md",
+        "skills/cybersecurity/SKILL.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
+      "id": "deep-research",
+      "description": "Research complex or time-sensitive questions, verify factual claims against primary sources, compare conflicting evidence, and deliver auditable citations. Use for explicit research and source-backed investigation; skip simple explanations or rewriting.",
+      "version": "0948863259dda1b4007eb908ec293e19bf6be3be9547cf5386d7820157c5ebd6",
+      "path": "skills/deep-research/SKILL.md",
+      "files": [
+        "skills/deep-research/references/expert-team.md",
+        "skills/deep-research/SKILL.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
+      "id": "linux-sysadmin",
+      "description": "Administer and diagnose Linux hosts, services, processes, filesystems, packages and system resources using authorized read-only inspection and bounded changes. Use as a portable Linux workflow where no more specific Linux skill is installed.",
+      "version": "98ecfa85d5f2eb311a12799c541f46299841966164aa0b1c7dea0229fa0725ae",
+      "path": "skills/linux-sysadmin/SKILL.md",
+      "files": [
+        "skills/linux-sysadmin/references/expert-team.md",
+        "skills/linux-sysadmin/SKILL.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
+      "id": "mathematics",
+      "description": "Solve substantive mathematics, proofs, symbolic derivations, probability, statistics and numerical problems with explicit assumptions and independent checks. Use for complex reasoning, suspicious results or requested derivation; skip straightforward arithmetic unless verification is needed.",
+      "version": "d0437156d81cbef8e01caef0d1ee263ef39aa359f037983ef1162ec46a4b89df",
+      "path": "skills/mathematics/SKILL.md",
+      "files": [
+        "skills/mathematics/references/expert-team.md",
+        "skills/mathematics/SKILL.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
+      "id": "network-engineering",
+      "description": "Plan, analyze and diagnose IP networking, routing, VLANs, DNS, MTU, reachability and traffic flows. Use for portable network engineering workflows; prefer existing platform-specific skills for router, firewall or hypervisor configuration.",
+      "version": "42f8bbba71ed1564d33caa15d79440930ff40b87ed20edeb8f4ede4e9d81921f",
+      "path": "skills/network-engineering/SKILL.md",
+      "files": [
+        "skills/network-engineering/references/expert-team.md",
+        "skills/network-engineering/SKILL.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
+      "id": "safe-mode",
+      "description": "Preserve user control over consequential operations by checking authorization, scope, impact, validation and recovery before acting. Use alongside domain skills for infrastructure changes, deployment, data deletion or restoration, access changes, external publication, sensitive data and financial commitments.",
+      "version": "2531f734970877d0db43f08fba870a8070a62ca1adcbb65fc6bdfe867e6ae4c4",
+      "path": "skills/safe-mode/SKILL.md",
+      "files": [
+        "skills/safe-mode/references/expert-team.md",
+        "skills/safe-mode/SKILL.md"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "software-engineering",
+      "description": "Implement, debug, review or refactor software in an existing codebase while preserving contracts, handling regressions and verifying behavior. Use for repository changes and substantial design work; skip general coding explanations and simple snippets.",
+      "version": "2508596c9ed54dbf61c88966abd2c4cf49849466632362fbd5345793d8ea7501",
+      "path": "skills/software-engineering/SKILL.md",
+      "files": [
+        "skills/software-engineering/references/expert-team.md",
+        "skills/software-engineering/SKILL.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "description": "Diagnose a reproducible or intermittent failure when the responsible component is unclear. Compare hypotheses using bounded observations, isolate the cause, verify recovery, and route known component-specific problems to the appropriate domain skill.",
+      "version": "d8eb6e99989f4c52e9370a4cfa4d9381b80e0a97552b46fcaaf316918de859b9",
+      "path": "skills/troubleshooting/SKILL.md",
+      "files": [
+        "skills/troubleshooting/references/expert-team.md",
+        "skills/troubleshooting/SKILL.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    }
+  ]
+}

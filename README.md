@@ -28,17 +28,21 @@ python scripts/catalog.py build
 python scripts/catalog.py check
 ```
 
-The runner validates source files, generates `skills/index.json` for OpenCode HTTP catalogs and builds deterministic distribution packages in `dist/`. It outputs equivalent source directories for each client and one ZIP per skill for supported skill upload interfaces. It does not install them or publish to a network service.
+The runner validates source files, generates native catalogs and plugin manifests in Git, and builds deterministic distribution packages in `dist/`. It outputs equivalent source directories for each client and one ZIP per skill for supported skill upload interfaces.
 
 | Output | Purpose |
 | --- | --- |
 | `skills/index.json` | OpenCode HTTP catalog, hosted beside skill directories |
+| `catalog.json` | Client-neutral catalog with descriptions, versions, source paths and dependencies |
+| `.claude-plugin/marketplace.json` | Claude Code Git marketplace |
+| `.agents/plugins/marketplace.json` | Codex/ChatGPT desktop Git marketplace |
+| `plugin.json` and `.claude-plugin/plugin.json` | Portable Agent Plugins manifest and Claude Code compatibility manifest for the shared bundle |
 | `dist/opencode/.opencode/skills/` | OpenCode project or global installation source |
 | `dist/claude/.claude/skills/` | Claude Code project or global installation source |
 | `dist/codex/.agents/skills/` | Codex project or global installation source |
 | `dist/archives/<id>.zip` | Portable individual skill archive, with the required top-level skill directory |
 
-The catalog version for each skill is derived from its approved content, including supporting files. Updating a skill changes its catalog version. CI checks the committed catalog and rebuilds packages without contacting inference models.
+The catalog version for each skill is derived from its content, including supporting files. Updating a skill changes its catalog version and increments the shared plugin's patch version. Forgejo Actions builds and checks catalogs on each push or pull request. On `main`, the workflow commits changed generated JSON manifests back to the same repository using the automatic repository-scoped token. Pull requests generate and validate files without publishing them. The runner uses the `linux` label and a Node/Debian job container with system Python, avoiding platform-specific Python tool-cache downloads.
 
 ## Client configuration
 
@@ -50,19 +54,17 @@ OpenCode also reads explicit local sources or HTTP catalogs from its `skills` co
 
 Invoke explicitly when appropriate: OpenCode `@deep-research`, Claude Code `/deep-research`, Codex `$deep-research` in supported interfaces. Automatic selection depends on the client and configured model.
 
-## LiteLLM integration
+## Git catalogs
 
-LiteLLM can be the administrator-facing registry. The observed installed LiteLLM version (1.92.0) accepts a repository URL, optional subfolder, name, description, category, keywords and version in **Skills > Add Skill**. Published entries appear in its Claude Code marketplace endpoint. Keep Git as content source and let LiteLLM manage availability through that registry.
+The Git repository is the distribution source. Claude Code can register its Git marketplace directly, and Codex supports a Git-backed marketplace using the same repository. Both marketplaces reference the shared bundle at the repository root, which contains all source skills. The neutral `catalog.json` can be used by other agent clients or a future adapter.
 
-For each registered entry, use the repository URL accessible to the consumer and the subpath `skills/<id>`. A staged registration should be validated against the repository and a single authorized client before wider publication. The LiteLLM marketplace format is distinct from the OpenCode `index.json` format; a thin adapter is required for OpenCode to mirror LiteLLM's enabled entries automatically. Do not equate the public marketplace with private skill visibility. Use appropriate access control for repository content.
-
-The repository is ready for registration, but LiteLLM has not been linked to it or used for automatic distribution yet.
+Client registration and installation are deferred. The catalog files are prepared and maintained automatically, independently of any running inference gateway.
 
 ## Maintenance
 
 1. Edit the canonical `SKILL.md` and supporting files for one skill. Keep the description specific and concise, with activation boundaries.
 2. Verify representative prompts, neighboring nonmatches and failure cases in [evaluation/scenarios.md](evaluation/scenarios.md).
-3. Generate and review the catalog, run CI, and inspect the change before publishing a version. Never add personal information, credentials, internal hostnames, or permission grants to a shared skill.
+3. Generate and review the catalogs locally when possible, and inspect the change before merging. CI refreshes generated manifests on `main`. Never add personal information, credentials, internal hostnames, or permission grants to a shared skill.
 
 ## References
 
@@ -70,4 +72,6 @@ The repository is ready for registration, but LiteLLM has not been linked to it 
 - [OpenCode skills and HTTP catalogs](https://dev.opencode.ai/docs/skills/)
 - [Claude Code skills](https://code.claude.com/docs/en/skills)
 - [Codex skills](https://learn.chatgpt.com/docs/build-skills)
-- [LiteLLM skills](https://docs.litellm.ai/docs/skills)
+- [Claude Code Git marketplaces](https://code.claude.com/docs/en/plugins/create-marketplace)
+- [OpenAI plugin and Git marketplace packaging](https://developers.openai.com/plugins/build/plugins)
+- [Forgejo Actions reference](https://forgejo.org/docs/latest/user/actions/reference/)

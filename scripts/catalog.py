@@ -17,6 +17,11 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
 INDEX = SKILLS / "index.json"
+CATALOG = ROOT / "catalog.json"
+PLUGIN = ROOT / "plugin.json"
+CLAUDE_PLUGIN = ROOT / ".claude-plugin" / "plugin.json"
+CLAUDE_MARKETPLACE = ROOT / ".claude-plugin" / "marketplace.json"
+CODEX_MARKETPLACE = ROOT / ".agents" / "plugins" / "marketplace.json"
 DIST = ROOT / "dist"
 MARKER = ".ai-skills-generated"
 ID_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\Z")
@@ -81,6 +86,8 @@ def discover():
         entries.append((metadata, directory, files, digest.hexdigest()))
     if not entries:
         raise ValueError("No skill sources found")
+    if not any(metadata["name"] == "safe-mode" for metadata, _, _, _ in entries):
+        raise ValueError("The shared safe-mode skill is required by the domain skills")
     return entries
 
 
@@ -88,7 +95,67 @@ def manifest(entries):
     return {"skills": [{"name": metadata["name"], "version": digest, "files": [path.relative_to(directory).as_posix() for path in files]} for metadata, directory, files, digest in entries]}
 
 
+def generic_catalog(entries):
+    return {
+        "schema_version": 1,
+        "name": "ai-skills",
+        "skills": [
+            {
+                "id": metadata["name"],
+                "description": metadata["description"],
+                "version": digest,
+                "path": f"skills/{directory.name}/SKILL.md",
+                "files": [path.relative_to(ROOT).as_posix() for path in files],
+                "dependencies": [] if metadata["name"] == "safe-mode" else ["safe-mode"],
+            }
+            for metadata, directory, files, digest in entries
+        ],
+    }
+
+
+def bundle_version(catalog):
+    if not PLUGIN.exists():
+        return "0.1.0"
+    previous = json.loads(PLUGIN.read_text(encoding="utf-8"))["version"]
+    if not re.fullmatch(r"\d+\.\d+\.\d+", previous):
+        raise ValueError(f"Invalid existing plugin version: {previous}")
+    if CATALOG.exists() and json.loads(CATALOG.read_text(encoding="utf-8")) == catalog:
+        return previous
+    major, minor, patch = (int(value) for value in previous.split("."))
+    return f"{major}.{minor}.{patch + 1}"
+
+
+def catalogs(entries):
+    catalog = generic_catalog(entries)
+    version = bundle_version(catalog)
+    description = "Portable workflows for research, engineering, analysis and safe operations."
+    plugin = {"name": "ai-skills", "version": version, "description": description, "author": {"name": "AI Skills"}}
+    return {
+        INDEX: manifest(entries),
+        CATALOG: catalog,
+        PLUGIN: {"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json", **plugin},
+        CLAUDE_PLUGIN: plugin,
+        CLAUDE_MARKETPLACE: {
+            "name": "ai-skills",
+            "description": description,
+            "owner": {"name": "AI Skills"},
+            "plugins": [{"name": plugin["name"], "source": "./", "description": description, "version": version}],
+        },
+        CODEX_MARKETPLACE: {
+            "name": "ai-skills",
+            "interface": {"displayName": "AI Skills"},
+            "plugins": [{
+                "name": plugin["name"],
+                "source": {"source": "local", "path": "./"},
+                "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+                "category": "Productivity",
+            }],
+        },
+    }
+
+
 def write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8", newline="\n")
 
 
@@ -136,15 +203,17 @@ def main():
     parser.add_argument("command", choices=("check", "build"))
     args = parser.parse_args()
     entries = discover()
-    expected = manifest(entries)
+    expected = catalogs(entries)
     if args.command == "build":
         build_distribution(entries)
-        write_json(INDEX, expected)
-        print(f"Built catalog and distributions for {len(entries)} skills")
+        for path, data in expected.items():
+            write_json(path, data)
+        print(f"Built {len(expected)} catalog and plugin manifests; distributed {len(entries)} skills")
     else:
-        if not INDEX.is_file() or json.loads(INDEX.read_text(encoding="utf-8")) != expected:
-            raise SystemExit("Catalog is stale. Run scripts/catalog.py build and review the diff.")
-        print(f"Validated {len(entries)} skills and catalog versions")
+        stale = [str(path.relative_to(ROOT)) for path, data in expected.items() if not path.is_file() or json.loads(path.read_text(encoding="utf-8")) != data]
+        if stale:
+            raise SystemExit(f"Catalogs are stale: {', '.join(stale)}. Run scripts/catalog.py build and review the diff.")
+        print(f"Validated {len(entries)} skills and {len(expected)} catalog and plugin manifests")
 
 
 if __name__ == "__main__":

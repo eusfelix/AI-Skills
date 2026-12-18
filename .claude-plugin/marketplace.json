@@ -1,0 +1,15 @@
+{
+  "name": "ai-skills",
+  "description": "Portable workflows for research, engineering, analysis and safe operations.",
+  "owner": {
+    "name": "AI Skills"
+  },
+  "plugins": [
+    {
+      "name": "ai-skills",
+      "source": "./",
+      "description": "Portable workflows for research, engineering, analysis and safe operations.",
+      "version": "0.1.0"
+    }
+  ]
+}

@@ -7,20 +7,32 @@ on:
 jobs:
   skills:
     runs-on: linux
+    container:
+      image: node:22-bookworm
     steps:
       - uses: actions/checkout@v4
-      - name: Prepare Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Install build dependency
-        run: python -m pip install -r requirements.txt
-      - name: Validate committed catalog
-        run: python scripts/catalog.py check
+      - name: Prepare system Python inside job container
+        run: |
+          if ! python3 -c 'import yaml; import sys; assert sys.version_info >= (3, 10)' 2>/dev/null; then
+            apt-get update -qq
+            apt-get install -y --no-install-recommends python3 python3-yaml
+          fi
+          python3 --version
+          python3 -c 'import yaml; import sys; assert sys.version_info >= (3, 10)'
       - name: Build distribution packages
-        run: python scripts/catalog.py build
-      - name: Confirm reproducible catalog
-        run: git diff --exit-code -- skills/index.json
+        run: python3 scripts/catalog.py build
+      - name: Verify generated catalogs
+        run: python3 scripts/catalog.py check
+      - name: Commit refreshed catalogs to Git
+        if: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+        run: |
+          git add -- skills/index.json catalog.json plugin.json .claude-plugin/plugin.json .claude-plugin/marketplace.json .agents/plugins/marketplace.json
+          if git diff --cached --quiet; then
+            echo 'Catalogs already up to date.'
+            exit 0
+          fi
+          git -c user.name='AI Skills CI' -c user.email='ai-skills-ci@users.noreply.local' commit -m 'chore: regenerate skill catalogs'
+          git push origin HEAD:main
       - name: Upload distribution artifacts
         uses: actions/upload-artifact@v3
         with:

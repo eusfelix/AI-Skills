@@ -14,8 +14,9 @@ Portable, task-specific skills for OpenCode, Claude Code, Codex and other client
 | [troubleshooting](skills/troubleshooting/SKILL.md) | Cross-component diagnosis and recovery |
 | [business-analysis](skills/business-analysis/SKILL.md) | Decision analysis, metrics and economic trade-offs |
 | [mathematics](skills/mathematics/SKILL.md) | Proofs, derivations and substantive quantitative reasoning |
+| [safe-mode](skills/safe-mode/SKILL.md) | Authorization, impact, safe execution and recovery for consequential actions |
 
-The set has no tool pre-approvals, secrets, organization-specific facts, or required model names. Skills load selectively and supporting files are read only as needed. If a client already supplies a more specialized Linux or networking skill, prefer the existing specialist.
+The set has no tool pre-approvals, secrets, organization-specific facts, or required model names. Skills load selectively and supporting files are read only as needed. `safe-mode` is included as a shared safety workflow for the domain skills. If a client already supplies a more specialized Linux or networking skill, prefer the existing specialist. When installing, check for an existing `safe-mode` ID and preserve the user's existing permission choices.
 
 ## Build and validate
 
@@ -42,6 +43,8 @@ The catalog version for each skill is derived from its approved content, includi
 ## Client configuration
 
 For project installation, copy the corresponding generated skill directories into a project's `.opencode/skills`, `.claude/skills`, or `.agents/skills`. The `dist` tree is generated locally by the build. For global use, place skill directories under `~/.config/opencode/skills`, `~/.claude/skills` or `~/.agents/skills` respectively, after checking for existing IDs. OpenCode and Codex both discover `~/.agents/skills`, so a single shared copy can serve both.
+
+When installing a subset or registering individual skills in a central catalog, include `safe-mode` alongside the selected domain skills.
 
 OpenCode also reads explicit local sources or HTTP catalogs from its `skills` configuration array. A repository clone can be referenced by an absolute path to its `skills` directory. A published HTTP catalog must expose `skills/index.json` and the referenced files under the same base URL. A Git SSH URL is a Git remote and cannot be substituted for an HTTP catalog endpoint.
 

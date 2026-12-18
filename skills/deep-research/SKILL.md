@@ -1,6 +1,6 @@
 ---
 name: deep-research
-description: "Verify complex or time-sensitive claims with primary sources, reconcile conflicts and produce a cited answer. Skip rewriting supplied text."
+description: "Verify disputed, complex or time-sensitive claims with primary sources, compare conflicting evidence and give a cited answer with dates and remaining uncertainty. „Verifică afirmațiile și dă-mi surse oficiale.” Skip rewriting supplied prose. For CVE applicability use cve-research."
 ---
 
 # Deep research

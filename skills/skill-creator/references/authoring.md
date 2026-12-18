@@ -6,6 +6,14 @@ Before writing, capture the intended outcome and a few representative requests. 
 
 Frontmatter is selection metadata. Prefer “Find and inspect Google Cloud catalog entries and metadata” to “Expert assistant for all data tasks.” Keep enough boundaries to prevent a likely collision with another skill, without exhaustive exclusions. A good skill may activate implicitly when relevant; explicit-only invocation is a user preference, not a substitute for authorization at the point of an external action.
 
+## Write for discovery
+
+- Draft two requests using the user's own vocabulary. Include a symptom or goal that makes sense before anyone has identified the product. Keep exact error codes and useful acronyms.
+- Open with the discriminating action. “Trace a delayed message through SMTP queues” and “Rewrite an email for a customer” both involve mail. The verb and outcome separate them.
+- Use one short natural example for another supported language. Avoid translating the entire description or listing spelling variants. Keep commands, permissions and lengthy procedures inside the skill.
+- Distinguish handoff from collaboration. “For a failed build use the CI skill” redirects the task. “Pair with the CI skill to test this release” makes sense only if both tasks were requested. Check that named neighbors exist in the target catalog.
+- Treat 250–500 characters as a writing target for this bilingual collection. Follow the destination's metadata limits. Preserve short descriptions elsewhere when they already route well.
+
 ## Choose the right instruction strength
 
 | Situation | Instruction style |

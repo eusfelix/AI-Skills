@@ -1,6 +1,6 @@
 ---
 name: troubleshooting
-description: "Isolate intermittent or cross-component failures when the responsible component is unknown. Use a specialist once the failing layer is clear."
+description: "Use when an intermittent failure crosses components and the cause is unknown. Reproduce the symptom, compare healthy and failing paths and isolate the first broken dependency. „Uneori pică tot și nu știm de unde să începem diagnosticul.” Switch to the relevant specialist once the failing layer is known."
 ---
 
 # Troubleshooting

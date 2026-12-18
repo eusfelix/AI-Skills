@@ -1,6 +1,6 @@
 ---
 name: linux
-description: "Diagnose advanced Linux internals and recovery, including boot, kernel, cgroups, I/O, storage layers, packages, SSH and access policy. Use linux-sysadmin for routine checks."
+description: "Diagnose Linux kernel panic, failed boot, cgroup memory kills, I/O stalls, disk errors, storage layers and difficult SSH or package recovery. „Serverul Linux nu mai pornește după actualizarea de kernel.” For routine service status, package inventory and free space use linux-sysadmin."
 ---
 
 # Advanced Linux administration

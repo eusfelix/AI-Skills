@@ -1,6 +1,6 @@
 ---
 name: mikrotik
-description: "Diagnose and configure MikroTik RouterOS, from Windows, Linux or macOS, including WinBox, bridge VLANs, WAN failover, firewall, NAT, VPN and queues over SSH or API."
+description: "Configure or diagnose MikroTik RouterOS when WinBox access breaks, bridge VLAN filtering drops traffic or WAN failover fails. Check NAT, firewall, VPN and queues over SSH or API from Windows, Linux or macOS. „Nu merge comutarea pe conexiunea de rezervă.” For an unknown device along a failing path use network-diagnostics."
 ---
 
 # MikroTik RouterOS

@@ -20,7 +20,7 @@ def create(name, parent, description, resources=(), slash=False):
     front = {'name': name, 'description': description.strip()}
     if slash: front['metadata'] = {'opencode/slash': 'true'}
     title = name.replace('-', ' ').title()
-    content = '---\n' + yaml.safe_dump(front, sort_keys=False, allow_unicode=True).rstrip() + '\n---\n\n'
+    content = '---\n' + yaml.safe_dump(front, sort_keys=False, allow_unicode=True, width=4096).rstrip() + '\n---\n\n'
     content += f'# {title}\n\n[TODO: State the concrete outcome and relevant context.]\n\n'
     content += 'Use `safe-mode` for consequential actions and honor the selected session mode; respect runtime permissions.\n\n'
     content += '## Required expert team\n\nFollow [references/expert-team.md](references/expert-team.md) for every top-level invocation. The primary agent is manager and sole live executor; assigned child reviewers do not recursively delegate.\n\n[TODO: Assign a domain specialist and an independent verification/recovery specialist appropriate to this workflow.]\n\n'
@@ -34,7 +34,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('name')
     parser.add_argument('--path', required=True, help='Explicit staging parent directory')
-    parser.add_argument('--description', required=True)
+    parser.add_argument('--description', required=True, help='Lead with user intent, symptoms and terms, then give a concrete example and selection boundary.')
     parser.add_argument('--resources', default='', help='Comma-separated scripts,references,assets')
     parser.add_argument('--slash', action='store_true', help='Add v1 slash metadata; OpenCode v2 uses @skill-id instead')
     args = parser.parse_args(argv)

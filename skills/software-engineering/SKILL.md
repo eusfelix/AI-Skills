@@ -1,6 +1,6 @@
 ---
 name: software-engineering
-description: "Implement, debug, review and refactor application code, APIs and data migrations. Use web-design for visual composition and git-forgejo for repository operations."
+description: "Implement features, debug application code, refactor APIs, review changes and add unit tests for a regression. „Am un bug în codul aplicației după refactorizare.” Pair with database-operations for live schema migrations or web-design for visual layout. For branch and merge operations use git-forgejo."
 ---
 
 # Software engineering

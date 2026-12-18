@@ -1,6 +1,6 @@
 ---
 name: business-management
-description: "Turn business goals into operating plans, staffing and capacity decisions, KPI reviews, SOPs and accountable handoffs. Use business-strategy for market selection."
+description: "Use to organize people and day-to-day operations. Plan shifts, assign owners, reduce a support backlog, track KPIs and turn goals into SOPs and handoffs. „Cum organizăm echipa de suport când se adună tichete?” For product positioning or market choice use business-strategy."
 ---
 
 # Business management and operations

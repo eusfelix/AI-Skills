@@ -23,8 +23,12 @@ jobs:
         run: python3 scripts/catalog.py build
       - name: Verify generated catalogs
         run: python3 scripts/catalog.py check
+      - name: Check EN and RO skill selection offline (lexical regression)
+        run: python3 -B scripts/check_selection.py
       - name: Test skill examples, helpers and packaged files
-        run: python3 -B -m unittest discover -s tests
+        run: |
+          python3 -B -m unittest discover -s tests
+          python3 -B skills/skill-creator/scripts/self_test.py
       - name: Check portable Node helpers offline
         run: node --test tests/portable.test.js
       - name: Commit refreshed catalogs to Git

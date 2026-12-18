@@ -1,6 +1,6 @@
 ---
 name: billing-automation
-description: "Reconcile cross-provider invoices, payment callbacks, subscription renewals, refunds and duplicate billing effects. Use whmcs for product-specific modules and cron jobs."
+description: "Trace duplicate invoices, missing payment callbacks, refunds and subscription renewals across providers. Reconcile events with actual charges and service activation. „Clientul a fost taxat de două ori la reînnoire” or „plata e confirmată, dar serviciul e inactiv”. For the WHMCS module queue or cron use whmcs."
 ---
 
 # Billing and subscription automation

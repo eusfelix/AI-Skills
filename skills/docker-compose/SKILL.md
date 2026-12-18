@@ -1,6 +1,6 @@
 ---
 name: docker-compose
-description: "Design, audit, troubleshoot and upgrade Docker Compose stacks. Resolve compose.yaml overrides, profiles, secrets, service DNS, health checks, dependency order, networking, data volumes and rollback."
+description: "Use when services in a Docker Compose stack cannot communicate, restart repeatedly or lose data after an upgrade. Inspect compose.yaml, overrides, profiles, secrets, service DNS, health checks, dependency order and volume identity. „Nu comunică serviciile din Compose între ele.” For image builds use docker."
 ---
 
 # Docker Compose operations

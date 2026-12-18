@@ -1,6 +1,6 @@
 ---
 name: git-forgejo
-description: "Manage Git history, branches, conflicts, pull requests, releases and Forgejo push mirrors. Use forgejo-actions for CI jobs and runners."
+description: "Use for Git commits, branches, merge conflicts, pull requests, releases and Forgejo repository operations. Trace a failed push mirror or diverging history. „De ce nu se sincronizează repository-ul pe GitHub?” For a failing CI job or runner use forgejo-actions."
 ---
 
 # Git and Forgejo

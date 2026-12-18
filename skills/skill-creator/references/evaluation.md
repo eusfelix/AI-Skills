@@ -19,6 +19,13 @@ Selection can be reviewed from name/description using a blind list of likely req
 
 When resources allow, compare a baseline result with the result using the revised skill on the same task. Look for fewer concrete errors, correct constraints, usable output, fewer unnecessary questions and less irrelevant work. Do not label a skill “faster” or “more accurate” without a relevant observation. No fixed improvement percentage is promised.
 
+## Check discovery on a small model
+
+1. Prepare English and Romanian cases before editing. Include an unaccented query, an implicit symptom, two requests sharing a noun with different verbs, a combined task and an unrelated request. Keep expected IDs separate from the prompt.
+2. In AI Skills, add individual EN and RO rows for each new ID to `evaluation/selection.tsv`. Follow the existing convention of `+` for required companions, `|` for alternatives and `-` for no match. Build the catalog and run `python -B scripts/check_selection.py` from the repository root. Installed copies can use a separate case list without these repository files.
+3. Inspect lexical mismatches for ambiguous wording or missing terms. Preserve genuine distinctions and do not hardcode a prompt-specific routing rule. A lexical pass checks discoverability cues only.
+4. For a model trial use fresh contexts with only the same names, descriptions and one unseen prompt. Ask for the main ID, any necessary companions or no match. Disable execution. Compare old and new descriptions on the same model, vary list order and log false activations separately from missed selections. Keep the held-out prompts out of the descriptions.
+
 ## Independent evaluation
 
 Use one expert team for each custom-skill task when delegation is available. Use the independent evaluator required by [expert-team.md](expert-team.md); when already acting as that child, evaluate directly without recursively delegating. Give it the skill, a request and raw fixtures, not suspected bugs or the target conclusion. Constrain effects to a temporary workspace or mocks unless the user authorized live actions. If delegation is unavailable, use a fresh scenario and direct review; report the limitation rather than pretending it was independently tested.

@@ -1,6 +1,6 @@
 ---
 name: network-diagnostics
-description: "Trace failures from Windows, Linux or macOS clients across DNS, TCP, TLS, HTTP, VPN, IPv4/IPv6, MTU and VLAN paths. Use network-engineering for design."
+description: "Trace a failing connection from a Windows, Linux or macOS client. Isolate packet loss, timeouts, DNS, TCP, TLS, HTTP, VPN, IPv4/IPv6, MTU and VLAN faults. „Se pierd pachete” or „site-ul merge doar pe altă rețea”. For a new addressing or routing plan use network-engineering."
 ---
 
 # Network diagnostics

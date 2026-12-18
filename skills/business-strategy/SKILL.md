@@ -1,6 +1,6 @@
 ---
 name: business-strategy
-description: "Choose a target market, product positioning, pricing model, new service or growth experiment. Use business-analysis for numeric comparisons and business-management for execution."
+description: "Choose a target market, position a new service, design a pricing model or test a growth idea. „Căror clienți să le vindem serviciul nou și la ce preț?” Pair with business-analysis for margin and break-even calculations, or business-management for staffing and execution."
 ---
 
 # Business strategy and pricing

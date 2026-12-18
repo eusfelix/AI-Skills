@@ -1,6 +1,6 @@
 ---
 name: network-engineering
-description: "Design and review IP addressing, VLANs, routing, segmentation, failover and traffic policies. Use network-diagnostics for a broken live connection."
+description: "Design or review a network before changing it. Plan IP addressing, subnet boundaries, VLAN segmentation, firewall policies, redundant routing and failover. „Cum separăm rețeaua de oaspeți de cea a birourilor și alocăm subrețele?” For packet loss on an existing path use network-diagnostics."
 ---
 
 # Network engineering

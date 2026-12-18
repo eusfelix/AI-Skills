@@ -1,6 +1,6 @@
 ---
 name: windows-management
-description: "Manage Windows 10, Windows 11 and Windows Server including Server Core, PowerShell, updates, services, GPO, Active Directory, RDP, SMB, storage and Hyper-V."
+description: "Manage Windows 10, Windows 11 and Windows Server including Server Core. Diagnose sign-in, RDP, SMB shares, Group Policy (GPO), Active Directory, PowerShell, services, updates, storage and Hyper-V. „Nu mai merge accesul la foldere partajate.” For a connection failing across several platforms use network-diagnostics."
 ---
 
 # Windows workstation and server management

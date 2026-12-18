@@ -1,6 +1,6 @@
 ---
 name: forgejo-actions
-description: "Build, debug and verify Forgejo Actions workflows, Docker runners, labels, toolchains, artifacts and CI publication. Use git-forgejo for branch history or mirrors."
+description: "Debug Forgejo Actions CI when a job stays pending, a Docker runner cannot find Python during setup or an artifact is missing. Check workflow YAML, labels, toolchains and publication steps. „Runnerul nu găsește Python și jobul rămâne blocat.” For Git history and mirror sync use git-forgejo."
 ---
 
 # Forgejo Actions and runners

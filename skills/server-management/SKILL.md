@@ -1,6 +1,6 @@
 ---
 name: server-management
-description: "Manage fleets, maintenance windows, service dependencies, patch rollouts, capacity and availability across hosts. Use linux for OS internals or proxmox for VM platform changes."
+description: "Plan maintenance windows, rolling updates, capacity and availability across hosts. Check service dependencies and how to keep operating during an outage. „Cum facem mentenanță pe rând pe mai multe servere, fără întreruperi?” Pair with ansible for automated rollout or proxmox for VM placement."
 ---
 
 # Server management

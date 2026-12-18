@@ -1,6 +1,6 @@
 ---
 name: cpanel-whm
-description: "Administer cPanel accounts and WHM servers, reseller limits, transfers, AutoSSL, PHP-FPM, mail, DNS and backups. For WHMCS orders or module queues use whmcs."
+description: "Use for hosting account or reseller administration in cPanel and WHM. Diagnose account transfer failures, limits, AutoSSL, PHP-FPM, DNS zones, mail routing and backups. „Nu se emite certificatul pentru un domeniu.” Pair with mail-server-management for Exim delivery. For orders and billing use whmcs."
 ---
 
 # cPanel and WHM operations

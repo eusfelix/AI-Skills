@@ -1,6 +1,6 @@
 ---
 name: romanian-language
-description: "Scrie și răspunde natural în limba română. Folosește pentru conversații, explicații tehnice, e-mailuri, corectură, diacritice, traduceri și adaptarea tonului. Write, polish or translate Romanian prose."
+description: "Polish Romanian prose, rewrite an email, translate or adapt tone and diacritics. „Rescrie politicos emailul”, „pune diacritice” or „cum îi explic clientului în română?” Păstrează sensul și termenii tehnici. For technical requests use the domain skill first. Romanian input alone does not require this skill."
 ---
 
 # Română firească și precisă

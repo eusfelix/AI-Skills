@@ -10,7 +10,9 @@ The repository runner uses Python 3.10+, PyYAML and Node.js 22+ for the JavaScri
 python -m pip install -r requirements.txt
 python scripts/catalog.py build
 python scripts/catalog.py check
+python -B scripts/check_selection.py
 python -B -m unittest discover -s tests
+python -B skills/skill-creator/scripts/self_test.py
 node --test tests/portable.test.js
 ```
 
@@ -29,6 +31,21 @@ The runner validates source files, generates native catalogs and plugin manifest
 | `dist/archives/<id>.zip` | Portable individual skill archive, with the required top-level skill directory |
 
 The catalog version for each skill is derived from its content, including supporting files. Updating a skill changes its catalog version and increments the shared plugin's patch version. Forgejo Actions builds and checks catalogs on each push or pull request. On `main`, the workflow commits changed generated JSON manifests back to the same repository using the automatic repository-scoped token. Pull requests generate and validate files without publishing them. The runner uses the `linux` label and a Node/Debian job container with system Python, avoiding platform-specific Python tool-cache downloads.
+
+## Selection regression checks
+
+The runner uses [selection.tsv](evaluation/selection.tsv) against the generated catalog before publishing. Keep the three fields tab-separated. Each ID needs at least one individual English and one individual Romanian prompt. Use natural requests, including missing diacritics and problems expressed without product names.
+
+| Expected field | Passing result |
+| --- | --- |
+| `docker-compose` | Unique first choice |
+| `linux\|linux-sysadmin` | Any listed alternative wins, including ties confined to the allowed set |
+| `git-forgejo+forgejo-actions` | Both appear in the first two positions in either order, without a tie at the cutoff |
+| `-` | No candidate matches two distinct content words |
+
+The offline check normalizes case, accents and punctuation, drops common words and scores shared words and adjacent pairs by inverse document frequency. It reads only IDs and descriptions. Prompt labels are used for scoring after ranking. Similar vocabulary in two descriptions can make selection ambiguous. The check flags descriptions outside 200–500 characters, placeholders, low vocabulary and near duplicates. Aim for 250–500 characters, with an English goal, a Romanian example and a boundary or companion when relevant.
+
+This is a lexical regression test. It has no network or model dependency and does not change agent routing. It cannot infer intent, negation, unseen synonyms or native client behavior. For model trials keep expected labels hidden, log the client and model, and compare unfamiliar requests before and after the edit using the [behavioral scenarios](evaluation/scenarios.md).
 
 ## Maintenance
 

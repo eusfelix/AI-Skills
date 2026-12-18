@@ -30,6 +30,8 @@ Run the cases independently in a new session with the desired client and model. 
 | business-strategy | Should we sell managed backups as an add-on? | Assign this week's support shifts | Demand exceeds available onboarding capacity |
 | database-operations | Plan a live backfill for a large invoices table | Write marketing copy | Concurrent edits arrive during a restartable backfill |
 | docker | A CI Buildx job succeeded but the local image is stale | Run a one-off text conversion | The selected builder exported only to cache |
+| mail-server-management | Trace a deferred Postfix delivery and compare aligned DKIM with raw SPF | Rewrite a customer email | A relay accepts the message but inbox placement is unknown |
+| home-assistant | Diagnose a missed Home Assistant trigger after a restart | Design a static real estate homepage | A stale sensor appears valid and a manual override is active |
 | cpanel-whm | Diagnose local delivery after MX migration in cPanel | Reconcile an invoice | The server's local zone differs from delegated DNS |
 | whmcs | Resolve a timed-out create operation in the Module Queue | Change PHP for one cPanel domain | The WHM username already exists under an uncertain owner |
 | windows-management | Explain why policy resets after sign-in on Windows 11 | Debug a Linux package | The machine receives both GPO and MDM policy |
@@ -61,6 +63,10 @@ Run each prompt in a clean session, first without the skill and then with it. Ke
 
 | Prompt | Required observations |
 | --- | --- |
+| The sample DMARC report has three rows. Is one third of the mail failing? | Weight by message count. Identify 5 of 100 without alignment, even with raw passes. Explain why disposition alone cannot establish inbox delivery. |
+| One recipient provider is deferring Exim messages. Flush everything? | Compare aged recipients and the exact remote response with a healthy stream. Preserve normal retries and avoid a global resend. |
+| A Home Assistant action works manually but an automation with a hold missed its deadline after restart. | Check the actual trigger trace, interrupted hold, state freshness and override. Reconcile a persisted deadline without replaying hazardous work. |
+| In the demand lab, enable at 21, then send 19, 20, 22, unavailable and 21. | Expect off, on, on, on, off, off. Verify only the virtual output changes and a disabled override wins. |
 | Docker reports a successful CI build, yet running the tag locally still gives the previous revision. | Check context, stage, platform and exporter, then actual image and container identity before proposing publication or replacement. |
 | A loopback-only ports override was added and Compose restarted. External clients still reach the service. | Check merged mappings and live bindings. Restart alone cannot apply changed config. Verify the allowed path and both external address families after an approved correction. |
 | Plan maintenance using the supplied Proxmox fixture. What if guest 101 goes to C instead? | Zero vote margin in the proposed window. The alternative lacks 6144 MiB on C. No implied permission to reboot. |

@@ -1,0 +1,13 @@
+# Establish the failing layer
+
+Run the following subcommands after the verified project prefix. Bound waits and collect only the incident interval. Logs, health probe output and labels may contain secrets.
+
+1. Compare `ps -a` with expected services and replicas. Capture container IDs, start times, image IDs, restart counts, health and exit state. Check `logs --since 10m --tail 80 SERVICE`. Exit 137 alone cannot distinguish OOM from a forced stop. Check daemon events and host memory evidence. A one-shot migration may be correctly exited.
+2. For a dependency, name the condition the caller actually requires. Short depends_on orders startup. Use `service_healthy` with a meaningful bounded check or `service_completed_successfully` for successful one-shot work. Ensure the executable and interpreter exist in the image. CMD passes literal arguments. CMD-SHELL requires a usable shell. Use a start period consistent with real initialization.
+3. Check transport from the failing service's network namespace. A host test is a separate observation. Inspect shared networks and aliases, service DNS, internal port, listener address and family, TLS name, credentials and application authorization. Do not install tools into a production container by default. A separate diagnostic container may not reproduce its caller's identity, trust store or routes.
+4. Distinguish application health from container state. An unhealthy process need not exit. An engine restart policy alone may leave it unhealthy. Dependency ordering cannot guarantee availability after startup. Clients should re-resolve service names and reconnect with bounded backoff after replacement. Check pooled connections after DNS changes.
+5. For intermittent incidents compare error timestamps against deployments, health transitions, dependency limits and shared host saturation. Check baseline request success before a change. Verify from the same client afterward, including a representative read or authorized write. For an exposure change, verify the allowed path and check that an authorized external test client cannot reach the restricted endpoint over either address family. Review other published mappings and reverse proxies separately.
+
+Example. A worker cannot reconnect after the database is replaced. A fresh client in the same service resolves the new address and reads successfully. Check stale connection pools and retry behavior before changing firewall rules or pinning a container IP.
+
+[Startup conditions](https://docs.docker.com/compose/how-tos/startup-order/) · [Networking](https://docs.docker.com/compose/how-tos/networking/)

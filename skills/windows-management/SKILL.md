@@ -1,0 +1,25 @@
+---
+name: windows-management
+description: "Manage Windows 10, Windows 11 and Windows Server including Server Core, PowerShell, updates, services, GPO, Active Directory, RDP, SMB, storage and Hyper-V."
+---
+
+# Windows workstation and server management
+
+Cover Windows 10 and 11, Windows Server including Server Core, Desktop Experience and mixed-version estates. Detect the actual release and capabilities before selecting commands. A legacy host may lack newer cmdlets, policy support or servicing options. For documentation-only requests work from supplied evidence and do not connect to systems.
+
+## Start with scope and ownership
+
+1. Identify workstation, target, local or remote session, account scope, exact edition, build, architecture, provisioning channel and role. Distinguish standalone, AD member, Entra joined, hybrid, domain controller, cluster member and hypervisor. Check the installed PowerShell edition and modules.
+2. On Windows prefer the existing approved management path. From Linux or macOS use an already authorized remote session, management console or exported evidence. Windows cmdlets in these guides run on the intended Windows target with compatible modules. A local PowerShell installation alone does not provide Windows management providers.
+3. Establish who manages the setting: local administrator, GPO, MDM, configuration manager, update policy or service owner. Use [baseline and remote access](references/baseline.md). Do not overwrite effective central policy with a local workaround.
+4. Honor `safe-mode`. Apply the [expert-team contract](references/expert-team.md) with a Windows administrator and a reviewer of identity, availability and recovery. Confirm independent console access before a change that can disrupt the management path. Preserve evidence, relevant configuration and a tested recovery path.
+
+| Symptom or request | First split | Reference |
+| --- | --- | --- |
+| Failed update, slow boot, service or application crash | Servicing phase, service dependency or resource pressure | [Servicing and performance](references/servicing.md) |
+| Sign-in, GPO drift, DNS, permissions or RDP failure | User versus machine, resolver and policy scope | [Identity and connectivity](references/identity.md) |
+| Shared storage, Hyper-V, file server or rolling maintenance | Ownership, resource dependencies and remaining capacity | [Server roles and fleet](references/server.md) |
+
+Example. A service runs when launched by an administrator but fails after reboot. Compare the configured service identity, dependency timing, certificate access, working directory and network paths. A mapped drive available only to the interactive user may explain the failure. Do not grant local administrator rights to make the symptom disappear.
+
+Verify the result under the original user or service identity. Report the exact scope, observed evidence, changed settings, pending restart, unresolved risk and recovery steps. Consult [Windows release health](https://learn.microsoft.com/en-us/windows/release-health/) and [Windows Server release information](https://learn.microsoft.com/en-us/windows-server/get-started/windows-server-release-info). Match edition, servicing branch, lifecycle and actual build. Treat documentation as a reference to check against local evidence.

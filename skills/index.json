@@ -30,7 +30,7 @@
     },
     {
       "name": "billing-automation",
-      "version": "950dff2ae5a8662ff96725f7337360e2b51f69f5bc8fccf0a1f88cffd5a76876",
+      "version": "8d24704155f00f374d6db1f0f2307499546835e4d3a512ecc88b72e52ce67ef2",
       "files": [
         "SKILL.md",
         "references/expert-team.md"
@@ -60,6 +60,17 @@
         "SKILL.md",
         "references/expert-team.md",
         "references/offers.md"
+      ]
+    },
+    {
+      "name": "cpanel-whm",
+      "version": "404bbda6a431fa7778f56d425021b95f7a7f3e8d547ef36b8173fe4a4371738b",
+      "files": [
+        "SKILL.md",
+        "references/accounts.md",
+        "references/expert-team.md",
+        "references/transfer.md",
+        "references/web-mail.md"
       ]
     },
     {
@@ -97,11 +108,31 @@
       ]
     },
     {
-      "name": "docker-compose",
-      "version": "596356374b091f7bc832ac4f345d9e935e20b56bec65b455022ca644937d06dc",
+      "name": "docker",
+      "version": "436493d07e5ae0a785e63346d2d06c8f909965f41e7c10a1a22745222d63e87c",
       "files": [
         "SKILL.md",
-        "references/expert-team.md"
+        "examples/Dockerfile",
+        "examples/message.txt",
+        "references/build.md",
+        "references/expert-team.md",
+        "references/lab.md",
+        "references/runtime.md",
+        "references/storage.md"
+      ]
+    },
+    {
+      "name": "docker-compose",
+      "version": "acfc4eaa0786ddfdd0c9e12fb5f1e9b5d59095e5961b4c597f13f7525715fba9",
+      "files": [
+        "SKILL.md",
+        "examples/compose.yaml",
+        "examples/override.yaml",
+        "references/expert-team.md",
+        "references/lab.md",
+        "references/model.md",
+        "references/release.md",
+        "references/runtime.md"
       ]
     },
     {
@@ -216,16 +247,24 @@
     },
     {
       "name": "proxmox",
-      "version": "bde5aa2f3f77676277df757a9057665f7c23927139f407c24775f68252e623de",
+      "version": "1de9393cdfe2fc47e572fb44c1a89244c469cacb970a0ac4034516b83987d6bc",
       "files": [
         "SKILL.md",
+        "examples/drain.json",
         "references/api-upgrades.md",
         "references/backup-recovery.md",
         "references/cluster-network.md",
         "references/discovery.md",
+        "references/disks.md",
+        "references/drain.md",
         "references/expert-team.md",
+        "references/fleet.md",
         "references/guests.md",
-        "references/storage.md"
+        "references/incidents.md",
+        "references/pbs.md",
+        "references/performance.md",
+        "references/storage.md",
+        "scripts/check_drain.py"
       ]
     },
     {
@@ -257,7 +296,7 @@
     },
     {
       "name": "skill-creator",
-      "version": "a3cd296ac15fac2da92ceb38a418924be5cae70d2cfc360dd0802020c0c99c9e",
+      "version": "979bbb4ad0833cbd6e2466fc297421abcc8db9a5775bf7696918b2e193c4bcb0",
       "files": [
         "SKILL.md",
         "references/authoring.md",
@@ -303,6 +342,29 @@
       "files": [
         "SKILL.md",
         "references/expert-team.md"
+      ]
+    },
+    {
+      "name": "whmcs",
+      "version": "0a6705ffa2dec14716cf7e47e15d9cbd90493ea519c411be922c327d6e5251e7",
+      "files": [
+        "SKILL.md",
+        "references/automation.md",
+        "references/development.md",
+        "references/expert-team.md",
+        "references/provisioning.md"
+      ]
+    },
+    {
+      "name": "windows-management",
+      "version": "771e0a5bb34f74d3c53ce57881ff4d0b45d03af448b52ef53aa7fffca347e230",
+      "files": [
+        "SKILL.md",
+        "references/baseline.md",
+        "references/expert-team.md",
+        "references/identity.md",
+        "references/server.md",
+        "references/servicing.md"
       ]
     }
   ]

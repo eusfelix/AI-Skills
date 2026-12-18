@@ -47,8 +47,8 @@
     },
     {
       "id": "billing-automation",
-      "description": "Reconcile invoices, payment callbacks, WHMCS-style provisioning, subscription renewals, refunds and duplicate billing events. Use for technical workflows and ledger discrepancies.",
-      "version": "950dff2ae5a8662ff96725f7337360e2b51f69f5bc8fccf0a1f88cffd5a76876",
+      "description": "Reconcile cross-provider invoices, payment callbacks, subscription renewals, refunds and duplicate billing effects. Use whmcs for product-specific modules and cron jobs.",
+      "version": "8d24704155f00f374d6db1f0f2307499546835e4d3a512ecc88b72e52ce67ef2",
       "path": "skills/billing-automation/SKILL.md",
       "files": [
         "skills/billing-automation/SKILL.md",
@@ -94,6 +94,22 @@
         "skills/business-strategy/SKILL.md",
         "skills/business-strategy/references/expert-team.md",
         "skills/business-strategy/references/offers.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
+      "id": "cpanel-whm",
+      "description": "Administer cPanel accounts and WHM servers, reseller limits, transfers, AutoSSL, PHP-FPM, mail, DNS and backups. For WHMCS orders or module queues use whmcs.",
+      "version": "404bbda6a431fa7778f56d425021b95f7a7f3e8d547ef36b8173fe4a4371738b",
+      "path": "skills/cpanel-whm/SKILL.md",
+      "files": [
+        "skills/cpanel-whm/SKILL.md",
+        "skills/cpanel-whm/references/accounts.md",
+        "skills/cpanel-whm/references/expert-team.md",
+        "skills/cpanel-whm/references/transfer.md",
+        "skills/cpanel-whm/references/web-mail.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -154,13 +170,38 @@
       ]
     },
     {
+      "id": "docker",
+      "description": "Build and debug Dockerfiles, images, BuildKit, Buildx and registries. Diagnose Docker Engine, Desktop, disk pressure, networks, volumes and standalone container failures. Use docker-compose for service stacks.",
+      "version": "436493d07e5ae0a785e63346d2d06c8f909965f41e7c10a1a22745222d63e87c",
+      "path": "skills/docker/SKILL.md",
+      "files": [
+        "skills/docker/SKILL.md",
+        "skills/docker/examples/Dockerfile",
+        "skills/docker/examples/message.txt",
+        "skills/docker/references/build.md",
+        "skills/docker/references/expert-team.md",
+        "skills/docker/references/lab.md",
+        "skills/docker/references/runtime.md",
+        "skills/docker/references/storage.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
       "id": "docker-compose",
-      "description": "Diagnose Compose stacks, container restarts, service discovery, volumes, health checks and controlled image upgrades. For disposable local execution use openterminal.",
-      "version": "596356374b091f7bc832ac4f345d9e935e20b56bec65b455022ca644937d06dc",
+      "description": "Design, audit, troubleshoot and upgrade Docker Compose stacks. Resolve compose.yaml overrides, profiles, secrets, service DNS, health checks, dependency order, networking, data volumes and rollback.",
+      "version": "acfc4eaa0786ddfdd0c9e12fb5f1e9b5d59095e5961b4c597f13f7525715fba9",
       "path": "skills/docker-compose/SKILL.md",
       "files": [
         "skills/docker-compose/SKILL.md",
-        "skills/docker-compose/references/expert-team.md"
+        "skills/docker-compose/examples/compose.yaml",
+        "skills/docker-compose/examples/override.yaml",
+        "skills/docker-compose/references/expert-team.md",
+        "skills/docker-compose/references/lab.md",
+        "skills/docker-compose/references/model.md",
+        "skills/docker-compose/references/release.md",
+        "skills/docker-compose/references/runtime.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -328,18 +369,26 @@
     },
     {
       "id": "proxmox",
-      "description": "Operate Proxmox VE and PBS, including VM and LXC lifecycle, HA, migration, quorum, bridges, Ceph, ZFS, LVM-thin and restores.",
-      "version": "bde5aa2f3f77676277df757a9057665f7c23927139f407c24775f68252e623de",
+      "description": "Manage Proxmox VE fleets and Proxmox Backup Server (PBS). Audit clusters, quorum, HA, migrations, VM/LXC, disks, IOPS, ZFS, Ceph, LVM-thin, datastore sizing, sync, retention and restore speed.",
+      "version": "1de9393cdfe2fc47e572fb44c1a89244c469cacb970a0ac4034516b83987d6bc",
       "path": "skills/proxmox/SKILL.md",
       "files": [
         "skills/proxmox/SKILL.md",
+        "skills/proxmox/examples/drain.json",
         "skills/proxmox/references/api-upgrades.md",
         "skills/proxmox/references/backup-recovery.md",
         "skills/proxmox/references/cluster-network.md",
         "skills/proxmox/references/discovery.md",
+        "skills/proxmox/references/disks.md",
+        "skills/proxmox/references/drain.md",
         "skills/proxmox/references/expert-team.md",
+        "skills/proxmox/references/fleet.md",
         "skills/proxmox/references/guests.md",
-        "skills/proxmox/references/storage.md"
+        "skills/proxmox/references/incidents.md",
+        "skills/proxmox/references/pbs.md",
+        "skills/proxmox/references/performance.md",
+        "skills/proxmox/references/storage.md",
+        "skills/proxmox/scripts/check_drain.py"
       ],
       "dependencies": [
         "safe-mode"
@@ -388,7 +437,7 @@
     {
       "id": "skill-creator",
       "description": "Create, improve, evaluate and package portable SKILL.md workflows, references and helpers for OpenCode, Codex and Claude Code.",
-      "version": "a3cd296ac15fac2da92ceb38a418924be5cae70d2cfc360dd0802020c0c99c9e",
+      "version": "979bbb4ad0833cbd6e2466fc297421abcc8db9a5775bf7696918b2e193c4bcb0",
       "path": "skills/skill-creator/SKILL.md",
       "files": [
         "skills/skill-creator/SKILL.md",
@@ -455,6 +504,39 @@
       "files": [
         "skills/web-hosting/SKILL.md",
         "skills/web-hosting/references/expert-team.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
+      "id": "whmcs",
+      "description": "Operate WHMCS billing and hosting automation, provisioning modules, cron tasks, module queue, payments, domains, upgrades, API and hooks. Use cpanel-whm for the hosting server.",
+      "version": "0a6705ffa2dec14716cf7e47e15d9cbd90493ea519c411be922c327d6e5251e7",
+      "path": "skills/whmcs/SKILL.md",
+      "files": [
+        "skills/whmcs/SKILL.md",
+        "skills/whmcs/references/automation.md",
+        "skills/whmcs/references/development.md",
+        "skills/whmcs/references/expert-team.md",
+        "skills/whmcs/references/provisioning.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
+      "id": "windows-management",
+      "description": "Manage Windows 10, Windows 11 and Windows Server including Server Core, PowerShell, updates, services, GPO, Active Directory, RDP, SMB, storage and Hyper-V.",
+      "version": "771e0a5bb34f74d3c53ce57881ff4d0b45d03af448b52ef53aa7fffca347e230",
+      "path": "skills/windows-management/SKILL.md",
+      "files": [
+        "skills/windows-management/SKILL.md",
+        "skills/windows-management/references/baseline.md",
+        "skills/windows-management/references/expert-team.md",
+        "skills/windows-management/references/identity.md",
+        "skills/windows-management/references/server.md",
+        "skills/windows-management/references/servicing.md"
       ],
       "dependencies": [
         "safe-mode"

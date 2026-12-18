@@ -1,0 +1,25 @@
+---
+name: cpanel-whm
+description: "Administer cPanel accounts and WHM servers, reseller limits, transfers, AutoSSL, PHP-FPM, mail, DNS and backups. For WHMCS orders or module queues use whmcs."
+---
+
+# cPanel and WHM operations
+
+Start with the exact account, owner or reseller, domain, server, software build and intended effect. From Windows, Linux or macOS use the authorized panel, verified HTTPS API or existing SSH connection. Linux commands belong on the identified hosting server. For documentation or planning use supplied evidence only.
+
+## Find the control that owns the setting
+
+| Request | Establish first | Guide |
+| --- | --- | --- |
+| Account missing, over quota, suspended or wrong package | Server assignment, username, primary and additional domains, owner, reseller scope and package | [Accounts and API](references/accounts.md) |
+| One site returns 500/502/503 | Compare a healthy account, origin vhost, selected PHP version and pool | [Web and PHP](references/web-mail.md) |
+| Wrong certificate or missing mail | Identify the real DNS authority, mail route, validation path or message ID | [DNS, AutoSSL and mail](references/web-mail.md) |
+| Move a reseller, restore a site or change servers | Map external dependencies, writer ownership, recovery point and cutover sequence | [Transfers and recovery](references/transfer.md) |
+
+Use cPanel for an account's own settings, WHM for delegated or server controls and `whmcs` for customer service, billing and module state. Identify external DNS, CDN, mail, database and backup owners. Editing a local zone cannot fix a different authoritative provider.
+
+For consequential actions follow `safe-mode`. Use the [expert-team contract](references/expert-team.md) with a hosting administrator and a tenant-isolation and recovery reviewer. Verify that a setting applies to one domain, one account, a reseller or every tenant. Prefer supported panel or API changes over editing generated files. Capture prior effective values, recovery and expected service disruption first.
+
+Example. WHMCS reports a failed creation but WHM already lists the username. Compare the intended server, owner, domain, account creation time and service association. An existing account may belong to a different customer. Do not retry creation, reset credentials or change ownership while the match is uncertain.
+
+Report the affected tenant scope, evidence, minimal correction and independent verification of the customer's actual path. Check an unaffected tenant after shared changes. Use [cPanel documentation](https://docs.cpanel.net/) and the [developer portal](https://api.docs.cpanel.net/) as starting points. Check release filters, installed roles, feature lists, provider plugins and live settings before relying on any example.

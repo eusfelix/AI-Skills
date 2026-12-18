@@ -1,0 +1,25 @@
+---
+name: whmcs
+description: "Operate WHMCS billing and hosting automation, provisioning modules, cron tasks, module queue, payments, domains, upgrades, API and hooks. Use cpanel-whm for the hosting server."
+---
+
+# WHMCS operations and development
+
+Start with the exact request, release, environment, client and affected records. Work from redacted evidence for planning. From Windows, Linux or macOS an authorized operator can use the admin UI or verified HTTPS API. Run PHP and cron checks only in the identified application environment. The workstation's PHP version cannot establish the web or cron runtime.
+
+## Build a timeline before touching state
+
+Map client → order and line → service, add-on or domain → invoice item → transaction or credit → module action → actual provider resource. Record timestamps with time zone, currency, identifiers, last result and evidence gaps. Keep separate rows when a single invoice covers multiple services. Never join solely by email or domain name.
+
+| Symptom | First decision | Procedure |
+| --- | --- | --- |
+| Paid invoice but service pending | Was provisioning due, submitted and actually completed remotely? | [Provisioning and WHM integration](references/provisioning.md) |
+| Missing renewals, suspension or unexpected charges | Which scheduled task, status rule or exception applied? | [Automation and billing](references/automation.md) |
+| Domain charged but still expiring | Separate registrar action from payment, expiry sync and local due date | [Automation and billing](references/automation.md) |
+| Extension, hook, API integration or upgrade | Identify supported interfaces and side effects under replay | [Development and upgrades](references/development.md) |
+
+Use `cpanel-whm` for the hosting account itself and `billing-automation` for cross-provider reconciliation. Apply `safe-mode` to consequential actions and follow the [expert-team contract](references/expert-team.md) with a WHMCS operator and an independent reviewer of customer, payment and provisioning effects. Changes to invoice state, module commands, cron runs and hooks can trigger messages or real services. Do not repair state with direct database edits.
+
+Example. A create request timed out. Before retrying, verify whether the provider already created the account. A successful remote creation with a failed local update calls for reconciliation. Blind retry can create another billable resource.
+
+Conclude with confirmed events, discrepancies, recommended action per record, expected side effects, actual verification and any customer impact. Start with [WHMCS documentation](https://docs.whmcs.com/) and the [developer portal](https://developers.whmcs.com/). Match versioned examples to the installed release, custom modules, settings and logs.

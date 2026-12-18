@@ -6,4 +6,4 @@ When changing a skill, check the selection and failure scenarios, run `python sc
 
 Skills do not grant permission to access systems or execute sensitive operations. Use the included `safe-mode` skill for consequential actions to honor the user's chosen Safe Mode or Automatic Mode, existing authorization and runtime policy. Keep secrets, private data and internal infrastructure details out of portable skills. Do not publish, install, or alter client configuration unless authorized.
 
-Forgejo is the canonical Git remote for all repository changes. Push authorized updates to Forgejo; its automatic push mirror publishes `main` to GitHub. Verify the mirror after publishing when relevant.
+Forgejo is the canonical Git remote for all repository changes. Push authorized updates to Forgejo; its automatic push mirror publishes `main` to GitHub. Leave synchronization to the configured mirror. Do not push to GitHub or trigger synchronization manually.

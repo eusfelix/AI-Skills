@@ -1,6 +1,6 @@
 ---
 name: billing-automation
-description: "Reconcile invoices, payment callbacks, WHMCS-style provisioning, subscription renewals, refunds and duplicate billing events. Use for technical workflows and ledger discrepancies."
+description: "Reconcile cross-provider invoices, payment callbacks, subscription renewals, refunds and duplicate billing effects. Use whmcs for product-specific modules and cron jobs."
 ---
 
 # Billing and subscription automation

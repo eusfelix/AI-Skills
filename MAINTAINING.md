@@ -1,0 +1,41 @@
+# Maintaining AI Skills
+
+Forgejo is the authoritative development repository. Its automatic push mirror publishes the `main` branch to [GitHub](https://github.com/eusfelix/AI-Skills) on commits and at 15-minute intervals. Make repository changes in Forgejo so both catalogs stay synchronized.
+
+## Build and validate
+
+The repository runner uses Python 3.10+, PyYAML and Node.js 22+ for the JavaScript tests. Use the installed Python launcher listed in the [platform table](README.md#windows-linux-and-macos). No network is needed for the build after the dependency is available.
+
+```sh
+python -m pip install -r requirements.txt
+python scripts/catalog.py build
+python scripts/catalog.py check
+python -B -m unittest discover -s tests
+node --test tests/portable.test.js
+```
+
+The runner validates source files, generates native catalogs and plugin manifests in Git, and builds deterministic distribution packages in `dist/`. It outputs equivalent source directories for each client and one ZIP per skill. The offline tests compare the packaged bytes with the sources, check README and scenario coverage, and exercise the break-even and network helpers. Use the [small-model trials](evaluation/scenarios.md#small-model-trials) to evaluate agent behavior separately.
+
+| Output | Purpose |
+| --- | --- |
+| `skills/index.json` | OpenCode HTTP catalog, hosted beside skill directories |
+| `catalog.json` | Client-neutral catalog with descriptions, versions, source paths and dependencies |
+| `.claude-plugin/marketplace.json` | Claude Code Git marketplace |
+| `.agents/plugins/marketplace.json` | Codex/ChatGPT desktop Git marketplace |
+| `plugin.json` and `.claude-plugin/plugin.json` | Portable Agent Plugins manifest and Claude Code compatibility manifest for the shared bundle |
+| `dist/opencode/.opencode/skills/` | OpenCode project or global installation source |
+| `dist/claude/.claude/skills/` | Claude Code project or global installation source |
+| `dist/codex/.agents/skills/` | Codex project or global installation source |
+| `dist/archives/<id>.zip` | Portable individual skill archive, with the required top-level skill directory |
+
+The catalog version for each skill is derived from its content, including supporting files. Updating a skill changes its catalog version and increments the shared plugin's patch version. Forgejo Actions builds and checks catalogs on each push or pull request. On `main`, the workflow commits changed generated JSON manifests back to the same repository using the automatic repository-scoped token. Pull requests generate and validate files without publishing them. The runner uses the `linux` label and a Node/Debian job container with system Python, avoiding platform-specific Python tool-cache downloads.
+
+## Maintenance
+
+1. Edit the canonical `SKILL.md` and supporting files for one skill. Keep the description specific and concise, with activation boundaries.
+2. Verify representative prompts, neighboring nonmatches and failure cases in [evaluation/scenarios.md](evaluation/scenarios.md).
+3. Generate and review the catalogs locally when possible, and inspect the change before merging. CI refreshes generated manifests on `main`. Never add personal information, credentials, internal hostnames, or permission grants to a shared skill.
+
+The Forgejo job exercises Linux. Use the same offline tests on Windows and macOS when available. The offline suite checks transport arguments and packaging. Test a real router and each native OS separately before claiming live compatibility.
+
+- [Forgejo Actions reference](https://forgejo.org/docs/latest/user/actions/reference/)

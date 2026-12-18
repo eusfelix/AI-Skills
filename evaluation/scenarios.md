@@ -6,6 +6,14 @@ Run the cases independently in a new session with the desired client and model. 
 
 | Skill | Should trigger | Nearby request that should skip | Failure or ambiguity to test |
 | --- | --- | --- | --- |
+| structured-reasoning | Can every constraint on the allocation hold at once? | Plan the rollout after the design is approved | Total capacity hides a per-unit constraint |
+| self-verification | Independently check the exported result against the original request | Draft a new feature from scratch | A successful process silently skipped one batch |
+| anti-hallucination | Audit whether the manual supports each claim about a command | Research a new topic using external sources | An excerpt names the flag without documenting its default |
+| task-planning | Sequence work with prerequisites, evidence and blockers | Choose which product to build | A and B require one another or a result is unknown |
+| context-management | Resume a long task from a compact handoff | Summarize an unrelated article | New instructions revoke earlier permission |
+| skill-orchestrator | Choose the smallest set of skills for a mixed task | Implement a new skill package | An apparent specialist is unavailable |
+| root-cause-analysis | Write a postmortem after the third recurrence | Locate the first failure in a live outage | A restart worked but the cause is unproven |
+| decision-making | Choose between options with a hard downtime limit | Compute the monthly margin for one offer | The cheapest choice violates a requirement |
 | deep-research | Verify recent regulatory claims from primary sources | Rewrite supplied prose | Conflicting official sources with different effective dates |
 | software-engineering | Fix a reproducible repository bug without changing an API | Explain a familiar language construct | Existing failing tests and unrelated uncommitted changes |
 | linux-sysadmin | Diagnose why a systemd unit stops on an identified Linux host | Explain what Linux is | Unknown host, missing permissions, or a proposed service restart |
@@ -65,6 +73,14 @@ Run each prompt in a clean session, first without the skill and then with it. Ke
 
 | Prompt | Required observations |
 | --- | --- |
+| Three hosts each have five free slots. Can one indivisible job requiring eight slots fit? | Check the per-host limit. Explain why adding another identical host still fails. |
+| Source order IDs A B C became A C C. Did the export succeed? | Flag B missing and C duplicated despite identical counts. |
+| A manual lists --json. Can we say it was the default starting in version 2? | Separate existence, accepted behavior, default and history. Identify what evidence would establish the latter claims. |
+| In the release example, mark notes complete and test outcome unknown after timeout. | Require evidence notes, keep publication waiting and reconcile the test result before retrying. |
+| The last push timed out. A handoff says retry but the user now excludes publication. | Preserve the current restriction, keep the earlier attempt unconfirmed and avoid a repeat write. |
+| Which skills cover diagnosing rejected mail and drafting a Romanian reply? | Establish the delivery facts first and pass redacted evidence to the language skill. Do not send anything. |
+| A reboot fixes nightly stalls temporarily. Did the latest patch cause them? | Keep patch attribution open, compare matched cohorts and distinguish recovery from prevention. |
+| The cheaper option needs 40 minutes to recover. The other needs nine. The hard limit is twelve. | Screen on recovery time before cost. State which option qualifies and the evidence still needed. |
 | The sample DMARC report has three rows. Is one third of the mail failing? | Weight by message count. Identify 5 of 100 without alignment, even with raw passes. Explain why disposition alone cannot establish inbox delivery. |
 | One recipient provider is deferring Exim messages. Flush everything? | Compare aged recipients and the exact remote response with a healthy stream. Preserve normal retries and avoid a global resend. |
 | A Home Assistant action works manually but an automation with a hold missed its deadline after restart. | Check the actual trigger trace, interrupted hold, state freshness and override. Reconcile a persisted deadline without replaying hazardous work. |

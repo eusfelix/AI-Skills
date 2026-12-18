@@ -20,6 +20,14 @@
       ]
     },
     {
+      "name": "anti-hallucination",
+      "version": "40f1167714d49688c23443ef79dd8d5a48217d5b7f606487916051100fd3161b",
+      "files": [
+        "SKILL.md",
+        "references/expert-team.md"
+      ]
+    },
+    {
       "name": "backup-recovery",
       "version": "aa7fe2982f205f72dc16c2007678f658d197318dc45ffc7326d7097b9c44b29b",
       "files": [
@@ -38,7 +46,7 @@
     },
     {
       "name": "business-analysis",
-      "version": "6b44533870e5419af84d3c0181af7604ee447653a75a76ac1da70b2d8d1b3e58",
+      "version": "5ca4d4baf5066f9ce1ec41442a28a641214f685d93771aab4efbbcb17c0cd24f",
       "files": [
         "SKILL.md",
         "references/expert-team.md",
@@ -60,6 +68,14 @@
         "SKILL.md",
         "references/expert-team.md",
         "references/offers.md"
+      ]
+    },
+    {
+      "name": "context-management",
+      "version": "d4492c88bd8463aedd630001c550830689b3d491c8d88b7398150cc18c350efb",
+      "files": [
+        "SKILL.md",
+        "references/expert-team.md"
       ]
     },
     {
@@ -94,6 +110,14 @@
     {
       "name": "database-operations",
       "version": "f3320a3af71b02eb7304912c7fa344497eaf7abffdadeaa1c3dafe5c010a59e9",
+      "files": [
+        "SKILL.md",
+        "references/expert-team.md"
+      ]
+    },
+    {
+      "name": "decision-making",
+      "version": "008f2fc492e376661ef215488b917a824ba2903b1b775c2c5cd207289547e00f",
       "files": [
         "SKILL.md",
         "references/expert-team.md"
@@ -307,11 +331,27 @@
       ]
     },
     {
+      "name": "root-cause-analysis",
+      "version": "1dbeaa040b90d45ea21b3a3f28e8d017866f770561a2ada92c9655280267ea24",
+      "files": [
+        "SKILL.md",
+        "references/expert-team.md"
+      ]
+    },
+    {
       "name": "safe-mode",
       "version": "b0a5b9f6e77406a8ec5d5cd4f154327f6d163b1b24e0ac78ec23a3f0c109bb34",
       "files": [
         "SKILL.md",
         "references/approval-decisions.md",
+        "references/expert-team.md"
+      ]
+    },
+    {
+      "name": "self-verification",
+      "version": "4ad9e8e42fb2bed4bfa0ed574cdc1b0cc28a7d0630f00715cc66645e4a60b02f",
+      "files": [
+        "SKILL.md",
         "references/expert-team.md"
       ]
     },
@@ -341,11 +381,38 @@
       ]
     },
     {
+      "name": "skill-orchestrator",
+      "version": "340d19c86e0867c95e0d9eee8fcc085b79027887cafd6ff227741ef54a69d7b2",
+      "files": [
+        "SKILL.md",
+        "references/expert-team.md"
+      ]
+    },
+    {
       "name": "software-engineering",
       "version": "1f7d502b6be495033d1830a2719727b5355e6cebbeca4d6ee170be4cf472b87d",
       "files": [
         "SKILL.md",
         "references/expert-team.md"
+      ]
+    },
+    {
+      "name": "structured-reasoning",
+      "version": "6c4380a35c20264d8e0b1525224f31cdc24e7f353105f721a6eb91ac3ba27397",
+      "files": [
+        "SKILL.md",
+        "references/expert-team.md"
+      ]
+    },
+    {
+      "name": "task-planning",
+      "version": "ae2c056e5261ac1b0eed027d9c56c2b7ee3c33136a17ba8124de5615c4f76672",
+      "files": [
+        "SKILL.md",
+        "examples/release.json",
+        "references/checker.md",
+        "references/expert-team.md",
+        "scripts/check_plan.py"
       ]
     },
     {

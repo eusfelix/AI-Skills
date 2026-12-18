@@ -1,6 +1,6 @@
 ---
 name: business-analysis
-description: "Compare supplier offers, costs, margins, cash impact and unit economics. Calculate break-even and test how assumptions change the decision. „Care ofertă e mai rentabilă dacă includem costurile lunare?” For choosing a target market use business-strategy. Skip simple arithmetic."
+description: "Compare supplier offers, costs, margins, cash impact and unit economics. Calculate break-even and test how assumptions change the decision. „Care ofertă e mai rentabilă?” or „Cum se schimbă pragul de rentabilitate dacă avem costuri lunare diferite?” For choosing a target market use business-strategy. Skip simple arithmetic."
 ---
 
 # Business analysis

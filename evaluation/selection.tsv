@@ -99,3 +99,27 @@ en	linux-sysadmin	On one Linux host check the systemd status of the Docker servi
 en	ansible	Use an Ansible playbook to update Docker on thirty Linux hosts.
 en	-	Write a short story about a red shipping container.
 en	-	Is the word spam a noun?
+en	structured-reasoning	Do these conflicting requirements fit together or is there a hidden assumption?
+ro	structured-reasoning	Descompune problema și verifică dacă cerințele se contrazic.
+en	self-verification	Double-check the result against the original requirements and find any missed edge cases.
+ro	self-verification	Verifica din nou rezultatul si calculele inainte sa spui ca e gata.
+en	anti-hallucination	Which claims in this draft are unsupported by the supplied evidence?
+ro	anti-hallucination	Ai inventat parametrul ăsta? Separă faptele de presupuneri.
+en	task-planning	Break this project into milestones and order the steps by dependencies.
+ro	task-planning	Fă un plan pe etape. Ce putem face în paralel și ce ne blochează?
+en	context-management	Summarize this long conversation into a handoff so I can resume in a fresh session.
+ro	context-management	Păstrează deciziile și restricțiile când trecem într-o conversație nouă.
+en	skill-orchestrator	Which skills should the agent load together for a mixed request and in what order?
+ro	skill-orchestrator	Ce skill-uri aleg pentru sarcina asta și cum le combin?
+en	root-cause-analysis	Write a blameless postmortem that explains why the incident recurred after the fix.
+ro	root-cause-analysis	Am restabilit serviciul. Care a fost cauza reală și cum prevenim repetarea incidentului?
+en	decision-making	Compare these options by risk, cost and reversibility and recommend one.
+ro	decision-making	Ce variantă alegem dacă prioritățile sunt riscul și timpul de revenire?
+ro	context-management+task-planning	Rezumă conversația pentru predare și fă un plan pe etape cu dependențe.
+en	anti-hallucination+self-verification	Flag unsupported claims in this answer and independently verify the calculations and units.
+ro	troubleshooting	Uneori pică serviciile și nu știm unde să căutăm problema.
+en	skill-creator	Create a new SKILL.md and package it for Codex.
+ro	business-analysis	Care dintre ofertele cu costuri lunare diferite are pragul de rentabilitate mai mic?
+en	deep-research	Compare conflicting primary sources and provide a cited answer.
+ro	-	Ce înseamnă cuvântul „etapă”?
+en	-	Give me a rhyme for the word plan.

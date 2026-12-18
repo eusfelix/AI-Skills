@@ -1,0 +1,60 @@
+---
+name: knowledge-catalog-discovery
+description: Find and inspect Google Cloud Knowledge Catalog (Dataplex) assets, Entry metadata, relationships and aspect types. Use for catalog discovery and metadata questions; executing SQL, sampling table contents or changing catalog entries requires another workflow.
+---
+
+# Knowledge Catalog discovery
+
+## Safe mode for sensitive decisions
+
+Apply `safe-mode` alongside this skill. Verify the exact target, effect and scope of sensitive operations, reuse existing authorization, and continue independent read-only work when approval is missing.
+
+Answer with evidence from catalog resources and distinguish metadata from actual table contents. This skill provides four read-only Toolbox tools through Node.js 22+ and npm; the first real invocation may download the pinned `@toolbox-sdk/server@1.1.0` package. Existing cloud authentication and Toolbox configuration must already be usable.
+
+## Required expert team
+
+For every top-level invocation, use a catalog/query specialist and an independent metadata-provenance/result verifier, with the primary agent as manager and sole executor. Read and follow [references/expert-team.md](references/expert-team.md) before planning the work. Reuse one team across related skills and follow-ups; an assigned child reviewer must not recursively spawn a team. Disclose unavailable delegation rather than claiming an independent review.
+
+## Choose the smallest useful request
+
+| User needs | Script | Start with |
+|---|---|---|
+| Find a table, dataset or view | `search_entries.js` | A specific query, known scope and `pageSize: 5` |
+| Inspect one known asset | `lookup_entry.js` | The full Entry name from a result, default `view: 2` |
+| Understand asset relationships | `lookup_context.js` | Up to 10 Entry names grouped by location |
+| Find a metadata schema | `search_aspect_types.js` | The aspect's business term or name |
+
+Reuse exact resource names returned by the catalog. Do not construct an Entry name from a display name or assume that the user's current cloud project is the intended scope. Ask for scope only when ambiguity materially affects the answer; a narrow initial search can often resolve it.
+
+## Invoke reliably in PowerShell
+
+Prefer a UTF-8 JSON file to inline JSON, especially for quotes, Unicode or complex queries:
+
+```powershell
+@'
+{"query":"type:table (name:books OR fiction)","scope":"projects/PROJECT_ID","pageSize":5}
+'@ | Set-Content -LiteralPath 'C:/path/to/work/catalog-params.json' -Encoding utf8
+node "<skill_dir>/scripts/search_entries.js" '@C:/path/to/work/catalog-params.json' --dry-run
+node "<skill_dir>/scripts/search_entries.js" '@C:/path/to/work/catalog-params.json'
+```
+
+Replace the project and workspace path with the actual values. `--stdin` is also supported. `--dry-run` validates locally without npm, authentication or network; it does not prove cloud access. The launchers preserve existing environment variables and the legacy Gemini/Claude option mappings. They do not automatically discover arbitrary `.env` files. Never print credentials or read authentication files into the response.
+
+See [references/parameters.md](references/parameters.md) for full parameters, view meanings and lookup examples. Keep `aspectTypes` paired with `view: 3`. Split relationship lookups by location; each accepts at most 10 resources. Scripts reject unknown parameters before contacting Toolbox.
+
+## Search, refine, explain
+
+1. Search with meaningful terms and known filters, limiting results. Use Dataplex search syntax rather than SQL. Combine synonyms with OR when useful.
+2. Inspect plausible candidates with `lookup_entry`; names alone do not establish that an asset meets the request. Read ownership, schema, documentation and freshness fields only as returned.
+3. Use relationships or aspect discovery when needed to resolve the question, rather than loading every candidate's full context.
+4. If no results, loosen one restrictive term/filter at a time. After two useful refinements, report what was searched and the unresolved scope instead of endlessly broadening.
+
+Authentication/permission errors are not empty results. On denied access, report the missing scope/permission from the diagnostic without exposing tokens. On a transient timeout, retry one narrowed read; stop on repeated failure. The default runtime limit is 120 seconds; `--timeout=60000` can shorten it. Do not change IAM or authenticate another account as a side effect.
+
+These wrappers expose a single bounded result page and do not expose a continuation token. Say “the returned matches” and disclose the limit; never claim an exhaustive catalog listing. A missing aspect is not evidence that the underlying data has no such property.
+
+Context lookups may also omit assets the current identity cannot access. An empty response does not prove that an asset does not exist. Profile statistics, sample values and quality results returned as metadata may be stale; report their timestamps when available and never present them as a fresh query you executed.
+
+## Result contract
+
+Give a concise comparison of relevant assets with display name, exact Entry name, project/location, useful metadata and why each matches. Link only actual URLs returned by the service. Label unknown fields and inference. Explain the search scope and result limit when they affect confidence. Do not claim to have queried rows, validated data quality or verified live pipeline health from catalog metadata alone.

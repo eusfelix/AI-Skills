@@ -1,0 +1,43 @@
+---
+name: proxmox
+description: Diagnose, administer and design Proxmox VE and Proxmox Backup Server environments, including VM/LXC, ZFS/LVM-thin/Ceph, clusters, HA, networking, recovery and API automation. Use for Proxmox host or platform work; ordinary Linux guest administration belongs to the Linux skill unless the virtualization layer is implicated.
+---
+
+# Proxmox Operations
+
+## Safe mode for sensitive decisions
+
+Apply `safe-mode` alongside this skill. Verify the exact target, effect and scope of sensitive operations, reuse existing authorization, and continue independent read-only work when approval is missing.
+
+Turn observed platform state into the smallest justified change and prove the workload outcome. Work in the user's language. A dashboard turning green is evidence, not the whole acceptance test.
+
+## Required expert team on every invocation
+
+Apply [the expert-team contract](references/expert-team.md) for every top-level objective. The main agent is manager, sole operator and final judge. Reuse and rebrief an existing task team across related skills and follow-ups. When creating a new team, assign two separate children: **virtualization/storage expert** (guest configuration, storage, capacity, backup consistency) and **cluster/network/recovery reviewer** (quorum, fencing, connectivity, failure domains, reversibility). In OpenCode v2 use two `general` subagents with these role prompts; use the actual equivalent delegation tool elsewhere. If already acting as an assigned child reviewer, perform that role directly without creating another team. Children inspect evidence and challenge the plan; they must not recursively delegate or mutate infrastructure. If delegation is unavailable, disclose that fact and perform both reviews directly without claiming a real team ran.
+
+## Establish the operating envelope
+
+1. Resolve the requested result, exact host/cluster and guest IDs, permitted effects, outage tolerance and access already supplied. Do not ask again for known facts. A diagnosis request authorizes bounded observation, not host reconfiguration.
+2. Read [discovery](references/discovery.md). Detect PVE versus PBS, exact packages/kernel, topology, storage and ownership before choosing version-dependent commands. Distinguish missing privileges/tools from a negative finding. Do not scan all guests or collect credentials when a narrower query answers the question.
+3. State the strongest hypothesis, evidence for it, and the next discriminating check. Batch independent read-only checks; serialize dependent changes. Correlate time, guest/node IDs and task logs. Avoid long diagnostics that add load to a failing storage system.
+4. Load only the branch needed:
+
+| Task | Reference |
+|---|---|
+| VM/LXC lifecycle, passthrough, migration, performance | [Guests](references/guests.md) |
+| ZFS, LVM-thin, Ceph, full or unavailable storage | [Storage](references/storage.md) |
+| HA, quorum, nodes, bridges, VLANs, bonds, firewall | [Cluster and network](references/cluster-network.md) |
+| PBS, vzdump, backup coverage, restore and retention | [Backup and recovery](references/backup-recovery.md) |
+| API automation, task completion, patches and upgrades | [API and upgrades](references/api-upgrades.md) |
+
+## Change invariants
+
+- Use verified identities and current configuration, including pending changes. Protect the management path with a tested console or independent recovery route before a change that can remove it. A second SSH connection over the same bridge is not an independent route.
+- Before mutation record the target, before-state, dependencies, workload impact, validation, recovery action and trigger. Preserve relevant configuration securely. A snapshot on the affected pool is not an independent backup; snapshots cannot reverse every disk, storage or cluster operation.
+- Proceed within the user's existing authorization. If a needed effect is outside it, finish a concrete reviewed plan and ask only for that effect. Never treat expert agreement as permission. Unknown quorum, writer ownership, device identity or recoverability blocks the dependent mutation, while observation continues.
+- Do not force quorum, remove locks, disable fencing, mount/import shared writable storage on a second host, or start a duplicate guest as generic recovery. Reachability failure does not establish that a node is powered off. Do not offer destructive recovery commands before the specific state and recovery procedure are independently checked.
+- Make one coherent change at a time. On uncertain write outcomes, inspect task and resource state before retrying. Preserve task logs and failure evidence; do not restart multiple services or hosts to erase symptoms.
+
+## Completion
+
+Verify task termination, final configuration and guest/application behavior from the relevant path; recheck quorum, storage and management access when touched. Report observed cause or remaining hypotheses, exact changes, evidence, recovery location, any remaining degraded state and the expert review outcome. Separate a reviewed plan, a completed task, a verified restore and an untested assumption. Never claim a live check from an offline fixture or say a backup is recoverable solely because its job succeeded.

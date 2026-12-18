@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Create a minimal OpenCode skill scaffold, never overwrite an existing directory."""
+from __future__ import annotations
+import argparse
+from pathlib import Path
+import sys
+from skill_lib import valid_name, yaml
+
+def create(name, parent, description, resources=(), slash=False):
+    if not valid_name(name): raise ValueError('Invalid skill name; use lowercase words separated by single hyphens (1..64 characters).')
+    if not isinstance(description, str) or not description.strip() or len(description) > 1024: raise ValueError('Supply a nonempty description of at most 1024 characters.')
+    resources = tuple(dict.fromkeys(resources))
+    if set(resources) - {'scripts', 'references', 'assets'}: raise ValueError('Resources may be scripts,references,assets only.')
+    team_template = Path(__file__).resolve().parent.parent / 'references' / 'expert-team.md'
+    team_text = team_template.read_text(encoding='utf-8')
+    resources = tuple(dict.fromkeys((*resources, 'references')))
+    root = Path(parent).expanduser().absolute() / name
+    # This is the only creation target; an existing directory is never merged.
+    root.mkdir(parents=True, exist_ok=False)
+    front = {'name': name, 'description': description.strip()}
+    if slash: front['metadata'] = {'opencode/slash': 'true'}
+    title = name.replace('-', ' ').title()
+    content = '---\n' + yaml.safe_dump(front, sort_keys=False, allow_unicode=True).rstrip() + '\n---\n\n'
+    content += f'# {title}\n\n[TODO: State the concrete outcome and relevant context.]\n\n'
+    content += 'Apply `safe-mode` for consequential actions; verify scoped authorization and recovery.\n\n'
+    content += '## Required expert team\n\nFollow [references/expert-team.md](references/expert-team.md) for every top-level invocation. The primary agent is manager and sole live executor; assigned child reviewers do not recursively delegate.\n\n[TODO: Assign a domain specialist and an independent verification/recovery specialist appropriate to this workflow.]\n\n'
+    content += '## Workflow\n\n[TODO: Add decision points, essential steps, failure handling and observable completion. Remove unused sections.]\n'
+    (root / 'SKILL.md').write_text(content, encoding='utf-8', newline='\n')
+    for resource in resources: (root / resource).mkdir()
+    (root / 'references' / 'expert-team.md').write_text(team_text, encoding='utf-8', newline='\n')
+    return root
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('name')
+    parser.add_argument('--path', required=True, help='Explicit staging parent directory')
+    parser.add_argument('--description', required=True)
+    parser.add_argument('--resources', default='', help='Comma-separated scripts,references,assets')
+    parser.add_argument('--slash', action='store_true', help='Add v1 slash metadata; OpenCode v2 uses @skill-id instead')
+    args = parser.parse_args(argv)
+    try:
+        root = create(args.name, args.path, args.description, [r.strip() for r in args.resources.split(',') if r.strip()], args.slash)
+    except (OSError, ValueError) as exc:
+        print(f'ERROR: {exc}', file=sys.stderr); return 1
+    print(f'Created scaffold: {root}\nComplete all TODO sections and validate before installation.')
+    return 0
+
+if __name__ == '__main__': raise SystemExit(main())

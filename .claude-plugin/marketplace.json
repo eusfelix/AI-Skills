@@ -9,7 +9,7 @@
       "name": "ai-skills",
       "source": "./",
       "description": "Portable workflows for research, engineering, analysis and safe operations.",
-      "version": "0.1.8"
+      "version": "0.1.9"
     }
   ]
 }

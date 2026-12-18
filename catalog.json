@@ -100,9 +100,24 @@
       ]
     },
     {
+      "id": "cve-research",
+      "description": "Research published CVEs and vendor advisories. Identify affected products, versions, prerequisites, impact, patch status and remediation priority from existing evidence. Ce afectează un CVE, cât de urgent este și ce versiune îl remediază?",
+      "version": "20285afcb76a4d0ce09870a7227e9447d977d086533204f6962143bd7f40d674",
+      "path": "skills/cve-research/SKILL.md",
+      "files": [
+        "skills/cve-research/SKILL.md",
+        "skills/cve-research/references/decisions.md",
+        "skills/cve-research/references/expert-team.md",
+        "skills/cve-research/references/sources.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
       "id": "cybersecurity",
-      "description": "Triage defensive security alerts, review hardening and check vendor advisories against authorized asset inventory and logs.",
-      "version": "360aa6762867cf4de2fa6e22851fc0b038d47220ae8efc7f35e6e2d50051eba5",
+      "description": "Triage defensive security alerts, investigate incidents and review hardening using authorized logs. Use cve-research for published vulnerability and patch applicability questions.",
+      "version": "a6cd386f78eab058c911749788ed9ba0259bf577f6771717598b01aa365affbd",
       "path": "skills/cybersecurity/SKILL.md",
       "files": [
         "skills/cybersecurity/SKILL.md",

@@ -1,6 +1,6 @@
 ---
 name: cybersecurity
-description: "Triage defensive security alerts, review hardening and check vendor advisories against authorized asset inventory and logs."
+description: "Triage defensive security alerts, investigate incidents and review hardening using authorized logs. Use cve-research for published vulnerability and patch applicability questions."
 ---
 
 # Defensive cybersecurity

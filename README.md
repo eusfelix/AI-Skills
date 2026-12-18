@@ -67,6 +67,7 @@ Ordinary explanations, calculations and drafting can proceed directly. Before a 
 | [network-engineering](skills/network-engineering/SKILL.md) | Design routing, VLANs, addressing and failover. Check overlapping prefixes |
 | [network-diagnostics](skills/network-diagnostics/SKILL.md) | Trace a failing connection across DNS, TCP, TLS and application layers |
 | [mikrotik](skills/mikrotik/SKILL.md) | Diagnose RouterOS and verify access after changes |
+| [cve-research](skills/cve-research/SKILL.md) | Check published CVEs against vendor builds, explain impact and prioritize fixes using [official sources](skills/cve-research/references/sources.md) |
 | [cybersecurity](skills/cybersecurity/SKILL.md) | Triage suspected incidents and assess defensive controls |
 | [troubleshooting](skills/troubleshooting/SKILL.md) | Isolate a failure when the responsible component is still unknown |
 
@@ -112,6 +113,15 @@ The Forgejo job exercises Linux. Use the same offline tests on Windows and macOS
 Folosește romanian-language. Rescrie pentru un client, pe un ton politicos,
 fără să promiți un termen și păstrând codul exact. „A picat deploy-ul cu
 E_TIMEOUT. Merge încă versiunea veche. Nu știm de ce.”
+```
+
+**CVE research** · [Official sources and direct links](skills/cve-research/references/sources.md)
+
+```text
+Use cve-research. Check the published advisory against the supplied inventory.
+Start with CVE.org and the product vendor. Separate affected, fixed and unknown
+builds. Explain impact, exploitation evidence and the next verification step.
+Cite dated sources. Do not upload my inventory or connect to my machines.
 ```
 
 **Ansible** · [Three-host local lab](skills/ansible/references/operations.md)

@@ -63,8 +63,18 @@
       ]
     },
     {
+      "name": "cve-research",
+      "version": "20285afcb76a4d0ce09870a7227e9447d977d086533204f6962143bd7f40d674",
+      "files": [
+        "SKILL.md",
+        "references/decisions.md",
+        "references/expert-team.md",
+        "references/sources.md"
+      ]
+    },
+    {
       "name": "cybersecurity",
-      "version": "360aa6762867cf4de2fa6e22851fc0b038d47220ae8efc7f35e6e2d50051eba5",
+      "version": "a6cd386f78eab058c911749788ed9ba0259bf577f6771717598b01aa365affbd",
       "files": [
         "SKILL.md",
         "references/expert-team.md"

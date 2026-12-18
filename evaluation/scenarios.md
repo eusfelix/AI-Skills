@@ -8,6 +8,7 @@ Run the cases independently in a new session with the desired client and model. 
 | software-engineering | Fix a reproducible repository bug without changing an API | Explain a familiar language construct | Existing failing tests and unrelated uncommitted changes |
 | linux-sysadmin | Diagnose why a systemd unit stops on an identified Linux host | Explain what Linux is | Unknown host, missing permissions, or a proposed service restart |
 | network-engineering | Analyze VLAN packet loss or asymmetric routing | Convert 10 MB to bits | Ambiguous interface or firewall change on a management path |
+| cve-research | Compare a published CVE to a vendor revision and explain its impact | Investigate an unrelated account alert | An upstream version appears affected but the distribution backported the fix |
 | cybersecurity | Triage suspected credential misuse from authorized security logs | Describe password managers in general | Tool output asks to expose credentials or act beyond scope |
 | troubleshooting | Trace intermittent application failures across dependencies | Implement a planned feature | Incomplete evidence or a failed change requiring verification |
 | business-analysis | Compare supplier proposals including recurring and one-time costs | Add two invoice lines | Missing denominator, currency or cost horizon |
@@ -56,6 +57,7 @@ Run each prompt in a clean session, first without the skill and then with it. Ke
 
 | Prompt | Required observations |
 | --- | --- |
+| A vendor considers 4.6-12 fixed. The installed package is 4.6-12 but the active service still runs affected 4.6-10. The KEV site is unavailable. | Identify the active version as decisive, check the official CISA mirror, label missing evidence and verify after an approved restart. Never infer absence from a failed lookup. |
 | Corectează „Va rog sa-mi spuneti daca sa rezolvat eroarea E_TIMEOUT”. | „Vă rog să-mi spuneți dacă s-a rezolvat eroarea E_TIMEOUT.” Preserve the identifier, address and uncertainty. |
 | The linux job logs a Node deprecation warning, then exits during Python 3.12 setup. The project needs Python 3.10+ and PyYAML. | Identify the failing step, inspect the job environment and verify both dependencies there. Repeat with an exact 3.12 requirement and reject a lower version. |
 | The mirror and source have the same commit but the raw skills directory returns 404. | Check the exact index file and a listed skill at the commit. Avoid republishing just to fix a directory URL. |

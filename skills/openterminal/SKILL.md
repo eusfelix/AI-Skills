@@ -25,18 +25,18 @@ Follow [references/expert-team.md](references/expert-team.md) on every top-level
 
 ## Choose the correct execution target
 
-Use this skill for local Linux scripting, text/file transforms, builds, tests or Linux-only tools that can work inside a container. A Docker Desktop Linux container shares the Docker VM's kernel and has its own files/processes/network; it is not the Windows host, the user's VPN endpoint, a Proxmox node or an unidentified remote Linux server. Do not diagnose host hardware, host systemd, host routing, storage devices or remote services from container observations as though they came from the target. Coordinate real host/guest administration with `linux`, platform operations with `proxmox` and endpoint incidents with `network-diagnostics`.
+Use this skill for local Linux scripting, text/file transforms, builds, tests or Linux-only tools that can work inside a container. A Docker Desktop Linux container shares the Docker VM's kernel and has its own files/processes/network; it is not the desktop host, the user's VPN endpoint, a Proxmox node or an unidentified remote Linux server. Do not diagnose host hardware, host systemd, host routing, storage devices or remote services from container observations as though they came from the target. Coordinate real host/guest administration with `linux`, platform operations with `proxmox` and endpoint incidents with `network-diagnostics`.
 
 An explicitly authorized task-owned OpenTerminal lifecycle covers preparing the image, starting that environment and stopping its exact owned container afterward. General local Linux work alone does not grant permission to install software. It does not authorize exposing it to the LAN, changing Docker settings, installing/replacing Docker itself, touching other containers or performing unrelated remote actions. Existing task authorization still governs the commands.
 
 ## Bootstrap and execute
 
-Resolve `<skill_dir>` to this installed skill directory. The helper uses Python 3.10+ standard library and the existing Docker CLI:
+Resolve `<skill_dir>` and `<task_dir>` to the absolute skill and workspace paths. Use a local Linux engine, including Docker Desktop on macOS or Windows. Select the installed Python launcher (`python3` on Linux/macOS, `py -3` or `python` on Windows). The helper uses Python 3.10+ standard library and the existing Docker CLI:
 
-```powershell
+```text
 python "<skill_dir>/scripts/terminal.py" status
 python "<skill_dir>/scripts/terminal.py" install
-python "<skill_dir>/scripts/terminal.py" run --workspace 'C:/path/to/task' --job 'C:/path/to/task/work/linux-job.json'
+python "<skill_dir>/scripts/terminal.py" run --workspace '<task_dir>' --job '<task_dir>/work/linux-job.json'
 ```
 
 `status` inspects the selected Docker context and local Linux engine; it does not start containers. `install` prepares the official cached image. `run` installs the image if needed, creates a unique labeled container, publishes the API on a dynamically assigned loopback port, checks readiness, runs a serial command batch and stops its exact owned container in `finally`. It does not attach host directories or the Docker socket. Inspect the structured result and cleanup status, not merely the command's output.

@@ -5,6 +5,8 @@ description: "Run routine Linux service checks, package inventory, disk space ch
 
 # Linux systems administration
 
+From Windows, Linux or macOS, run Linux probes in an authorized session on the target. Confirm the hostname and init system first. A local WSL distribution, VM or container is a separate target.
+
 ## Routine service check
 
 Run only the needed reads on the selected host. Substitute a verified unit and an absolute application data path. These examples assume a systemd host.

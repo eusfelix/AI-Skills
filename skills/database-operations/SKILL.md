@@ -5,6 +5,8 @@ description: "Diagnose SQL latency, lock contention, replication lag, capacity a
 
 # Database operations
 
+Use the installed database client or an approved remote session on any OS. Keep SQL in a reviewed UTF-8 file for complex queries. Resolve client paths locally and database server paths on the server.
+
 Identify engine and version, database, environment, primary or replica, tenant scope and connection path. Ask for the smallest redacted sample including parameter types and timing. Check clock, deployment window, transaction semantics and actual privileges. Use read-only metadata first.
 
 ## Diagnose by symptom

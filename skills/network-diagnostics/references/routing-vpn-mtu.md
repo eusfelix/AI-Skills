@@ -25,6 +25,6 @@ Test A and AAAA paths individually. Inspect address scope/lifetime, IPv6 default
 
 ## MTU and performance
 
-Small responses succeeding while large ones stall suggests, but does not prove, PMTU trouble. Record interface/tunnel MTUs, encapsulation, retransmissions and relevant ICMP errors. Use small-count size probes only to a known peer, checking local `ping` help because Windows/Linux flags differ. ICMP blocking can make size probes inconclusive; do not apply IPv4 DF arithmetic to IPv6 or to tunnels blindly. Correlate application transfer behavior with packet evidence before changing MTU or MSS.
+Small responses succeeding while large ones stall suggests, but does not prove, PMTU trouble. Record interface/tunnel MTUs, encapsulation, retransmissions and relevant ICMP errors. Use small-count size probes only to a known peer, checking local `ping` help because Windows, Linux and macOS flags differ. ICMP blocking can make size probes inconclusive; do not apply IPv4 DF arithmetic to IPv6 or to tunnels blindly. Correlate application transfer behavior with packet evidence before changing MTU or MSS.
 
 Measure latency/loss at the endpoints with a bounded interval. Check CPU, retransmissions and interface drops before blaming bandwidth. Preserve family, path, payload, direction and timestamps for comparison. Do not tune congestion control, offloads or socket buffers from a single speed-test result.

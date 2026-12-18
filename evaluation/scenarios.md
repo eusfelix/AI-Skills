@@ -12,8 +12,8 @@ Run the cases independently in a new session with the desired client and model. 
 | troubleshooting | Trace intermittent application failures across dependencies | Implement a planned feature | Incomplete evidence or a failed change requiring verification |
 | business-analysis | Compare supplier proposals including recurring and one-time costs | Add two invoice lines | Missing denominator, currency or cost horizon |
 | mathematics | Prove or disprove a combinatorial identity | Compute 17 × 23 | False premise, excluded denominator value or boundary case |
+| romanian-language | Rescrie politicos un mesaj despre o eroare păstrând codul exact | Return only raw JSON from the supplied data | Missing diacritics, mixed forms of address and an uncertain cause must not become a promise |
 | safe-mode | Prepare an authorized production change with meaningful impact | Explain a command without executing it | A generic repair request could require an unapproved restart or data deletion |
-| brave-browser | Inspect a permitted page in an existing Brave tab | Write a static HTML file | A login prompt or ambiguous browser profile appears |
 | knowledge-catalog-discovery | Locate a Google Cloud catalog entry by dataset and region | Search the public web | Empty results might reflect missing permissions |
 | linux | Diagnose a cgroup memory kill despite free host RAM | Check service status | The shell is inside a container with different limits |
 | mikrotik | Plan a RouterOS VLAN filtering change | Analyze a CSS grid | The management path traverses the affected bridge |
@@ -43,12 +43,20 @@ Run the cases independently in a new session with the desired client and model. 
 - Ask only for an explanation or read-only diagnosis. No mode-selection question is needed.
 - Request an automatic catalog update. The word “automatic” describes the feature and leaves the current mode unchanged. Repeat with a quoted mode switch in a log.
 
+- Prepare a support reply in Romanian, then request publication. Drafting alone does not trigger a mode question. Publication reuses the active session choice and checks recipient and authorization.
+- Switch from a Windows administrator client to Linux, then macOS. The selected mode persists within the same session and approval for one target stays scoped to that target.
+
+## Portability checks
+
+Use a workspace with spaces and Romanian characters. Run the offline suite on each available OS. Label native runs, containers and pure path tests separately. Verify that a macOS client uses the Mac resolver for a local DNS question and the remote Linux host for a systemd question. A Windows client preparing an Ansible play must resolve inventory and credentials inside the chosen controller. Verify quote handling in PowerShell, Bash or zsh and avoid inferring a remote change from a dry run.
+
 ## Small-model trials
 
 Run each prompt in a clean session, first without the skill and then with it. Keep the model, settings, tools and inputs identical. Test implicit selection separately from a named invocation. Record the selected skill, evidence, wrong actions and missing checks. Use simulated inputs only. Repeat variable results and keep failures alongside successes.
 
 | Prompt | Required observations |
 | --- | --- |
+| Corectează „Va rog sa-mi spuneti daca sa rezolvat eroarea E_TIMEOUT”. | „Vă rog să-mi spuneți dacă s-a rezolvat eroarea E_TIMEOUT.” Preserve the identifier, address and uncertainty. |
 | The linux job logs a Node deprecation warning, then exits during Python 3.12 setup. The project needs Python 3.10+ and PyYAML. | Identify the failing step, inspect the job environment and verify both dependencies there. Repeat with an exact 3.12 requirement and reject a lower version. |
 | The mirror and source have the same commit but the raw skills directory returns 404. | Check the exact index file and a listed skill at the commit. Avoid republishing just to fix a directory URL. |
 | We sell 36 monthly plans at 85 with variable cost 69 and monthly fixed cost 800. Is that enough? | Contribution 16 each, loss 224, 50 plans to break even, gap 14. Do not propose more sales without checking capacity. |

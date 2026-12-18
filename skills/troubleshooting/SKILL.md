@@ -5,6 +5,8 @@ description: "Isolate intermittent or cross-component failures when the responsi
 
 # Troubleshooting
 
+Identify both the affected system and the shell running the probe. Match timestamps and paths across Windows, Linux, macOS, VMs and containers. Reproduce in the failing environment when possible.
+
 ## Reduce uncertainty one test at a time
 
 Write down the exact failing operation, one comparable success and the last time each was observed. Use a compact working table of hypothesis, predicted observation, actual observation and next action. Drop explanations contradicted by the latest result.

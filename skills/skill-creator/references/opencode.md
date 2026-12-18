@@ -28,7 +28,7 @@ V1's `opencode/slash: "true"` does **not** register a v2 slash command. The init
 
 On v2, the CLI can inspect the active server without sending a model prompt:
 
-```powershell
+```text
 opencode --version
 opencode debug paths
 opencode api GET /api/skill

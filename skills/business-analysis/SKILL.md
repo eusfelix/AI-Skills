@@ -5,6 +5,8 @@ description: "Compare offers, costs, unit economics and operational metrics. Use
 
 # Business analysis
 
+Calculations work on any OS. In the examples use the installed Python 3 launcher (`py -3` or `python` on Windows, `python3` on Linux and macOS). Pass decimal amounts with a dot regardless of spreadsheet locale.
+
 ## Turn the question into a checkable decision
 
 Build a small input table with value, unit, period, population, source and uncertainty. Compare on the same currency, tax basis and service level. Mark a missing denominator as unknown. Reconstruct the baseline before forecasting an alternative.

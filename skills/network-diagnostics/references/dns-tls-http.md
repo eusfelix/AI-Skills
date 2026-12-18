@@ -16,6 +16,8 @@ A direct-server answer does not reproduce every application resolver path. Do no
 
 On Linux, start with `getent ahosts app.example.test` for the configured NSS path. If installed and in use, inspect `resolvectl status` and `resolvectl query`; otherwise identify the actual resolver manager. `dig` against one server tests DNS protocol behavior, not the whole application lookup path. Examine `/etc/resolv.conf` ownership/symlink before proposing persistent edits.
 
+On macOS compare `dscacheutil -q host -a name app.example.test` with scoped resolvers in `scutil --dns` and the affected application's behavior. A direct `dig` query may miss VPN-specific resolver selection.
+
 ## Keep name and address separate
 
 Use a harmless known resource. Preserve the URL hostname while pinning an address to separate DNS/address selection from TLS and virtual hosting:

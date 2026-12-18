@@ -5,6 +5,8 @@ description: "Turn business goals into operating plans, staffing and capacity de
 
 # Business management and operations
 
+Use the team’s existing tools. If formats differ, provide a plain Markdown action table or UTF-8 CSV with explicit dates, time zone and units. Check that the recipient can read it.
+
 Start with a measurable outcome, baseline, due date, accountable role, budget, available hours and constraints. When data is missing, give a provisional plan with labeled assumptions and a specific measurement to replace each one.
 
 ## Build a plan people can run

@@ -40,9 +40,9 @@ Use `count=N` for ping and `once` where supported. `monitor-traffic INTERFACE on
 
 ## API helper
 
-```powershell
+```text
 node "<skill_dir>/scripts/ros-api.js" --host=ROUTER_IP --user=USER --tls --json '/system resource print'
-node "<skill_dir>/scripts/ros-api.js" --host=ROUTER_IP --user=USER --dry-run '@C:/path/to/work/commands.json'
+node "<skill_dir>/scripts/ros-api.js" --host=ROUTER_IP --user=USER --dry-run '@work/commands.json'
 ```
 
 Set `MIKROTIK_PASS` securely in the invoking process; the helper assumes no host/user/password defaults. TLS uses normal certificate verification; private CA: `--ca=PATH`, optional expected DNS name: `--servername=NAME`. Plaintext API needs `--allow-insecure` and task authorization for that transport. A dry run validates/translates without connecting.

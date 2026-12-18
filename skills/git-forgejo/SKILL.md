@@ -5,6 +5,8 @@ description: "Manage Git history, branches, conflicts, pull requests, releases a
 
 # Git and Forgejo
 
+Use Git on Windows, Linux or macOS. Inspect repository attributes, line endings, filename case and executable modes before staging. Check which SSH client, agent and known-hosts store the actual Git process uses.
+
 Start from the requested outcome. Identify which remote accepts writes, which branch receives them, the review policy and which destinations are mirrors. Read repository instructions. Keep credentials out of displayed URLs and logs.
 
 ## Inspect without disturbing work

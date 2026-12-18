@@ -13,4 +13,4 @@ If an installed `linux` skill covers the target, prefer that procedure for host-
 4. Apply the smallest authorized change. Require concrete authorization for service restart/outage, deletion, restore, upgrades, credential changes and network/firewall changes. Validate configuration before reload where the software supports it.
 5. Verify the actual service and original operation, not just a successful command exit. Inspect uncertain state before retrying and document what remains unresolved.
 
-Apply `safe-mode` if available. Use the [expert-team contract](references/expert-team.md) with a Linux systems specialist and independent access/recovery reviewer.
+Apply `safe-mode`. Use the [expert-team contract](references/expert-team.md) with a Linux systems specialist and independent access/recovery reviewer.

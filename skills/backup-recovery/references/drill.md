@@ -1,0 +1,8 @@
+# Restore drill and cutover
+
+- **Before** — List source IDs, UTC cutoffs, required keys by reference, target identity, compatibility and isolation. Define a known record before the cutoff, a later record to exclude and a representative application read. Use sanitized fixtures where possible.
+- **Restore** — Start the timer at the agreed outage or drill boundary. Provision an isolated destination, restore in dependency order and replay only through the approved point using the engine's documented semantics. Record duration and errors per stage. Stop on missing log segments, key failures, wrong target or unexpected production connectivity.
+- **Data proof** — Compare counts by tenant and period, latest business timestamps, relationships, sample hashes and application-level totals. Check referenced files can be opened. An empty table can be structurally valid. Confirm negative cases and check time zones before interpreting any gap.
+- **Service proof** — Verify authentication through a test identity, read a known item and perform a reversible test transaction only in the isolated environment. Check queues and outbox for duplicates. Keep outbound delivery disabled.
+- **Cutover** — Establish a single writer, capture final changes and reconcile unique external events. Validate both the service path and background processing. Once new writes arrive, rolling traffic back can lose data. Reassess divergence and the recovery plan before switching back.
+- **Record** — Note restored point, data loss window, elapsed time, failures, evidence, approval boundary and cleanup ownership. A drill without live cutover gives a measured drill duration and an estimate for the remaining work.

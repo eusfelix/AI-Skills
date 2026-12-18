@@ -1,9 +1,21 @@
 ---
 name: deep-research
-description: Research complex or time-sensitive questions, verify factual claims against primary sources, compare conflicting evidence, and deliver auditable citations. Use for explicit research and source-backed investigation; skip simple explanations or rewriting.
+description: "Verify complex or time-sensitive claims with primary sources, reconcile conflicts and produce a cited answer. Skip rewriting supplied text."
 ---
 
 # Deep research
+
+## Evidence that changes the answer
+
+Use one row per disputed claim in working notes. Capture the claim, population or version, date in force, primary URL and section, supporting fact and strongest contrary evidence. Label a search snippet as a lead until the underlying material can be read.
+
+- For conflicting numbers, normalize unit, denominator, sample, period and revisions. Two articles repeating one release count as one source.
+- For product behavior, match the installed version to its release notes, implementation or a reproducible observation. Separate a feature request, a merged change, a release and the configuration actually in use.
+- For a negative finding, state what was searched and what remains inaccessible. Stop once the decisive claims have direct support or a specific gap prevents stronger conclusions.
+
+Example. Documentation says a cache refreshes when a version changes. That establishes invalidation behavior. Claiming a periodic interval also requires evidence of a timer or repeated requests while the process stays running. Cite the two claims separately.
+
+## Workflow details
 
 ## Workflow
 

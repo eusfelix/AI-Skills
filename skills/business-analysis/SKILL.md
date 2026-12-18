@@ -1,9 +1,26 @@
 ---
 name: business-analysis
-description: Compare business options, analyze supplied metrics, requirements, project economics or operational trade-offs, and prepare evidence-based decision support. Use for decisions with criteria and assumptions; skip routine extraction or arithmetic.
+description: "Compare offers, costs, unit economics and operational metrics. Use for quantitative decisions, sensitivity analysis and break-even calculations."
 ---
 
 # Business analysis
+
+## Turn the question into a checkable decision
+
+Build a small input table with value, unit, period, population, source and uncertainty. Compare on the same currency, tax basis and service level. Mark a missing denominator as unknown. Reconstruct the baseline before forecasting an alternative.
+
+| Question | Calculation | Cross-check |
+| --- | --- | --- |
+| Which offer costs less? | Setup + recurring × periods + usage + exit costs | Solve where total cost lines cross and test either side |
+| Is the service viable? | Contribution = unit price less variable cost. Round fixed cost / positive contribution up to whole customers | Compare against demand and deliverable capacity |
+| Did conversion improve? | Successful eligible events / eligible opportunities | Compare matched cohorts, report percentage points and relative change separately |
+| What changed in revenue? | Sum price × quantity per segment in both periods | Reconcile segment differences to the total and inspect shifts in mix |
+
+Use the [offline break-even calculator](scripts/break_even.py) for a single offer with constant monthly assumptions. Run with Python 3, for example `python scripts/break_even.py --price 120 --variable 70 --fixed 600 --capacity 10` from this skill directory. It reports 12 customers needed and a loss of 100 at full capacity. Test the most uncertain input again at a credible adverse value. Show what reverses the decision.
+
+When capacity is the bottleneck, calculate the minimum viable unit price as variable cost + fixed cost / positive capacity. Round **up** to the allowed price increment and multiply back. With 36 plans, 69 variable cost each and 800 fixed, a price of 91.22 misses by 0.08. At 91.23 the surplus is 0.28. This only covers modeled costs at full capacity. Test lower utilization before recommending a price.
+
+## Decision brief
 
 1. Define the decision, decision owner, objective, time horizon and constraints. Identify stakeholders and explicit success criteria. Confirm units, currency, dates and data scope before calculating.
 2. Separate observed inputs from assumptions. Check missing denominators, outliers, overlap, one-time versus recurring costs, and whether values are comparable. Use a reasonable provisional assumption when reversible; state it.

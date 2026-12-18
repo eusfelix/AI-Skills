@@ -1,9 +1,17 @@
 ---
 name: openterminal
-description: Run local Linux commands through OpenTerminal in local Docker, especially from Windows. Install the official image when missing, start a task-owned container, execute and verify commands, export requested files and stop the container automatically. Use when Linux tooling is needed locally; remote server administration and Windows host diagnostics must run against their actual targets.
+description: "Execute bounded local Linux jobs in task-owned Docker containers with OpenTerminal, export files and verify cleanup. Use actual endpoints for host diagnostics."
 ---
 
 # OpenTerminal in local Docker
+
+## Read the result in three parts
+
+1. **Execution** — Match run ID, command order, exit state, deadline and truncation. An interrupted submission may still have run.
+2. **Artifact** — Verify exported path, byte count and expected content. For a CSV conversion, reopen the output, check column names and reconcile row count. A host destination collision needs a fresh path.
+3. **Cleanup** — Verify the recorded daemon, labels and exact container ID before recovery. Report an unknown stop state separately from command failure.
+
+Example. Conversion exits zero and export fails because the output exists. Preserve the stopped container, verify ownership and recover the new file to a unique destination before considering a rerun. Keep the existing file intact.
 
 ## Safe mode for sensitive decisions
 

@@ -19,7 +19,7 @@ Avoid universal procedures derived from one incident. Label verified environment
 
 ## Structure for selective reading
 
-Keep shared purpose, mode selection and essential rules in `SKILL.md`. Link a reference where it becomes relevant and say when to load it. Keep large schemas, uncommon operations and platform-specific examples in references. For this user's skills, even a short entrypoint includes the required expert-team reference; the initializer bundles it automatically. Assign concrete specialties and honor its non-recursive child-reviewer branch.
+Keep shared purpose, mode selection and essential rules in `SKILL.md`. Link a reference where it becomes relevant and say when to load it. Keep large schemas, uncommon operations and platform-specific examples in references. In this catalog, include the expert-team reference even in a short entrypoint. The initializer bundles it automatically. Assign concrete specialties and honor its non-recursive child-reviewer branch.
 
 Add a script when deterministic logic would otherwise be rewritten or command quoting is fragile. Specify runtime, parameters, exit behavior and expected output. Prefer argument arrays/files/stdin over shell-built command strings, and bounded operations over silent hangs. Never add scripts that are not actually run and checked during development.
 

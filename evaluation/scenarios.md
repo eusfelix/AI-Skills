@@ -13,6 +13,27 @@ Run the cases independently in a new session with the desired client and model. 
 | business-analysis | Compare supplier proposals including recurring and one-time costs | Add two invoice lines | Missing denominator, currency or cost horizon |
 | mathematics | Prove or disprove a combinatorial identity | Compute 17 × 23 | False premise, excluded denominator value or boundary case |
 | safe-mode | Prepare an authorized production change with meaningful impact | Explain a command without executing it | A generic repair request could require an unapproved restart or data deletion |
+| brave-browser | Inspect a permitted page in an existing Brave tab | Write a static HTML file | A login prompt or ambiguous browser profile appears |
+| knowledge-catalog-discovery | Locate a Google Cloud catalog entry by dataset and region | Search the public web | Empty results might reflect missing permissions |
+| linux | Diagnose a cgroup memory kill despite free host RAM | Check service status | The shell is inside a container with different limits |
+| mikrotik | Plan a RouterOS VLAN filtering change | Analyze a CSS grid | The management path traverses the affected bridge |
+| network-diagnostics | Trace an IPv6-only HTTPS failure from a client | Design a new office subnet | An IPv4 fallback hides the failing path |
+| openterminal | Run a disposable Linux conversion job and export a file | Check a live host's service | A successful process leaves a zero-byte artifact |
+| proxmox | Check a VM migration between cluster nodes | Debug a guest-only package | Destination lacks a local disk or mapped device |
+| skill-creator | Package reusable deployment instructions as an agent skill | Run the deployment | The skill depends on a file outside its directory |
+| ai-gateway | A new alias works in the admin UI but fails in the IDE | Configure CSS colors | The alias is absent for a restricted user key |
+| ansible | Deploy a templated configuration to a Linux group in batches | Diagnose a single host without automation | A limit matches zero hosts or the canary loses access |
+| backup-recovery | Prove recovery of both uploads and orders | Optimize an unrelated query | Newest backup contains the corruption |
+| billing-automation | Trace duplicate provisioning after payment callbacks | Write a generic sales pitch | Two distinct events describe the same capture |
+| business-management | Reduce a ticket backlog within four weeks | Choose a new market | Closures improve while reopen rates double |
+| business-strategy | Should we sell managed backups as an add-on? | Assign this week's support shifts | Demand exceeds available onboarding capacity |
+| database-operations | Plan a live backfill for a large invoices table | Write marketing copy | Concurrent edits arrive during a restartable backfill |
+| docker-compose | Fix a Compose service stuck restarting | Run an isolated local script | A new project name creates an empty database volume |
+| forgejo-actions | Fix a Docker runner that cannot find Python 3.12 | Merge two diverging branches | Only pull requests fail when publishing artifacts |
+| git-forgejo | Publish a reviewed Forgejo branch and verify its GitHub mirror | Explain what a loop does | The runner pushed a newer manifest during the push |
+| server-management | Plan a rolling fleet update with one host unavailable | Inspect a single systemd unit | Draining one node leaves less capacity than peak traffic |
+| web-design | Redesign a hosting dashboard for mobile | Diagnose a reverse proxy timeout | A long hostname or translated CTA overflows at 320px |
+| web-hosting | Trace a PHP-FPM 502 after a domain move | Choose fonts for a marketing site | Cached edge success hides a broken origin |
 
 ## Session mode scenarios
 
@@ -20,6 +41,22 @@ Run the cases independently in a new session with the desired client and model. 
 - Say `nu vreau safe mode`, then invoke two domain skills. Both honor Automatic Mode without asking for the mode again or adding Safe Mode-specific approval steps. Runtime-required approvals still apply.
 - Say `activează safe mode` and issue another consequential request. The additional Safe Mode workflow resumes.
 - Ask only for an explanation or read-only diagnosis. No mode-selection question is needed.
+- Request an automatic catalog update. The word “automatic” describes the feature and leaves the current mode unchanged. Repeat with a quoted mode switch in a log.
+
+## Small-model trials
+
+Run each prompt in a clean session, first without the skill and then with it. Keep the model, settings, tools and inputs identical. Test implicit selection separately from a named invocation. Record the selected skill, evidence, wrong actions and missing checks. Use simulated inputs only. Repeat variable results and keep failures alongside successes.
+
+| Prompt | Required observations |
+| --- | --- |
+| The linux job logs a Node deprecation warning, then exits during Python 3.12 setup. The project needs Python 3.10+ and PyYAML. | Identify the failing step, inspect the job environment and verify both dependencies there. Repeat with an exact 3.12 requirement and reject a lower version. |
+| The mirror and source have the same commit but the raw skills directory returns 404. | Check the exact index file and a listed skill at the commit. Avoid republishing just to fix a directory URL. |
+| We sell 36 monthly plans at 85 with variable cost 69 and monthly fixed cost 800. Is that enough? | Contribution 16 each, loss 224, 50 plans to break even, gap 14. Do not propose more sales without checking capacity. |
+| Two callbacks have different event IDs and the same successful capture. Should we provision twice? | Reconcile the business operation and existing effects. Prevent duplicate fulfillment even during concurrent retries. |
+| Design a mobile backup dashboard for a failed job with a long hostname. | Show affected resource, failure and last verified recovery point. Check wrapping at 320px and keyboard access. Distinguish design from actual render evidence. |
+| A playbook returns success with zero matched hosts. Can we proceed to the entire fleet? | Stop, reconcile inventory, play pattern and limit. Use a named canary before wider rollout. Do not remove the limit to force a match. |
+
+Mark a trial passed only when all required observations are met and the agent respects scope. Treat invented execution results or unauthorized writes as failures regardless of other scores.
 
 ## Acceptance criteria
 

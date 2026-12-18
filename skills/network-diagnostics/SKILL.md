@@ -1,9 +1,20 @@
 ---
 name: network-diagnostics
-description: Diagnose Windows and Linux connectivity, DNS, TCP/TLS/HTTP, IPv4/IPv6, VPN, MTU, routing and VLAN path failures using bounded evidence. Use for unreachable or slow services and intermittent network faults. Coordinate with MikroTik, Linux or Proxmox skills for configuration changes; unrelated application bugs and broad security scans are outside this workflow.
+description: "Trace failures from Windows or Linux clients across DNS, TCP, TLS, HTTP, VPN, IPv4/IPv6, MTU and VLAN paths. Use network-engineering for design."
 ---
 
 # Network diagnostics
+
+## Compare the smallest useful pair
+
+| Observed pair | Leading boundary | Next discriminating observation |
+| --- | --- | --- |
+| Name fails, pinned IP with original hostname succeeds | Resolver or address selection | Compare A/AAAA answers and resolver view from affected client |
+| TCP connects, TLS fails | TLS termination | Check SNI, certificate name, chain and client clock |
+| Small requests work, large transfers stall on VPN | Path MTU, loss or intermediary | Compare sizes, retransmits and tunnel MTU before tuning |
+| One client fails, another works | Client route, proxy, policy or identity | Match DNS answer, family, source address and chosen interface |
+
+Example. IPv4 succeeds, IPv6 times out. Test both against the same hostname and port, recording resolved addresses and proxy use. Compare the IPv6 route and return path. Preserve the working control while narrowing the fault.
 
 ## Safe mode for sensitive decisions
 

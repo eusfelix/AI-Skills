@@ -1,9 +1,25 @@
 ---
 name: mathematics
-description: Solve substantive mathematics, proofs, symbolic derivations, probability, statistics and numerical problems with explicit assumptions and independent checks. Use for complex reasoning, suspicious results or requested derivation; skip straightforward arithmetic unless verification is needed.
+description: "Solve proofs, equations, optimization, probability and statistics with domain checks, justified steps and independent verification."
 ---
 
 # Mathematics
+
+## Choose the proof or calculation
+
+| Task | Start with | Typical invalid shortcut |
+| --- | --- | --- |
+| Equation or inequality | Restrictions on denominators, roots, signs and endpoints | Dividing by a possible zero, squaring without checking candidates |
+| Universal statement | Small and extreme instances, then an argument covering the full domain | Inferring a proof from samples |
+| Probability | Explicit sample space, conditioning event, dependence and replacement | Reversing conditional probabilities |
+| Optimization | Feasible set, boundaries, stationary points, integer constraints | Reporting a local optimum as global |
+| Statistics | Sampling unit, missingness, uncertainty and comparison design | Treating repeated measurements as independent subjects |
+
+Example. Solve √(x+2) = x. The right side must be nonnegative. Squaring gives candidates 2 and −1. Substitution accepts only 2. State the excluded branch so the answer is reproducible.
+
+For numerical work keep extra precision until the end. Substitute back, test a different scale or compute a residual. An unstable result needs a sensitivity bound or a narrower claim.
+
+## Solution checks
 
 1. Translate the problem into precise variables, domain, assumptions and target. Clarify ambiguous definitions only if they change the solution. Check for impossible or missing constraints.
 2. Choose a method appropriate to the structure: algebra, combinatorics, case analysis, induction, contradiction, optimization, or numerical computation. Preserve exact values when possible and document approximation assumptions.

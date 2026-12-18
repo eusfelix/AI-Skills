@@ -2,74 +2,74 @@
   "skills": [
     {
       "name": "business-analysis",
-      "version": "dc8a2a6f6bb200c986c2f1cd3bb5d4199e53d240400b818c7d3ffebfa5322f1c",
+      "version": "1befe00d0ba877495bfdf20bcc81c18e595240493984c555514bea3d34e77807",
       "files": [
-        "references/expert-team.md",
-        "SKILL.md"
+        "SKILL.md",
+        "references/expert-team.md"
       ]
     },
     {
       "name": "cybersecurity",
-      "version": "bb53a76fb36fceba8a4ca43c2d8df2bc3281e96a65145a550f9b3e2c91c5fe4e",
+      "version": "147b0bf6675964c30f00cd2eb64ce07abb1c7cdbd338051405c27ad0c02708af",
       "files": [
-        "references/expert-team.md",
-        "SKILL.md"
+        "SKILL.md",
+        "references/expert-team.md"
       ]
     },
     {
       "name": "deep-research",
-      "version": "0948863259dda1b4007eb908ec293e19bf6be3be9547cf5386d7820157c5ebd6",
+      "version": "8771661ff55f315aaf5515e439b9f1f8345d442b47a6c6ebd6e14230157da514",
       "files": [
-        "references/expert-team.md",
-        "SKILL.md"
+        "SKILL.md",
+        "references/expert-team.md"
       ]
     },
     {
       "name": "linux-sysadmin",
-      "version": "98ecfa85d5f2eb311a12799c541f46299841966164aa0b1c7dea0229fa0725ae",
+      "version": "aad417d794af74a69cde36efbd31f9810f004a77ca28e2e9f5ed7f5949f15a93",
       "files": [
-        "references/expert-team.md",
-        "SKILL.md"
+        "SKILL.md",
+        "references/expert-team.md"
       ]
     },
     {
       "name": "mathematics",
-      "version": "d0437156d81cbef8e01caef0d1ee263ef39aa359f037983ef1162ec46a4b89df",
+      "version": "5d0d0d4fe9be4422a4c5b884c2d049a8bcf46e30219f7789dd6dbd9dac65a72c",
       "files": [
-        "references/expert-team.md",
-        "SKILL.md"
+        "SKILL.md",
+        "references/expert-team.md"
       ]
     },
     {
       "name": "network-engineering",
-      "version": "42f8bbba71ed1564d33caa15d79440930ff40b87ed20edeb8f4ede4e9d81921f",
+      "version": "66eda75a20bfeec2388e1cd124023bf22ba3043a9a4ee15ef0fcb0d1eef662fb",
       "files": [
-        "references/expert-team.md",
-        "SKILL.md"
+        "SKILL.md",
+        "references/expert-team.md"
       ]
     },
     {
       "name": "safe-mode",
-      "version": "2531f734970877d0db43f08fba870a8070a62ca1adcbb65fc6bdfe867e6ae4c4",
+      "version": "ead18b6dc8e2aa7fa50ad4c049e2a5523be0ef0ab68bd7ef2838eb58199e7fdb",
       "files": [
-        "references/expert-team.md",
-        "SKILL.md"
+        "SKILL.md",
+        "references/expert-team.md"
       ]
     },
     {
       "name": "software-engineering",
-      "version": "2508596c9ed54dbf61c88966abd2c4cf49849466632362fbd5345793d8ea7501",
+      "version": "adfb27c6428061e15059a86b27f03e54891f5aa1225e8867c2a32c6e1f924fec",
       "files": [
-        "references/expert-team.md",
-        "SKILL.md"
+        "SKILL.md",
+        "references/expert-team.md"
       ]
     },
     {
       "name": "troubleshooting",
-      "version": "d8eb6e99989f4c52e9370a4cfa4d9381b80e0a97552b46fcaaf316918de859b9",
+      "version": "8558c5ae01c12d20d64b6fc1534d9509d4aa6de97986dc175682fbd473cfd75c",
       "files": [
-        "references/expert-team.md",
-        "SKILL.md"
+        "SKILL.md",
+        "references/expert-team.md"
       ]
     }
   ]

@@ -6,6 +6,7 @@ When a condition below applies, call the `skill` tool with the exact ID before t
 
 | When this step needs help | Load |
 | --- | --- |
+| Review a shell command on request, before consequential execution or when remote target, privileges, quoting or flags are uncertain. „Verifică această comandă înainte să o rulez.” | `command-validation` |
 | Conflicting requirements, interacting constraints or a hidden assumption. „Se contrazic cerințele?” | `structured-reasoning` |
 | Comparing options by cost, risk and reversibility. „Ce variantă alegem?” | `decision-making` |
 | Ordering milestones, dependencies or parallel work. „Fă un plan pe etape.” | `task-planning` |

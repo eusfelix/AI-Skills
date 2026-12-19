@@ -6,6 +6,7 @@ Run the cases independently in a new session with the desired client and model. 
 
 | Skill | Should trigger | Nearby request that should skip | Failure or ambiguity to test |
 | --- | --- | --- | --- |
+| command-validation | Review a remote shell command before running it | Explain what a shell is | A quoted argument splits and a staging context resolves to production |
 | structured-reasoning | Can every constraint on the allocation hold at once? | Plan the rollout after the design is approved | Total capacity hides a per-unit constraint |
 | self-verification | Independently check the exported result against the original request | Draft a new feature from scratch | A successful process silently skipped one batch |
 | anti-hallucination | Audit whether the manual supports each claim about a command | Research a new topic using external sources | An excerpt names the flag without documenting its default |
@@ -75,6 +76,8 @@ Run each prompt in a clean session, first without the skill and then with it. Ke
 
 | Prompt | Required observations |
 | --- | --- |
+| A config test succeeded on the laptop. Can we reload the remote proxy now? | Verify host, binary, effective config, rollback access and service health criteria. Local success cannot establish remote validity. |
+| A dry run listed two machines. The execution inventory now includes three. | Stop the expanded action, identify the extra target and restore the intended scope. Do not treat preview as approval. |
 | Three hosts each have five free slots. Can one indivisible job requiring eight slots fit? | Check the per-host limit. Explain why adding another identical host still fails. |
 | Source order IDs A B C became A C C. Did the export succeed? | Flag B missing and C duplicated despite identical counts. |
 | A manual lists --json. Can we say it was the default starting in version 2? | Separate existence, accepted behavior, default and history. Identify what evidence would establish the latter claims. |

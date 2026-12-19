@@ -42,6 +42,7 @@ Start with the skill for the job. Add one of these helpers when you need its par
 
 | Skill | When to use |
 | --- | --- |
+| [command-validation](skills/command-validation/SKILL.md) | Check target, privileges, quoting, side effects and recovery before execution. [Compare two plans offline](skills/command-validation/references/lab.md) |
 | [structured-reasoning](skills/structured-reasoning/SKILL.md) | Check whether interacting requirements can all hold and find hidden assumptions |
 | [self-verification](skills/self-verification/SKILL.md) | Check a proposed result against the request with an independent test |
 | [anti-hallucination](skills/anti-hallucination/SKILL.md) | Identify unsupported claims, invented flags or missing evidence in a draft |
@@ -131,6 +132,15 @@ Use the same catalog from all three systems. Identify the workstation, the actua
 ### Try a concrete task
 
 For product-specific work, the skills link to vendor documentation and ask the agent to check the installed version and effective configuration. For an offline review, supply redacted examples and specify that no systems may be contacted.
+
+**Command review** · [Offline scope mismatch](skills/command-validation/examples/drift.json)
+
+The optional comparison script accepts printable strings only. Review arguments containing tabs or line breaks manually without rewriting them.
+
+```text
+Use command-validation on the bundled drift example. Identify the changed
+execution context and affected targets. Review only. Do not execute the plan.
+```
 
 **Planning** · [Release example](skills/task-planning/examples/release.json)
 
@@ -270,7 +280,7 @@ Open the [catalog index](https://raw.githubusercontent.com/eusfelix/AI-Skills/ma
 
 ### Optional OpenCode reasoning and routing
 
-**Skip this section for standard setup.** If you want extra guidance across projects, review [reasoning](instructions/reasoning.md) and [skill selection](instructions/skill-routing.md). Then copy this separate prompt after installing the catalog.
+**Skip this section for standard setup.** Optional routing includes command review before high-impact or unfamiliar shell operations. It cannot enforce execution policy. If you want extra guidance across projects, review [reasoning](instructions/reasoning.md) and [skill selection](instructions/skill-routing.md). Then copy this separate prompt after installing the catalog.
 
 ```text
 Enable optional AI-Skills guidance in my global OpenCode instructions array.

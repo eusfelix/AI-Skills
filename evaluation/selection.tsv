@@ -123,3 +123,9 @@ ro	business-analysis	Care dintre ofertele cu costuri lunare diferite are pragul 
 en	deep-research	Compare conflicting primary sources and provide a cited answer.
 ro	-	Ce înseamnă cuvântul „etapă”?
 en	-	Give me a rhyme for the word plan.
+en	performance-engineering	Compare p95 latency and throughput under matched load after a release.
+ro	performance-engineering	Serverul merge greu si timpul de raspuns a crescut la orele de varf.
+en	log-analysis	Reconstruct a timeline from request IDs across hosts in different time zones.
+ro	log-analysis	Analizeaza logurile din mai multe servicii si coreleaza erorile dupa ora.
+en	log-analysis+performance-engineering	Correlate logs by request IDs and compare p99 latency and throughput under load.
+ro	log-analysis+performance-engineering	Corelează erorile din loguri după oră și verifică de ce serverul merge greu la p95.

@@ -345,6 +345,23 @@
       ]
     },
     {
+      "id": "log-analysis",
+      "description": "Correlate logs across services, hosts and time zones. Parse stack traces, group errors, trace request IDs, reconstruct a timeline and identify missing events. „Analizează logurile și corelează erorile după oră.” For a postmortem after recovery use root-cause-analysis.",
+      "version": "9e22d5b658ea535ad4ef871570c4abedc1eff4d7296086b33c81c44db6be92b1",
+      "path": "skills/log-analysis/SKILL.md",
+      "files": [
+        "skills/log-analysis/SKILL.md",
+        "skills/log-analysis/examples/events.jsonl",
+        "skills/log-analysis/references/collection.md",
+        "skills/log-analysis/references/correlation.md",
+        "skills/log-analysis/references/expert-team.md",
+        "skills/log-analysis/scripts/timeline.py"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
       "id": "mail-server-management",
       "description": "Use when emails are missing, bouncing, delayed or landing in spam or junk. Trace Exim, Postfix and Dovecot delivery, SMTP queues, IMAP, LMTP, TLS, migrations, Rspamd, SpamAssassin, reputation, blacklists, SPF, DKIM and DMARC. „Nu pleacă mailurile” or „ajung în spam la Gmail”. Pair with cpanel-whm for panel settings. Skip email rewriting.",
       "version": "e67ad414763ff8a9896edad7cc3f48010c34335ee25908940b0460f6c9ff50bc",
@@ -441,6 +458,23 @@
         "skills/openterminal/references/jobs.md",
         "skills/openterminal/references/lifecycle.md",
         "skills/openterminal/scripts/terminal.py"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
+      "id": "performance-engineering",
+      "description": "Diagnose slow requests, high latency, CPU saturation, memory pressure, disk I/O, network bottlenecks and throughput regressions. Compare benchmarks, p95 and p99 under matched load. „Serverul merge greu și timpul de răspuns a crescut.” For long-term fleet sizing use server-management.",
+      "version": "35b22cfc7726e5c02e180604c93dd93d76e99247a3edcf94ea337dae419ccafe",
+      "path": "skills/performance-engineering/SKILL.md",
+      "files": [
+        "skills/performance-engineering/SKILL.md",
+        "skills/performance-engineering/examples/windows.csv",
+        "skills/performance-engineering/references/benchmark.md",
+        "skills/performance-engineering/references/expert-team.md",
+        "skills/performance-engineering/references/isolation.md",
+        "skills/performance-engineering/scripts/compare.py"
       ],
       "dependencies": [
         "safe-mode"

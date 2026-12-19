@@ -1,0 +1,9 @@
+window,seconds,budget_ms,status,elapsed_ms
+before,10,100,ok,70
+before,10,100,ok,80
+before,10,100,ok,90
+before,10,100,ok,100
+after,10,100,ok,30
+after,10,100,ok,40
+after,10,100,error,5
+after,10,100,timeout,1000

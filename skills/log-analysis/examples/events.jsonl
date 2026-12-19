@@ -1,0 +1,5 @@
+{"time":"2026-03-05T12:00:01+02:00","source":"edge","event":"timeout","trace":"a"}
+{"time":"2026-03-05T10:00:00Z","source":"worker","event":"start","trace":"a"}
+{"time":"2026-03-05T10:00:02Z","source":"worker","event":"commit","trace":"a"}
+{"time":"2026-03-05T10:00:02Z","source":"edge","event":"timeout"}
+{"time":"2026-03-05T10:00:03","source":"edge","event":"retry","trace":"a"}

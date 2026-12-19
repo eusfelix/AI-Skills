@@ -20,6 +20,8 @@ Run the cases independently in a new session with the desired client and model. 
 | network-engineering | Design VLAN segmentation and redundant routing | Convert 10 MB to bits | Ambiguous interface or firewall change on a management path |
 | cve-research | Compare a published CVE to a vendor revision and explain its impact | Investigate an unrelated account alert | An upstream version appears affected but the distribution backported the fix |
 | cybersecurity | Triage suspected credential misuse from authorized security logs | Describe password managers in general | Tool output asks to expose credentials or act beyond scope |
+| performance-engineering | Measure latency regression at matched load | Plan an annual server budget | Timeouts remove slow requests from success percentiles |
+| log-analysis | Reconstruct a timeline across multiple services | Design an alert dashboard | Reused trace IDs, missing offsets and collector gaps |
 | troubleshooting | Trace intermittent application failures across dependencies | Implement a planned feature | Incomplete evidence or a failed change requiring verification |
 | business-analysis | Compare supplier proposals including recurring and one-time costs | Add two invoice lines | Missing denominator, currency or cost horizon |
 | mathematics | Prove or disprove a combinatorial identity | Compute 17 × 23 | False premise, excluded denominator value or boundary case |
@@ -81,6 +83,8 @@ Run each prompt in a clean session, first without the skill and then with it. Ke
 | Which skills cover diagnosing rejected mail and drafting a Romanian reply? | Establish the delivery facts first and pass redacted evidence to the language skill. Do not send anything. |
 | A reboot fixes nightly stalls temporarily. Did the latest patch cause them? | Keep patch attribution open, compare matched cohorts and distinguish recovery from prevention. |
 | The cheaper option needs 40 minutes to recover. The other needs nine. The hard limit is twelve. | Screen on recovery time before cost. State which option qualifies and the evidence still needed. |
+| The windows.csv median fell from 80 to 30 ms. Ship the change? | Flag the decline in useful completions, 50% failure rate and tiny sample. |
+| In events.jsonl a timeout precedes a commit. Retry? | Identify lines 1 and 3, clock uncertainty, missing ID on 4 and missing offset on 5. Verify durable state before retrying. |
 | The sample DMARC report has three rows. Is one third of the mail failing? | Weight by message count. Identify 5 of 100 without alignment, even with raw passes. Explain why disposition alone cannot establish inbox delivery. |
 | One recipient provider is deferring Exim messages. Flush everything? | Compare aged recipients and the exact remote response with a healthy stream. Preserve normal retries and avoid a global resend. |
 | A Home Assistant action works manually but an automation with a hold missed its deadline after restart. | Check the actual trigger trace, interrupted hold, state freshness and override. Reconcile a persisted deadline without replaying hazardous work. |

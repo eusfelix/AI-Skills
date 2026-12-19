@@ -90,6 +90,8 @@ Start with the skill for the job. Add one of these helpers when you need its par
 | [mikrotik](skills/mikrotik/SKILL.md) | Diagnose RouterOS and verify access after changes |
 | [cve-research](skills/cve-research/SKILL.md) | Check published CVEs against vendor builds, explain impact and prioritize fixes using [official sources](skills/cve-research/references/sources.md) |
 | [cybersecurity](skills/cybersecurity/SKILL.md) | Triage suspected incidents and assess defensive controls |
+| [performance-engineering](skills/performance-engineering/SKILL.md) | Isolate CPU, memory, I/O and network bottlenecks and [compare latency and successful throughput](skills/performance-engineering/references/benchmark.md) |
+| [log-analysis](skills/log-analysis/SKILL.md) | Trace requests across hosts, reconcile time zones and [rebuild an offline timeline](skills/log-analysis/references/correlation.md) |
 | [troubleshooting](skills/troubleshooting/SKILL.md) | Isolate a failure when the responsible component is still unknown |
 
 ### Run a business

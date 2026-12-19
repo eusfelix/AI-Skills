@@ -133,3 +133,5 @@ en	command-validation	Check the target host and quoting of this remote shell com
 ro	command-validation	Verifica aceasta comanda inainte sa o rulez pe server.
 en	command-validation	Will these PowerShell flags and paths survive a remote shell?
 ro	command-validation	Verifică sintaxa și efectele înainte de a rula această comandă.
+en	in-app-browser	Use the built-in browser to inspect my open tab and take screenshots.
+ro	in-app-browser	Foloseste browserul intern, m-am autentificat deja.

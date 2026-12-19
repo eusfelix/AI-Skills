@@ -206,6 +206,16 @@
       ]
     },
     {
+      "name": "in-app-browser",
+      "version": "b4863c8f05c3582b6885611530a6b5254c861d4f01dd579d44d30917dfd759b1",
+      "files": [
+        "SKILL.md",
+        "references/LICENSE-opencode.txt",
+        "references/expert-team.md",
+        "references/opencode.md"
+      ]
+    },
+    {
       "name": "knowledge-catalog-discovery",
       "version": "5fd5ac9babf7b53bbe0ca3d6448193b5c118ed035f6a2cc5c10866e14300f0f3",
       "files": [

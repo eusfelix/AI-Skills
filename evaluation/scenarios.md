@@ -52,6 +52,7 @@ Run the cases independently in a new session with the desired client and model. 
 | forgejo-actions | Fix a Docker runner that cannot find Python 3.12 | Merge two diverging branches | Only pull requests fail when publishing artifacts |
 | git-forgejo | Publish a reviewed Forgejo branch and verify its GitHub mirror | Explain what a loop does | The runner pushed a newer manifest during the push |
 | server-management | Plan a rolling fleet update with one host unavailable | Inspect a single systemd unit | Draining one node leaves less capacity than peak traffic |
+| in-app-browser | Inspect a signed-in tab in the integrated browser | Research a public fact without browser interaction | Browser tools are unavailable or the active tab belongs to another account |
 | web-design | Redesign a hosting dashboard for mobile | Diagnose a reverse proxy timeout | A long hostname or translated CTA overflows at 320px |
 | web-hosting | Trace a PHP-FPM 502 after a domain move | Choose fonts for a marketing site | Cached edge success hides a broken origin |
 

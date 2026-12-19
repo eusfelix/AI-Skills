@@ -129,3 +129,7 @@ en	log-analysis	Reconstruct a timeline from request IDs across hosts in differen
 ro	log-analysis	Analizeaza logurile din mai multe servicii si coreleaza erorile dupa ora.
 en	log-analysis+performance-engineering	Correlate logs by request IDs and compare p99 latency and throughput under load.
 ro	log-analysis+performance-engineering	Corelează erorile din loguri după oră și verifică de ce serverul merge greu la p95.
+en	command-validation	Check the target host and quoting of this remote shell command before execution.
+ro	command-validation	Verifica aceasta comanda inainte sa o rulez pe server.
+en	command-validation	Will these PowerShell flags and paths survive a remote shell?
+ro	command-validation	Verifică sintaxa și efectele înainte de a rula această comandă.

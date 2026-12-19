@@ -113,6 +113,24 @@
       ]
     },
     {
+      "id": "command-validation",
+      "description": "Review a shell command before execution. Check target host, shell syntax, quoting, flags, paths, privileges, side effects, dry run and rollback for PowerShell, Bash, zsh or remote jobs. „Verifică această comandă înainte să o rulez.” Use safe-mode for authorization and self-verification for outcome checks.",
+      "version": "de5ef26adc4367c3fc810d3a431f40868997d830227a891cda6b11a15cf8cab0",
+      "path": "skills/command-validation/SKILL.md",
+      "files": [
+        "skills/command-validation/SKILL.md",
+        "skills/command-validation/examples/drift.json",
+        "skills/command-validation/references/expert-team.md",
+        "skills/command-validation/references/lab.md",
+        "skills/command-validation/references/operations.md",
+        "skills/command-validation/references/shells.md",
+        "skills/command-validation/scripts/compare_scope.py"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
       "id": "context-management",
       "description": "Summarize a long conversation into a compact handoff or resume interrupted work in a fresh session. Retain the current goal, decisions, constraints, verified results and pending actions. „Rezumă conversația pentru predare. Păstrează deciziile și restricțiile.” Skip ordinary text summaries.",
       "version": "d4492c88bd8463aedd630001c550830689b3d491c8d88b7398150cc18c350efb",

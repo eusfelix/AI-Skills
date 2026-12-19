@@ -1,0 +1,36 @@
+{
+  "expected": {
+    "host": "controller",
+    "shell": "PowerShell 7",
+    "identity": "operator",
+    "context": "staging",
+    "cwd": "C:\\Lab",
+    "executable": "C:\\Lab\\example.exe",
+    "version": "1.0",
+    "argv": [
+      "--label",
+      "demo site"
+    ],
+    "targets": [
+      "node-a"
+    ]
+  },
+  "observed": {
+    "host": "controller",
+    "shell": "PowerShell 7",
+    "identity": "operator",
+    "context": "production",
+    "cwd": "C:\\Lab",
+    "executable": "C:\\Lab\\example.exe",
+    "version": "1.0",
+    "argv": [
+      "--label",
+      "demo",
+      "site"
+    ],
+    "targets": [
+      "node-a",
+      "node-b"
+    ]
+  }
+}

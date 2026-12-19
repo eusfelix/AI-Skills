@@ -71,6 +71,19 @@
       ]
     },
     {
+      "name": "command-validation",
+      "version": "de5ef26adc4367c3fc810d3a431f40868997d830227a891cda6b11a15cf8cab0",
+      "files": [
+        "SKILL.md",
+        "examples/drift.json",
+        "references/expert-team.md",
+        "references/lab.md",
+        "references/operations.md",
+        "references/shells.md",
+        "scripts/compare_scope.py"
+      ]
+    },
+    {
       "name": "context-management",
       "version": "d4492c88bd8463aedd630001c550830689b3d491c8d88b7398150cc18c350efb",
       "files": [

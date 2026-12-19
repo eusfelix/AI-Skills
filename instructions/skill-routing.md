@@ -1,11 +1,12 @@
 # Load skills by intent
 
-Match the requested outcome to available skill descriptions. Honor explicit requests. Load the domain specialist when applicable. Skip extra helpers for routine work.
+Match the requested outcome to available skill descriptions. Honor explicit requests. For in-app browsing prefer OpenCode’s native browser skill when available. Load the domain specialist when applicable. Skip extra helpers for routine work.
 
-When a condition below applies, call the `skill` tool with the exact ID before that step, even if the user did not name it. Pick one helper at a time. Reuse loaded instructions. Never load all helpers by default.
+For matching tasks call the `skill` tool by exact ID without waiting for explicit requests. Load one helper at a time and reuse it.
 
 | When this step needs help | Load |
 | --- | --- |
+| Built-in browser interaction, open tab, forms or screenshots when the native browser skill is absent. „Folosește browserul intern.” | `in-app-browser` |
 | Review a shell command on request, before consequential execution or when remote target, privileges, quoting or flags are uncertain. „Verifică această comandă înainte să o rulez.” | `command-validation` |
 | Conflicting requirements, interacting constraints or a hidden assumption. „Se contrazic cerințele?” | `structured-reasoning` |
 | Comparing options by cost, risk and reversibility. „Ce variantă alegem?” | `decision-making` |

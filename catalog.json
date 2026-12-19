@@ -313,6 +313,21 @@
       ]
     },
     {
+      "id": "in-app-browser",
+      "description": "Use the built-in browser to inspect an open tab, navigate a page, click controls, fill forms or take screenshots. „Folosește browserul intern, m-am autentificat deja în tab.” Prefer the native OpenCode browser skill when available. Skip ordinary web research and external browser automation.",
+      "version": "b4863c8f05c3582b6885611530a6b5254c861d4f01dd579d44d30917dfd759b1",
+      "path": "skills/in-app-browser/SKILL.md",
+      "files": [
+        "skills/in-app-browser/SKILL.md",
+        "skills/in-app-browser/references/LICENSE-opencode.txt",
+        "skills/in-app-browser/references/expert-team.md",
+        "skills/in-app-browser/references/opencode.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
       "id": "knowledge-catalog-discovery",
       "description": "Find the owner, schema, aspects and relationships of a dataset or table in Google Cloud Dataplex using read-only metadata. „Cine deține tabelul din catalogul de date?” Check project and region when results are empty. Skip web research and agent skill catalogs.",
       "version": "5fd5ac9babf7b53bbe0ca3d6448193b5c118ed035f6a2cc5c10866e14300f0f3",

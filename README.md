@@ -56,6 +56,7 @@ Start with the skill for the job. Add one of these helpers when you need its par
 
 | Skill | When to use |
 | --- | --- |
+| [in-app-browser](skills/in-app-browser/SKILL.md) | Reuse an authenticated tab and verify page actions. Prefer OpenCode’s native browser skill. Includes [official instructions](skills/in-app-browser/references/opencode.md) under [MIT](skills/in-app-browser/references/LICENSE-opencode.txt) as a fallback. |
 | [web-design](skills/web-design/SKILL.md) | Build a responsive interface and test keyboard, mobile and error states |
 | [software-engineering](skills/software-engineering/SKILL.md) | Implement and verify repository changes without breaking existing contracts |
 | [git-forgejo](skills/git-forgejo/SKILL.md) | Resolve branch conflicts, review releases and verify push mirrors by commit |

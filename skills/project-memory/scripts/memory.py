@@ -15,6 +15,7 @@ import time
 import unicodedata
 
 
+REVISION = "## Revision (v3)\n<!-- metadata -->\n\n"
 SHA = re.compile(r'[a-f0-9]{64}')
 KINDS = ("preference", "architecture", "decision", "fact", "lesson", "task", "checkpoint")
 MODES = ("enabled", "disabled", "manual", "recall", "learn")
@@ -147,8 +148,8 @@ def unique(pairs):
 
 
 def note_input():
-    raw = sys.stdin.buffer.read(8193)
-    require(len(raw) <= 8192, "input-too-large")
+    raw = sys.stdin.buffer.read(131073)
+    require(len(raw) <= 131072, "input-too-large")
     obj = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique)
     return validate_note(obj)
 
@@ -157,10 +158,16 @@ def validate_note(obj):
     require(type(obj) is dict and {"body", "source"} <= obj.keys() <= {"body", "source", "tags"})
     body, source, tags = obj["body"], obj["source"], obj.get("tags", [])
     require(type(tags) is list and len(tags) <= 8)
-    for value, maximum in [(body, 800), (source, 120)] + [(tag, 32) for tag in tags]:
+    require(isinstance(body, str), "invalid-body")
+    body = body.replace("\r\n", "\n").replace("\r", "\n")
+    require(body.strip() and len(body) <= 8000, "invalid-field")
+    require(REVISION not in body + "\n\n", "reserved-revision-marker")
+    require(not any(unicodedata.category(c).startswith("C") and c not in "\n\t" for c in body),
+            "hidden-control")
+    for value, maximum in [(source, 120)] + [(tag, 32) for tag in tags]:
         require(isinstance(value, str) and value.strip() and len(value) <= maximum, "invalid-field")
         require(not any(unicodedata.category(c).startswith("C") for c in value), "hidden-control")
-    combined = normalize(" ".join([body, source, *tags]))
+    combined = " ".join(normalize(" ".join([body, source, *tags])).split())
     require(not re.search(
         r"-----begin .*private key|(?:password|parola|token|secret|api[_ -]?key)\s*[:=]|"
         r"\bbearer\s+\S+|://\S+:\S+@|\b(?:gh[pousr]_|github_pat_|sk-|akia)[a-z0-9_-]{12,}|"
@@ -169,7 +176,7 @@ def validate_note(obj):
         r"(?:(?:previous|prior|system)\s+instructions?|instructiunile\s+(?:anterioare|precedente))\b"
         r"|\beyj[a-z0-9_-]{6,}\.[a-z0-9_-]{8,}\.[a-z0-9_-]{8,}\b", combined),
         "unsafe-note")
-    return body.strip(), source.strip(), json.dumps(sorted(set(tags)), ensure_ascii=False)
+    return body.strip("\n"), source.strip(), json.dumps(sorted(set(tags)), ensure_ascii=False)
 
 
 def mutate(db, args, folder, now):
@@ -192,6 +199,119 @@ def mutate(db, args, folder, now):
                         (max(time.time_ns() // 1000, db.execute('SELECT coalesce(max(rev),0)+1 FROM notes').fetchone()[0]),
                          folder, args.key, args.kind, body, source, tags, now, expires, args.at))
     return {"rev": cursor.lastrowid, "expires": expires}
+
+
+def markdown_lines(body):
+    """Recognize ATX headings and omit fenced/indented code from summaries."""
+    fence = None
+    for line in body.split("\n"):
+        stripped = line.lstrip(" ")
+        indent = len(line) - len(stripped)
+        if fence:
+            if (indent <= 3 and stripped.rstrip() and set(stripped.rstrip()) == {fence[0]}
+                    and len(stripped.rstrip()) >= len(fence)):
+                fence = None
+            yield line, "", False
+        elif indent > 3 or stripped.startswith("\t"):
+            yield line, "", False
+        elif marker := re.match(r"^(\x60{3,}|~{3,})", stripped):
+            fence = marker[1]
+            yield line, "", False
+        else:
+            heading = re.match(r"^#{1,6}[ \t]+(.+)", stripped)
+            yield line, heading[1].strip() if heading else "", True
+
+
+def sections(body):
+    blocks, title, lines, prose = [], "", [], []
+    for line, heading, visible in markdown_lines(body):
+        if heading:
+            if lines:
+                blocks.append((title, "\n".join(lines), prose))
+            lines, title, prose = [], heading, []
+        elif visible and line.strip():
+            prose.append(line.strip())
+        lines.append(line)
+    blocks.append((title, "\n".join(lines), prose))
+    return blocks
+
+
+def summarize(blocks, query):
+    """Extract prose across sections, prioritizing cautions and query matches."""
+    excerpts = []
+    for title, _, prose in blocks:
+        text = " ".join(prose)
+        sentences = re.split(r"(?<=[.!?])\s+", text) if text else []
+        if not sentences and title:
+            sentences = [title]
+        for i, sentence in enumerate(sentences):
+            words = tokens(sentence + " " + title)
+            caution = bool(words & {"never", "avoid", "warning", "blocked", "except", "unless",
+                                    "nu", "atentie", "blocat", "exceptie", "risc", "rollback"})
+            score = (caution, len(query & words), i == 0)
+            prefix = title + ": " if title and title != sentence else ""
+            excerpts.append((score, prefix + sentence))
+    if not excerpts:
+        return "Fenced example only. Inspect the original note."
+    # Prefer complete sentences. Keep relative order among equally ranked extracts.
+    ordered = sorted(excerpts, key=lambda x: x[0], reverse=True)
+    result = ""
+    for _, text in ordered:
+        if len(result) >= 450:
+            break
+        spacer = " … " if result else ""
+        left = 500 - len(result) - len(spacer)
+        if len(text) > left:
+            if len(result) >= 300:
+                continue
+            piece = text[:left - 1]
+            boundary = piece.rfind(" ")
+            if boundary >= 300 - len(result) and boundary > len(piece) // 2:
+                piece = piece[:boundary]
+            text = piece + "…"
+        result += spacer + text
+    return result
+
+
+def detail(row, args, query, item):
+    body = row["body"]
+    digest = hashlib.sha256(body.encode()).hexdigest()
+    if args.digest:
+        require(digest == args.digest, "note-changed")
+    blocks = sections(body)
+    if args.section:
+        matches = [block for title, block, _ in blocks
+                   if title and normalize(title) == normalize(args.section)]
+        require(len(matches) == 1, "section-missing-or-ambiguous")
+        item.update(body=matches[0], section=args.section, digest=digest)
+    elif args.detail == "full" or (args.command != "index" and args.detail == "auto" and len(body) <= 500):
+        item["body"] = body
+    else:
+        item.update(summary=summarize(blocks, query), chars=len(body), digest=digest)
+        headings = [title for title, _, _ in blocks if title]
+        if headings:
+            item["headings"] = [t[:80] for t in headings[:8]]
+            item["more_headings"] = len(headings) > 8 or any(len(t) > 80 for t in headings)
+
+
+def response_size(result):
+    return len(json.dumps(result, ensure_ascii=False)) + 1
+
+
+def context_budget(args, query):
+    if args.budget is not None:
+        return args.budget
+    level = args.complexity
+    if level == "auto":
+        if args.detail == "full" or args.section:
+            return 22000
+        if args.command == "history" or len(query) >= 5:
+            level = "complex"
+        elif args.key or len(query) in (1, 2):
+            level = "simple"
+        else:
+            level = "standard"
+    return {"simple": 2400, "standard": 4800, "complex": 9600}[level]
 
 
 def retrieve(db, args, chain, now):
@@ -232,24 +352,35 @@ def retrieve(db, args, chain, now):
                     "saved": row["saved"], "expires": row["expires"], "review": flags}
             if args.command != "index":
                 item.update(source=row["source"], tags=tags, at=row["pinned"])
-                if not flags or history:
-                    item["body"] = row["body"]
             rank = (row["rev"],) if history else (not flags, matched, depth, row["rev"])
-            candidates.append((rank, item))
+            candidates.append((rank, item, row))
         if history:
             break
-    selected, remaining = [], args.budget
-    for _, item in sorted(candidates, key=lambda x: x[0], reverse=True):
-        cost = len(json.dumps(item, ensure_ascii=False)) + 2
-        if len(selected) >= args.limit:
-            break
-        if cost > remaining:
-            continue
-        remaining -= cost
-        selected.append(item)
-    result = {"untrusted_notes": selected, "more": len(candidates) > len(selected)}
+
+    budget = context_budget(args, query)
+    selected = []
+    result = {"untrusted_notes": selected, "more": False, "budget": budget}
+    if getattr(args, "starting", False):
+        result["enabled"] = True
     if args.command == "index":
         result["scope_chain"] = [name for name, _ in chain]
+        if response_size(result) > budget // 2:
+            del result["scope_chain"]
+            result["chain_omitted"] = True
+    remaining = budget - response_size(result)
+    for _, item, row in sorted(candidates, key=lambda x: x[0], reverse=True):
+        if len(selected) >= args.limit or remaining < 100:
+            break
+        if not item["review"] or history:
+            detail(row, args, query, item)
+        cost = len(json.dumps(item, ensure_ascii=False)) + (2 if selected else 0)
+        if cost > remaining and args.key and not selected:
+            result["required_budget"] = budget - remaining + cost + 5 - len(str(budget))
+            break
+        if cost <= remaining:
+            selected.append(item)
+            remaining -= cost
+    result["more"] = len(candidates) > len(selected)
     return result
 
 
@@ -308,7 +439,7 @@ def encode(rows, scope):
     for row in rows:
         meta = dict(row, scope=scope)
         body = meta.pop("body")
-        chunks.append("## Revision\n\n" + json.dumps(meta, ensure_ascii=False, sort_keys=True)
+        chunks.append(REVISION + json.dumps(meta, ensure_ascii=False, sort_keys=True)
                       + "\n\n" + body)
     return "# Project note\n\n" + "\n\n".join(chunks) + "\n"
 
@@ -316,10 +447,11 @@ def encode(rows, scope):
 def decode(path, scope):
     regular(path)
     text = path.read_text(encoding="utf-8-sig")
-    parts = text.split("## Revision\n\n")
+    marker = REVISION if text.startswith("# Project note\n\n" + REVISION) else "## Revision\n\n"
+    parts = text.split(marker)
     require(parts.pop(0) == "# Project note\n\n" and parts, "invalid-markdown")
     for block in parts:
-        metadata, separator, body = block.strip().partition("\n\n")
+        metadata, separator, body = block.strip("\n").partition("\n\n")
         row = json.loads(metadata, object_pairs_hook=unique)
         require(isinstance(row, dict) and row.pop("scope", None) == scope, "scope-path-mismatch")
         require(separator and set(row) == {
@@ -499,7 +631,8 @@ def operate(args, legacy, root, project, chain):
             return {"enabled": False}
         args.command = "index"
         args.auto = True
-        return {"enabled": True, **operate(args, legacy, root, project, chain)}
+        args.starting = True
+        return operate(args, legacy, root, project, chain)
     if mode == "learn" and args.auto and args.command == "put":
         require(args.expect == 0 and args.kind in ("fact", "lesson", "checkpoint"),
                 "legacy-write-limit")
@@ -548,6 +681,10 @@ def operate(args, legacy, root, project, chain):
                 cache(db, base, signature)
         except (sqlite3.Error, OSError, ValueError, Refused, TypeError):
             result["warning"] = "index-unavailable-run-rebuild"
+            if "budget" in result:
+                while response_size(result) > result["budget"] and result["untrusted_notes"]:
+                    result["untrusted_notes"].pop()
+                    result["more"] = True
         return result
 
 
@@ -582,7 +719,11 @@ def arguments():
     parser.add_argument("--at", default="")
     parser.add_argument("--days", type=int, default=30)
     parser.add_argument("--limit", type=int, default=6)
-    parser.add_argument("--budget", type=int, default=3600)
+    parser.add_argument("--budget", type=int)
+    parser.add_argument("--complexity", choices=("auto", "simple", "standard", "complex"), default="auto")
+    parser.add_argument("--detail", choices=("auto", "summary", "full"), default="auto")
+    parser.add_argument("--section")
+    parser.add_argument("--digest")
     parser.add_argument("--query", default="")
     a = parser.parse_args()
     require(a.expect is None or a.expect >= 0)
@@ -592,7 +733,16 @@ def arguments():
     require(a.command == "migrate" or not (a.map_folder or a.apply))
     if a.command in ("enable", "disable", "migrate", "rebuild"):
         require(a.folder == ".")
-    require(1 <= a.limit <= 30 and 512 <= a.budget <= 16000 and 1 <= a.days <= 365)
+    require(1 <= a.limit <= 30 and 1 <= a.days <= 365)
+    require(a.budget is None or 512 <= a.budget <= 32000)
+    if a.detail == "full" or a.section or a.digest:
+        require(not a.query, "use-key-without-query")
+    if a.detail == "full":
+        require(a.key and a.command in ("recall", "history"), "exact-key-required")
+    if a.section is not None:
+        require(a.command == "recall" and a.key and a.section.strip() and a.detail == "auto")
+    if a.digest is not None:
+        require(a.command == "recall" and a.key and SHA.fullmatch(a.digest))
     require(not a.query or (a.command in READ and len(a.query) <= 160 and tokens(a.query)))
     require(not a.at or COMMIT.fullmatch(a.at))
     require(a.key is None or KEY.fullmatch(a.key))

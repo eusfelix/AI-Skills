@@ -141,6 +141,8 @@ Use the same catalog from all three systems. Identify the workstation, the actua
 
 Memory is **off until requested**. The helper uses Python 3.10+ with SQLite. Each project has a private Markdown folder outside Git. There is no global memory. Notes and history live under `~/.ai-skills-memory/<project-id>/vault/`. A decision in `services/payments` can be edited in `folders/services/payments/note-test.engine.md` there. SQLite is a regenerable index. The helper creates no files in the project. Use a private, local, unsynchronized home directory. Read [privacy and retention](skills/project-memory/references/privacy.md) before enabling it. Notes are local plaintext. Anything recalled can enter the selected model's context.
 
+Notes support **8,000 characters** of structured Markdown. The helper builds local summaries on demand and can retrieve one section or the full note. [Progressive reading and adaptive budgets](skills/project-memory/references/progressive.md) keep routine lookups small. No additional model call is required for summaries.
+
 **One-time activation per project** with the [optional routing instructions](#optional-opencode-reasoning-and-routing) and the project-memory skill available. Say:
 
 ```text

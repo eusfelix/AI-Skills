@@ -409,13 +409,14 @@
     },
     {
       "name": "project-memory",
-      "version": "4e2acd89c692929af57f765bbb984e148b491e3c488e712d75797c083623aa27",
+      "version": "9474fc9a79503a06b17673aa4b9e4b81e3bf0524bb1f114a4a876ac64bdbeeaa",
       "files": [
         "SKILL.md",
         "references/commands.md",
         "references/expert-team.md",
         "references/hierarchy.md",
         "references/privacy.md",
+        "references/progressive.md",
         "scripts/memory.py"
       ]
     },

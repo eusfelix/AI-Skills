@@ -27,7 +27,7 @@ Supply one UTF-8 JSON object directly to the process's standard input, then clos
 {"body":"Payment tests require a transaction boundary.","source":"reviewed test design","tags":["payments","tests"]}
 ```
 
-Keys begin with a lowercase ASCII letter, then lowercase letters, digits, dot, underscore or hyphen, up to 64 characters. Use one of preference, decision, architecture, lesson, fact, checkpoint or task. Limit body to 800 characters and source to 120. Up to eight short tags are optional. Keep all fields single-line. Write in the user's language. New notes require expected revision 0. For a correction supply the exact current revision for that key at the same scope. A narrower folder may create its own version with expected revision 0.
+Keys begin with a lowercase ASCII letter, then lowercase letters, digits, dot, underscore or hyphen, up to 64 characters. Use one of preference, decision, architecture, lesson, fact, checkpoint or task. Body accepts up to 8,000 Unicode code points after newline normalization. The UTF-8 JSON input limit is 128 KiB. Use escaped newlines and tabs in JSON for Markdown. Keep source (120 characters) and tags (up to eight of 32 characters) single-line. Write in the user's language. New notes require expected revision 0. For a correction supply the exact current revision for that key at the same scope. A narrower folder may create its own version with expected revision 0.
 
 Use 1–365 days of freshness, default 30. Prefer a short lifetime for tasks and volatile state. Supply `--at FULL_COMMIT_ID` on write and lookup when the claim depends on one exact revision. The caller must independently verify this ID. The helper never invokes Git.
 
@@ -39,7 +39,7 @@ python -I -B "<skill_dir>/scripts/memory.py" recall --root "ROOT" --folder "serv
 python -I -B "<skill_dir>/scripts/memory.py" recall --root "ROOT" --folder "services/payments" --key test.engine
 ```
 
-The index shows the selected folder chain, visible keys, scope, kind, revision, timestamps and review flags. Recall adds evidence and the body of eligible notes. Search folds case and accents and matches any query word. Key matches weigh 4, tags 3 and body matches 1 per distinct word. Freshness, score, folder depth and revision order break ties in that order. Filter with `--kind` or `--key`. The limit defaults to 6 results and the budget to 3600 serialized item characters. Maximums are 30 and 16000. Oversized items are skipped. When more is true, narrow the request or increase the budget before making completeness claims.
+The index shows the selected folder chain, visible keys, scope, kind, revision, timestamps and review flags. The index includes automatic excerpts for eligible notes. Recall adds provenance, returns short notes directly and previews longer notes. See [progressive reading](progressive.md) for section and full retrieval. Search folds case and accents and matches any query word. Key matches weigh 4, tags 3 and body matches 1 per distinct word. Freshness, score, folder depth and revision order break ties in that order. Filter with `--kind` or `--key`. The default limit is six items, maximum 30. The adaptive budget covers the serialized response including metadata. An explicit --budget accepts 512 to 32,000 characters. When more is true, narrow the request or increase the budget before making completeness claims.
 
 Times are Unix seconds. Review flags cover expiry, future timestamps and a mismatched or unchecked revision. Automatic reads hide these records. Explicit recall withholds stale bodies. History reveals them for deliberate review.
 
@@ -54,7 +54,7 @@ Replace 7 with the actual current revision. History and forget apply to the exac
 
 ## Edit and rebuild
 
-Status reports the absolute external vault path after initialization. Close other writers before manual edits. Edit only the single-line body under the newest revision in the appropriate Markdown file. Keep the title, blank lines, JSON metadata and older revisions intact. Save in UTF-8. Manual edits replace the existing text without advancing the revision. Use put for versioned corrections. Index and recall detect edits automatically. To rebuild explicitly, run:
+Status reports the absolute external vault path after initialization. Close other writers before manual edits. Edit the body under the newest revision in the appropriate Markdown file. Avoid changing revision markers or the metadata comment. Older single-line files are read directly and converted to the new framing on the next versioned write. Use put for the first multiline revision of an older note. Keep the title, blank lines, JSON metadata and older revisions intact. Save in UTF-8. Manual edits replace the existing text without advancing the revision. Use put for versioned corrections. Index and recall detect edits automatically. To rebuild explicitly, run:
 
 ```text
 python -I -B "<skill_dir>/scripts/memory.py" rebuild --root "ROOT"

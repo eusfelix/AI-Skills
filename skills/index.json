@@ -393,7 +393,7 @@
     },
     {
       "name": "project-memory",
-      "version": "e58a539fb1afd7c7cf4f543e904112f98241b05d5fa733563e1677865352b58b",
+      "version": "4e2acd89c692929af57f765bbb984e148b491e3c488e712d75797c083623aa27",
       "files": [
         "SKILL.md",
         "references/commands.md",
@@ -476,7 +476,7 @@
     },
     {
       "name": "skill-creator",
-      "version": "fa425cd3d23a59920a44bf9f7d6eb36a0e797b26a67c14a00fad8d82b659d031",
+      "version": "68abe639aab8fd87599dca991d1398c83ffaf13dcd4acf742dfdd0dea2173e65",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -484,6 +484,8 @@
         "references/evaluation.md",
         "references/expert-team.md",
         "references/opencode.md",
+        "references/paired.md",
+        "scripts/compare_trials.py",
         "scripts/init_skill.py",
         "scripts/package_skill.py",
         "scripts/self_test.py",

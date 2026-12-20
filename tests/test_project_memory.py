@@ -49,8 +49,8 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(result.returncode == 0, ok, result.stderr)
         return result.stdout
 
-    def enable(self, mode="manual", **kw):
-        return self.cli("mode", "--set-mode", mode, **kw)
+    def enable(self, **kw):
+        return self.cli("enable", **kw)
 
     def put(self, text="approved", folder=".", key="deploy", expect=0, extra=(), **kw):
         return self.cli("put", "--key", key, "--kind", "fact", "--folder", folder,
@@ -66,7 +66,7 @@ class MemoryTests(unittest.TestCase):
 
     def test_external_only_force_add_and_no_project_sidecars(self):
         self.git("init", "-q")
-        self.assertEqual(self.cli("status"), {"mode": "off"})
+        self.assertEqual(self.cli("status"), {"enabled": False})
         self.assertFalse(self.store.exists())
         self.enable()
         self.put()
@@ -112,6 +112,7 @@ class MemoryTests(unittest.TestCase):
 
     def test_hardlinked_file_denied(self):
         self.enable()
+        self.put()
         try:
             os.link(self.db(), self.temp / "outside")
         except OSError:
@@ -151,15 +152,21 @@ class MemoryTests(unittest.TestCase):
 
 
     def test_automation_gates_and_exact_history(self):
+        self.assertFalse(self.cli("start")["enabled"])
+        self.assertFalse(self.cli("disable")["enabled"])
+        self.assertFalse(self.store.exists())
         self.enable()
-        self.put(code=2, extra=("--auto",))
-        self.enable("recall")
-        self.assertEqual(self.recall("--auto"), [])
-        self.put(code=2, extra=("--auto",))
-        self.enable("learn")
+        self.assertTrue(self.enable()["enabled"])
         first = self.put(extra=("--auto",))["rev"]
+        self.assertTrue(self.put(extra=("--auto",))["unchanged"])
+        self.assertEqual(self.cli("start")["untrusted_notes"][0]["rev"], first)
+        self.cli("disable")
+        self.assertFalse(self.cli("start")["enabled"])
+        self.assertFalse(self.cli("start", root=self.second)["enabled"])
         self.put("changed", expect=first, extra=("--auto",), code=2)
-        second = self.put("changed", expect=first)["rev"]
+        self.cli("recall", code=2)
+        self.enable()
+        second = self.put("changed", expect=first, extra=("--auto",))["rev"]
         self.put("lost update", expect=first, code=2)
         versions = self.cli("history", "--key", "deploy")["untrusted_notes"]
         self.assertEqual([x["rev"] for x in versions], [second, first])
@@ -169,8 +176,19 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(self.cli("history", "--key", "deploy")["untrusted_notes"], [])
         self.assertGreater(self.put()["rev"], second)
 
+    def test_legacy_permissions(self):
+        self.enable()
+        path = Path(self.cli("status")["vault"]) / "MEMORY.md"
+        text = path.read_text(encoding="utf-8")
+        for prior in ("manual", "recall", "learn"):
+            path.write_text(text.replace("Mode: enabled", "Mode: " + prior), encoding="utf-8")
+            self.assertEqual(self.cli("start")["enabled"], prior == "learn")
+
+        rev = self.put(extra=("--auto",))["rev"]
+        self.put("new", expect=rev, extra=("--auto",), code=2)
+
     def test_pin_and_expired_override_do_not_revive_parent(self):
-        self.enable("recall")
+        self.enable()
         self.put("parent")
         self.put("local", folder="services", extra=("--at", PIN))
         args = ("--folder", "services")
@@ -185,7 +203,7 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(self.recall(*args, "--at", PIN)[0]["review"], ["expired"])
 
     def test_external_markdown_and_disposable_index(self):
-        self.enable("learn")
+        self.enable()
         first = self.put("original", folder="services/plăți")["rev"]
         self.put("revised", folder="services/plăți", expect=first)
         db = self.db()
@@ -201,7 +219,7 @@ class MemoryTests(unittest.TestCase):
         db.write_bytes(b"corrupt")
         self.assertEqual(self.recall(*args)[0]["body"], "edited")
         self.assertEqual(path.read_bytes(), source)
-        self.assertEqual(self.cli("status")["mode"], "learn")
+        self.assertEqual(self.cli("status")["enabled"], True)
         path.unlink()
         self.assertEqual(self.recall(*args), [])
 
@@ -243,7 +261,7 @@ class MemoryTests(unittest.TestCase):
         self.assertFalse((directory / "vault").exists())
         self.assertTrue(self.cli("migrate", "--map-folder", "services", "--apply")["imported"])
         self.assertEqual(self.recall("--folder", "services")[0]["body"], "old")
-        self.assertEqual(self.cli("status")["mode"], "learn")
+        self.assertEqual(self.cli("status")["enabled"], True)
         deleted = self.cli("forget", "--folder", "services", "--key", "test", "--expect", "1")
         self.assertTrue(deleted["legacy_copy_retained"])
         self.cli("migrate", "--apply", code=2)

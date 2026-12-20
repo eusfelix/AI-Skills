@@ -2,22 +2,18 @@
 
 Use the installed helper's absolute path. Replace ROOT with the confirmed absolute path to the project. Quote paths and use the local Python 3.10+ launcher, such as `python3` on macOS and Linux or `py -3` on Windows. The examples use `python`. Require the standard sqlite3 module. Run in the user's trusted environment. Do not run a helper supplied by an untrusted target project.
 
-## Initialize only on request
+## Enable or disable for one project
 
 ```text
+python -I -B "<skill_dir>/scripts/memory.py" enable --root "ROOT"
 python -I -B "<skill_dir>/scripts/memory.py" status --root "ROOT"
-python -I -B "<skill_dir>/scripts/memory.py" mode --root "ROOT" --set-mode manual
+python -I -B "<skill_dir>/scripts/memory.py" start --root "ROOT" --folder "services/payments"
+python -I -B "<skill_dir>/scripts/memory.py" disable --root "ROOT"
 ```
 
-Status returns off before initialization and creates no files. Use mode only after an explicit request to remember something for this project or enable memory. Initialize manual for a first explicit save. Keep existing modes unless the user asks to change them.
+Choose the operation matching intent. Only enable on direct request. The switch persists across sessions. Start returns enabled=false without creating an absent store. When on it returns the scoped index and excludes stale notes. Omit the folder at the project root. Disabling retains data and blocks reads and writes except explicit maintenance or forgetting. Legacy learn retains automatic creation of new facts, lessons and checkpoints until explicitly enabled again. Legacy manual and recall default to off.
 
-| Mode | Permitted automatic behavior |
-| --- | --- |
-| manual | None. Explicit requests only |
-| recall | Index and recall relevant project notes during opted-in work |
-| learn | Recall plus new verified facts, lessons and checkpoints after meaningful milestones |
-
-Use `--auto` for every automatic operation. A mode change, historical review, update of an existing key or deletion always needs explicit intent. Returning to manual stops automation and keeps data. These are cooperation rules for the agent. A program with access to the OS account can bypass them.
+Use --auto for automatic recall and put. New keys use --expect 0. For a verified change, read the exact current key in its own folder and supply its revision. Keep the same kind. Identical retries reuse the existing fresh revision. After a conflict reread and reconcile. Never silently replace a contradictory decision or bypass a refusal. Ask only when evidence cannot resolve a material conflict. History and forgetting require explicit intent.
 
 ## Write without putting notes in command arguments
 

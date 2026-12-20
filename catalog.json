@@ -565,8 +565,8 @@
     },
     {
       "id": "project-memory",
-      "description": "Remember, recall, correct or forget persistent project memory across sessions and agents. Save decisions, lessons and preferences by folder outside Git. „Ține minte pentru proiectul ăsta”, „ce am decis în acest folder?”, „uită regula salvată”. Use for resuming with opted-in local memory. For a one-time handoff use context-management.",
-      "version": "e58a539fb1afd7c7cf4f543e904112f98241b05d5fa733563e1677865352b58b",
+      "description": "Enable or disable memory for this project. „Activează memoria pentru acest proiect.” Remember, recall, correct or forget persistent project memory across sessions and agents. Save decisions, lessons and preferences by folder outside Git. „Ține minte pentru proiectul ăsta”, „ce am decis în acest folder?”, „uită regula salvată”. Use for resuming with opted-in local memory. For a one-time handoff use context-management.",
+      "version": "4e2acd89c692929af57f765bbb984e148b491e3c488e712d75797c083623aa27",
       "path": "skills/project-memory/SKILL.md",
       "files": [
         "skills/project-memory/SKILL.md",
@@ -682,7 +682,7 @@
     {
       "id": "skill-creator",
       "description": "Create, improve, evaluate or package portable SKILL.md workflows for OpenCode, Codex and Claude Code. Fix missed triggers, overlapping descriptions, references and helper scripts. „Cum facem un skill nou ca agentul să îl aleagă automat?” „Adaugă teste de selecție.” Skip executing the underlying task when asked only to author a skill.",
-      "version": "fa425cd3d23a59920a44bf9f7d6eb36a0e797b26a67c14a00fad8d82b659d031",
+      "version": "68abe639aab8fd87599dca991d1398c83ffaf13dcd4acf742dfdd0dea2173e65",
       "path": "skills/skill-creator/SKILL.md",
       "files": [
         "skills/skill-creator/SKILL.md",
@@ -691,6 +691,8 @@
         "skills/skill-creator/references/evaluation.md",
         "skills/skill-creator/references/expert-team.md",
         "skills/skill-creator/references/opencode.md",
+        "skills/skill-creator/references/paired.md",
+        "skills/skill-creator/scripts/compare_trials.py",
         "skills/skill-creator/scripts/init_skill.py",
         "skills/skill-creator/scripts/package_skill.py",
         "skills/skill-creator/scripts/self_test.py",

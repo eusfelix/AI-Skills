@@ -13,7 +13,7 @@ Start with a real failure the new skill should prevent. Give the agent the first
 
 Test selection with only names and descriptions visible. For example, “design a backup dashboard” should favor interface design, while “verify that backups restore” should favor recovery. If selection fails, narrow overlapping descriptions before adding instructions. Test execution separately with the chosen skill and raw inputs.
 
-For smaller models, compare the same task before and after the edit with the same model, tools and context budget. Record selected ID, decisive observation, correct outcome, unsupported claims and tool failures. A structural pass is only packaging evidence. Report whether a target-model trial actually ran.
+Use the [paired evaluation lab](references/paired.md) to compare identical cases before and after the edit. Diagnose selection, evidence and safety failures separately. Keep the smallest counterexample. Rerun a fresh variant before reporting an improvement. Label untested behavior.
 
 ## Safe mode for sensitive decisions
 

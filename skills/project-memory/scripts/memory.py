@@ -17,7 +17,7 @@ import unicodedata
 
 SHA = re.compile(r'[a-f0-9]{64}')
 KINDS = ("preference", "architecture", "decision", "fact", "lesson", "task", "checkpoint")
-MODES = ("manual", "recall", "learn")
+MODES = ("enabled", "disabled", "manual", "recall", "learn")
 READ = ("index", "recall")
 KEY = re.compile(r"[a-z][a-z0-9._-]{0,63}")
 COMMIT = re.compile(r"(?:[a-f0-9]{40}|[a-f0-9]{64})")
@@ -173,8 +173,13 @@ def validate_note(obj):
 
 
 def mutate(db, args, folder, now):
-    previous = db.execute("SELECT rev FROM notes WHERE folder=? AND name=? ORDER BY rev DESC LIMIT 1",
+    previous = db.execute("SELECT * FROM notes WHERE folder=? AND name=? ORDER BY rev DESC LIMIT 1",
                           (folder, args.key)).fetchone()
+    if args.auto and previous:
+        require(previous["kind"] == args.kind, "kind-conflict")
+        if (tuple(previous[k] for k in ("body", "source", "tags")) == args.note
+                and previous["pinned"] == args.at and previous["expires"] > now):
+            return {"rev": previous["rev"], "unchanged": True}
     require((previous["rev"] if previous else 0) == args.expect, "revision-conflict")
     if args.command == "forget":
         require(previous, "missing-note")
@@ -471,17 +476,34 @@ def operate(args, legacy, root, project, chain):
     header = vault / "MEMORY.md"
     if not info(vault):
         require(not info(legacy), "explicit-migration-required")
-        require(args.command == "mode", "memory-not-initialized")
+        if args.command in ("disable", "status", "start"):
+            return {"enabled": False}
+        require(args.command == "enable", "memory-not-initialized")
         vault.mkdir(mode=0o700)
-        atomic(header, manifest(project, args.set_mode))
+        atomic(header, manifest(project, "enabled"))
     regular(header)
     text = header.read_text(encoding="utf-8")
     mode = next((m for m in MODES if text == manifest(project, m)), None)
     require(mode, "wrong-project-or-invalid-manifest")
+    enabled = mode in ("enabled", "learn")
+    if args.command in ("enable", "disable"):
+        enabled = args.command == "enable"
+        desired = "enabled" if enabled else "disabled"
+        if mode != desired:
+            atomic(header, manifest(project, desired))
+        return {"enabled": enabled}
     if args.command == "status":
-        return {"mode": mode, "vault": str(vault)}
-    if args.auto:
-        require(mode == "learn" or (mode == "recall" and args.command in READ), "automation-disabled")
+        return {"enabled": enabled, "vault": str(vault)}
+    if args.command == "start":
+        if not enabled:
+            return {"enabled": False}
+        args.command = "index"
+        args.auto = True
+        return {"enabled": True, **operate(args, legacy, root, project, chain)}
+    if mode == "learn" and args.auto and args.command == "put":
+        require(args.expect == 0 and args.kind in ("fact", "lesson", "checkpoint"),
+                "legacy-write-limit")
+    require(enabled or args.command in ("forget", "rebuild"), "memory-disabled")
 
     now = int(time.time())
     signature = fingerprint(vault, root, private)
@@ -492,10 +514,7 @@ def operate(args, legacy, root, project, chain):
     with closing(initialize()) as db:
         load_notes(db, vault, root, private)
         require(signature == fingerprint(vault, root, private), "concurrent-markdown-edit")
-        if args.command == "mode":
-            atomic(header, manifest(project, args.set_mode))
-            result = {"mode": args.set_mode}
-        elif args.command == "rebuild":
+        if args.command == "rebuild":
             result = {"versions": db.execute("SELECT count(*) FROM notes").fetchone()[0]}
         elif args.command in ("put", "forget"):
             scope, folder = chain[-1]
@@ -504,6 +523,8 @@ def operate(args, legacy, root, project, chain):
             if info(path):
                 require(all(row["folder"] == folder for row in decode(path, scope)), "folder-replaced")
             result = mutate(db, args, folder, now)
+            if result.get("unchanged"):
+                return result
             if args.command == "forget":
                 path.unlink()
                 if info(legacy):
@@ -535,26 +556,25 @@ def run(args):
     if args.auto:
         require(args.command in (*READ, "put"), "explicit-action-required")
         if args.command == "put":
-            require(args.expect == 0 and args.kind in ("fact", "lesson", "checkpoint"),
+            require(args.kind in ("fact", "decision", "lesson", "checkpoint", "task"),
                     "manual-correction-required")
     if args.command == "put":
         args.note = note_input()
-    path = database_path(root, project, args.command == "mode")
+    path = database_path(root, project, args.command == "enable")
     if not info(path.parent):
-        require(args.command == "status", "memory-not-initialized")
-        return {"mode": "off"}
+        require(args.command in ("status", "start", "disable"), "memory-not-initialized")
+        return {"enabled": False}
     with locked(path.parent):
         return operate(args, path, root, project, chain)
 
 
 def arguments():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("command", choices=("status", "mode", "migrate", "rebuild", "put", *READ, "history", "forget"))
+    parser.add_argument("command", choices=("status", "enable", "disable", "start", "migrate", "rebuild", "put", *READ, "history", "forget"))
     parser.add_argument("--root", required=True)
     parser.add_argument("--map-folder", action="append", default=[])
     parser.add_argument("--apply", action="store_true")
     parser.add_argument("--folder", default=".")
-    parser.add_argument("--set-mode", choices=MODES)
     parser.add_argument("--auto", action="store_true")
     parser.add_argument("--key")
     parser.add_argument("--kind", choices=KINDS)
@@ -565,13 +585,12 @@ def arguments():
     parser.add_argument("--budget", type=int, default=3600)
     parser.add_argument("--query", default="")
     a = parser.parse_args()
-    require(bool(a.set_mode) == (a.command == "mode"))
     require(a.expect is None or a.expect >= 0)
     require(a.kind is None or a.command in (*READ, "put"))
-    require(a.key is None or a.command not in ("status", "mode"))
-    require(not a.at or a.command in (*READ, "put", "history"))
+    require(a.key is None or a.command not in ("status", "enable", "disable", "start"))
+    require(not a.at or a.command in ("start", *READ, "put", "history"))
     require(a.command == "migrate" or not (a.map_folder or a.apply))
-    if a.command in ("mode","migrate","rebuild"):
+    if a.command in ("enable", "disable", "migrate", "rebuild"):
         require(a.folder == ".")
     require(1 <= a.limit <= 30 and 512 <= a.budget <= 16000 and 1 <= a.days <= 365)
     require(not a.query or (a.command in READ and len(a.query) <= 160 and tokens(a.query)))

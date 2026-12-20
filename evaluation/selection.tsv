@@ -157,3 +157,7 @@ en	project-memory	Recall persistent project memory for a subfolder.
 ro	project-memory	Ce am decis în acest folder în sesiunile anterioare?
 en	project-memory	Forget the saved decision in project memory.
 ro	project-memory	Uită regula salvată pentru acest folder din proiect.
+en	project-memory	Enable memory for this project.
+ro	project-memory	Activează memoria pentru acest proiect.
+en	project-memory	Disable project memory.
+ro	project-memory	Dezactivează memoria pentru proiectul curent.

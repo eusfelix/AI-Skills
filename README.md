@@ -137,7 +137,7 @@ Use the same catalog from all three systems. Identify the workstation, the actua
 
 [Project memory](skills/project-memory/SKILL.md) helps different agents resume work on the same machine and OS account. A query in `services/payments` inherits project and service decisions, with closer notes taking precedence. A sibling such as `services/mail` stays out of that query. The [worked example](skills/project-memory/references/hierarchy.md) shows what happens when an exception expires.
 
-Memory is **off until requested**. The helper uses Python 3.10+ and SQLite. It stores data separately under the user's home directory, outside Git worktrees. It creates no project files. Use a private, local, unsynchronized home directory. Read [privacy and retention](skills/project-memory/references/privacy.md) before enabling it. Notes are local plaintext. Anything recalled can enter the selected model's context.
+Memory is **off until requested**. The helper uses Python 3.10+ with SQLite. Each project has a private Markdown folder outside Git. There is no global memory. Notes and history live under `~/.ai-skills-memory/<project-id>/vault/`. A decision in `services/payments` can be edited in `folders/services/payments/note-test.engine.md` there. SQLite is a regenerable index. The helper creates no files in the project. Use a private, local, unsynchronized home directory. Read [privacy and retention](skills/project-memory/references/privacy.md) before enabling it. Notes are local plaintext. Anything recalled can enter the selected model's context.
 
 **Optional prompt for one project**
 
@@ -152,15 +152,22 @@ If the helper is unavailable, stop without creating a fallback file.
 
 Choose `manual` for explicit requests only. Choose `learn` to additionally allow new verified facts, lessons and checkpoints after meaningful progress. [Commands and examples](skills/project-memory/references/commands.md) cover updates, history and forgetting. Automatic use depends on the client loading the skill, having local execution access and following the selected mode. There is no background service.
 
-**Optional learning prompt**
+**Activate learning for this project only** · Copy this prompt in the project you want to remember.
 
 ```text
-Enable project-memory learn mode for this project only. On resumption use
+Load project-memory. Confirm the current project's absolute root and check
+status with the installed helper. If storage overlaps Git or needs migration,
+stop and explain. Otherwise run mode --root "<actual absolute root>" --set-mode learn
+with the helper. Verify status reports learn and an external Markdown vault.
+Keep all notes, locks and the SQLite index outside Git. Never change global
+settings or initialize another project. On resumption use
 status, then index and recall with --auto for the exact module. After a
 milestone, save only new verified facts, lessons or checkpoints via --auto.
 Avoid raw logs, secrets and approvals. Never write notes in Git. Ask before
 correcting or deleting existing notes unless I already requested the change.
 ```
+
+**Existing SQLite-only memory?** Follow the [migration preview and rebuild guide](skills/project-memory/references/commands.md#import-a-previous-sqlite-only-project). Import is explicit. The original database remains a private recovery copy even after a note is forgotten in the new vault.
 
 ### Try a concrete task
 

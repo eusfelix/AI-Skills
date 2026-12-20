@@ -61,7 +61,7 @@ class MemoryTests(unittest.TestCase):
         return self.cli("recall", *args, **kw)["untrusted_notes"]
 
     def db(self):
-        db, = self.store.glob("*/memory.sqlite3")
+        db, = self.store.glob("*/index.sqlite3")
         return db
 
     def test_external_only_force_add_and_no_project_sidecars(self):
@@ -74,6 +74,7 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(self.git("ls-files"), b"")
         self.assertEqual(self.git("status", "--porcelain", "--ignored"), b"")
         self.git("add", "-f", "--", str(self.db()), ok=False)
+        self.git("add", "-f", "--", str(self.db().parent / "vault/note-deploy.md"), ok=False)
         self.assertEqual(self.git("ls-files"), b"")
         if os.name == "posix":
             for entry in (self.store, self.db().parent, self.db()):
@@ -133,19 +134,16 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(index["scope_chain"], [".", "services", "services/plăți"])
         self.assertTrue(self.cli("recall", *args, "--limit", "1")["more"])
 
-    def test_cross_project_isolation_and_explicit_global(self):
+    def test_cross_project_isolation_and_reject_global(self):
         self.enable()
         self.put("A")
         self.enable(root=self.second)
         self.put("B", root=self.second)
-        self.enable(root="global")
-        self.cli("put", "--key", "language", "--expect", "0", "--kind", "preference",
-                 root="global", data={"body": "Română", "source": "user"})
         self.assertEqual([x["body"] for x in self.recall()], ["A"])
         self.assertEqual([x["body"] for x in self.recall(root=self.second)], ["B"])
-        self.assertEqual([x["body"] for x in self.recall(root="global")], ["Română"])
-        self.enable("learn", root="global", code=2)
-        self.cli("recall", "--auto", root="global", code=2)
+        result = subprocess.run([sys.executable, "-I", "-B", str(SCRIPT), "status", "--global"],
+                                env=self.env, cwd=self.root, capture_output=True)
+        self.assertNotEqual(result.returncode, 0)
         self.cli("recall", "--folder", "../sample", code=2)
         self.cli("recall", "--folder", "C:/sample", code=2)
         self.git("init", "-q", directory=self.root / "shared")
@@ -179,14 +177,77 @@ class MemoryTests(unittest.TestCase):
         self.assertEqual(self.recall(*args)[0]["review"], ["revision-unchecked"])
         self.assertNotIn("body", self.recall(*args, "--at", "b"*40)[0])
         self.assertEqual(self.recall(*args, "--at", PIN)[0]["body"], "local")
-        db = sqlite3.connect(self.db())
-        try:
-            db.execute("UPDATE notes SET expires=0 WHERE body='local'")
-            db.commit()
-        finally:
-            db.close()
+        path = self.db().parent / "vault/folders/services/note-deploy.md"
+        import re
+        path.write_text(re.sub(r'"expires": [0-9]+', '"expires": 0', path.read_text(encoding="utf-8")),
+                        encoding="utf-8")
         self.assertEqual(self.recall(*args, "--at", PIN, "--auto"), [])
         self.assertEqual(self.recall(*args, "--at", PIN)[0]["review"], ["expired"])
+
+    def test_external_markdown_and_disposable_index(self):
+        self.enable("learn")
+        first = self.put("original", folder="services/plăți")["rev"]
+        self.put("revised", folder="services/plăți", expect=first)
+        db = self.db()
+        path = db.parent / "vault/folders/services/plăți/note-deploy.md"
+        path.write_text(path.read_text(encoding="utf-8").replace("revised", "edited"),
+                        encoding="utf-8")
+        args = ("--folder", "services/plăți")
+        self.assertEqual(self.recall(*args)[0]["body"], "edited")
+        source = path.read_bytes()
+        db.unlink()
+        self.assertEqual(self.cli("rebuild")["versions"], 2)
+        self.assertTrue(db.exists())
+        db.write_bytes(b"corrupt")
+        self.assertEqual(self.recall(*args)[0]["body"], "edited")
+        self.assertEqual(path.read_bytes(), source)
+        self.assertEqual(self.cli("status")["mode"], "learn")
+        path.unlink()
+        self.assertEqual(self.recall(*args), [])
+
+    def test_invalid_source_fails_closed(self):
+        self.enable()
+        self.put()
+        path = self.db().parent / "vault/note-deploy.md"
+        path.write_text("invalid", encoding="utf-8")
+        self.cli("recall", code=2)
+        self.assertEqual(path.read_text(), "invalid")
+
+    def test_legacy_migration_is_explicit(self):
+        import hashlib
+        def identifier(path):
+            entry = path.stat()
+            return hashlib.sha256(os.fsencode(str(path)) +
+                                  f"\0{entry.st_dev}:{entry.st_ino}".encode()).hexdigest()
+        project = identifier(self.root)
+        folder = identifier(self.root / "services")
+        directory = self.store / project
+        self.store.mkdir(mode=0o700)
+        directory.mkdir(mode=0o700)
+        old = directory / "memory.sqlite3"
+        db = sqlite3.connect(old)
+        db.executescript("""PRAGMA user_version=1;
+            CREATE TABLE settings(id, project, mode);
+            CREATE TABLE notes(rev,folder,name,kind,body,source,tags,saved,expires,pinned);""")
+        db.execute("INSERT INTO settings VALUES (1,?,'learn')", (project,))
+        db.execute("INSERT INTO notes VALUES(1,?,'test','fact','old','test','[]',1,4102444800,'')",
+                   (folder,))
+        db.commit()
+        db.close()
+        if os.name == "posix":
+            old.chmod(0o600)
+        original = old.read_bytes()
+        self.enable(code=2)
+        self.cli("migrate", code=2)
+        self.assertFalse(self.cli("migrate", "--map-folder", "services")["imported"])
+        self.assertFalse((directory / "vault").exists())
+        self.assertTrue(self.cli("migrate", "--map-folder", "services", "--apply")["imported"])
+        self.assertEqual(self.recall("--folder", "services")[0]["body"], "old")
+        self.assertEqual(self.cli("status")["mode"], "learn")
+        deleted = self.cli("forget", "--folder", "services", "--key", "test", "--expect", "1")
+        self.assertTrue(deleted["legacy_copy_retained"])
+        self.cli("migrate", "--apply", code=2)
+        self.assertEqual(old.read_bytes(), original)
 
     def test_two_agents_compete_for_one_key(self):
         self.enable()

@@ -19,6 +19,7 @@ class CatalogTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             directory = Path(tmp)
             for filename, payload in [("memory.sqlite3-journal", b"fixture"),
+                                      ("note-example.md", b"# Project note\n\n## Revision\n"),
                                       ("innocent.txt", b"SQLite format 3\0test")]:
                 path = directory / filename
                 path.write_bytes(payload)

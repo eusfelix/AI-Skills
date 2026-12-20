@@ -20,7 +20,7 @@ project/
 | services/mail | delivery.queue | Mail tests use a private queue |
 | website | test.browser | Verify keyboard navigation |
 
-A change under services/payments/tests selects the root, services, payments and tests in that path only. The payments engine wins by key. The release channel and network note still apply. The private mail queue and website do not enter context. The helper does not enumerate siblings or read arbitrary project files.
+A change under services/payments/tests selects the root, services, payments and tests in that path only. The payments engine wins by key. The release channel and network note still apply. The private mail queue and website do not enter context. The index covers the external Markdown vault of this project. Retrieval returns only the selected ancestry. The helper does not crawl the project's source files.
 
 - If the payments override expires, automatic retrieval suppresses that key. A broad default could be wrong. Check the current test harness before deciding.
 - If a change also touches mail, query its scope separately. Keep the two module-specific answers labeled and deduplicate the common release note by revision. Never promote a local rule across projects based on repetition.

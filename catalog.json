@@ -566,7 +566,7 @@
     {
       "id": "project-memory",
       "description": "Remember, recall, correct or forget persistent project memory across sessions and agents. Save decisions, lessons and preferences by folder outside Git. „Ține minte pentru proiectul ăsta”, „ce am decis în acest folder?”, „uită regula salvată”. Use for resuming with opted-in local memory. For a one-time handoff use context-management.",
-      "version": "cba224f1c906247d7f468a9ede26ee80435859ece11c1c84146accd2780b7bec",
+      "version": "e58a539fb1afd7c7cf4f543e904112f98241b05d5fa733563e1677865352b58b",
       "path": "skills/project-memory/SKILL.md",
       "files": [
         "skills/project-memory/SKILL.md",

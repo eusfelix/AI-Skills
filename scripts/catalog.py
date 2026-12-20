@@ -60,11 +60,11 @@ def skill_files(directory):
             raise ValueError(f"Unexpected hidden or cache path: {path}")
         if path.is_file():
             # Keep private databases and SQLite sidecars out of local builds, too.
-            if path.name.casefold().startswith("memory.sqlite3"):
+            if path.name.casefold().startswith(("memory.sqlite3", "index.sqlite3")):
                 raise ValueError(f"Private memory file in skill: {path}")
             with path.open("rb") as stream:
-                if stream.read(16) == b"SQLite format 3\0":
-                    raise ValueError(f"Unexpected SQLite database in skill: {path}")
+                if stream.read(64).startswith((b"SQLite format 3\0", b"# Project note\n\n## Revision", b"# Project memory v2\n")):
+                    raise ValueError(f"Unexpected database or private note in skill: {path}")
             files.append(path)
             if path.suffix.lower() == ".md":
                 for match in LINK_PATTERN.finditer(path.read_text(encoding="utf-8")):

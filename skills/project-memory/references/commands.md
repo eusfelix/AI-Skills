@@ -17,7 +17,7 @@ Status returns off before initialization and creates no files. Use mode only aft
 | recall | Index and recall relevant project notes during opted-in work |
 | learn | Recall plus new verified facts, lessons and checkpoints after meaningful milestones |
 
-Use `--auto` for every automatic operation. A mode change, historical review, global access, update of an existing key or deletion always needs explicit intent. Returning to manual stops automation and keeps data. These are cooperation rules for the agent. A program with access to the OS account can bypass them.
+Use `--auto` for every automatic operation. A mode change, historical review, update of an existing key or deletion always needs explicit intent. Returning to manual stops automation and keeps data. These are cooperation rules for the agent. A program with access to the OS account can bypass them.
 
 ## Write without putting notes in command arguments
 
@@ -56,4 +56,24 @@ python -I -B "<skill_dir>/scripts/memory.py" forget --root "ROOT" --folder "serv
 
 Replace 7 with the actual current revision. History and forget apply to the exact folder and key. A missing folder, inaccessible database or schema mismatch is a blocker. Do not create a replacement store to conceal the failure. A revision conflict needs a fresh lookup. Exit 0 means the request completed, 2 signals a refusal or argument error and 3 signals an input or storage failure.
 
-For an explicitly requested personal preference replace `--root "ROOT"` with `--global` everywhere, omit the folder and initialize manual mode. Only the preference kind is accepted. There is no implicit cross-project lookup.
+## Edit and rebuild
+
+Status reports the absolute external vault path after initialization. Close other writers before manual edits. Edit only the single-line body under the newest revision in the appropriate Markdown file. Keep the title, blank lines, JSON metadata and older revisions intact. Save in UTF-8. Manual edits replace the existing text without advancing the revision. Use put for versioned corrections. Index and recall detect edits automatically. To rebuild explicitly, run:
+
+```text
+python -I -B "<skill_dir>/scripts/memory.py" rebuild --root "ROOT"
+```
+
+Check the version count and any warning. If Markdown fails validation, repair it at the source. Never restore an obsolete note from the cache. After forgetting, verify history, check for a retained legacy copy and resolve any index warning.
+
+## Import a previous SQLite-only project
+
+Stop other clients first. When status reports explicit-migration-required, leave the original in place. Old folder IDs are opaque. Supply known relative folders with repeated --map-folder options. Each covers its ancestors, including the project root. Omit mappings for root-only data. Preview, confirm counts with the owner, then apply only with authorization.
+
+```text
+python -I -B "<skill_dir>/scripts/memory.py" migrate --root "ROOT" --map-folder "services/payments"
+python -I -B "<skill_dir>/scripts/memory.py" migrate --root "ROOT" --map-folder "services/payments" --apply
+python -I -B "<skill_dir>/scripts/memory.py" rebuild --root "ROOT"
+```
+
+The preview validates a temporary conversion and removes it. Unresolved folder IDs, invalid notes or an existing vault block import. Never guess a mapping or merge two projects. Import preserves the project's original mode, history and timestamps. Check status and a sample before resuming automation. The original memory.sqlite3 stays outside Git as a sensitive recovery copy. Stop using old clients. Never import a global store.

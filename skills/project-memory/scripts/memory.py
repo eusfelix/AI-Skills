@@ -1,6 +1,8 @@
 """Local hierarchical memory. Only the private home directory can hold state."""
 
 import argparse
+from contextlib import closing, contextmanager
+import tempfile
 import hashlib
 import json
 import os
@@ -13,6 +15,7 @@ import time
 import unicodedata
 
 
+SHA = re.compile(r'[a-f0-9]{64}')
 KINDS = ("preference", "architecture", "decision", "fact", "lesson", "task", "checkpoint")
 MODES = ("manual", "recall", "learn")
 READ = ("index", "recall")
@@ -64,9 +67,6 @@ def identity(path):
 
 
 def scopes(args):
-    if args.personal:
-        require(args.folder == "." and not args.auto, "explicit-global-only")
-        return None, "personal", [("global", "global")]
     root = Path(args.root)
     require(root.is_absolute() and root.is_dir(), "absolute-project-root-required")
     root = root.resolve(strict=True)
@@ -150,6 +150,10 @@ def note_input():
     raw = sys.stdin.buffer.read(8193)
     require(len(raw) <= 8192, "input-too-large")
     obj = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique)
+    return validate_note(obj)
+
+
+def validate_note(obj):
     require(type(obj) is dict and {"body", "source"} <= obj.keys() <= {"body", "source", "tags"})
     body, source, tags = obj["body"], obj["source"], obj.get("tags", [])
     require(type(tags) is list and len(tags) <= 8)
@@ -178,9 +182,10 @@ def mutate(db, args, folder, now):
         return {"forgotten_versions": deleted.rowcount}
     body, source, tags = args.note
     expires = now + 86400 * args.days
-    cursor = db.execute("""INSERT INTO notes(folder,name,kind,body,source,tags,saved,expires,pinned)
-                           VALUES (?,?,?,?,?,?,?,?,?)""",
-                        (folder, args.key, args.kind, body, source, tags, now, expires, args.at))
+    cursor = db.execute("""INSERT INTO notes(rev,folder,name,kind,body,source,tags,saved,expires,pinned)
+                           VALUES (?,?,?,?,?,?,?,?,?,?)""",
+                        (max(time.time_ns() // 1000, db.execute('SELECT coalesce(max(rev),0)+1 FROM notes').fetchone()[0]),
+                         folder, args.key, args.kind, body, source, tags, now, expires, args.at))
     return {"rev": cursor.lastrowid, "expires": expires}
 
 
@@ -243,66 +248,311 @@ def retrieve(db, args, chain, now):
     return result
 
 
+def regular(path):
+    entry = info(path)
+    require(entry and plain(entry) and stat.S_ISREG(entry.st_mode) and entry.st_nlink == 1,
+            "unsafe-database-file")
+    if os.name == "posix":
+        require(entry.st_uid == os.getuid() and entry.st_mode & 0o077 == 0,
+                "private-file-required")
+
+
+@contextmanager
+def locked(base):
+    path = base / "writer.lock"
+    if info(path):
+        regular(path)
+    with path.open("a+b") as lock:
+        if os.name == "nt":
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
+def atomic(path, content):
+    if info(path):
+        regular(path)
+    if path.suffix == ".md":
+        require(len(content.encode()) <= 4 * 1024**2, "note-size-limit")
+    fd, temp = tempfile.mkstemp(dir=path.parent, prefix=".stage-")
+    try:
+        with os.fdopen(fd, "wb") as stream:
+            stream.write(content.encode("utf-8"))
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temp, path)
+    finally:
+        Path(temp).unlink(missing_ok=True)
+
+
+def manifest(project, mode):
+    return f"# Project memory v2\n\nProject: {project}\nMode: {mode}\n"
+
+
+def note_path(vault, scope, key):
+    directory = vault if scope == "." else vault / "folders" / scope
+    return directory / ("note-" + key + ".md")
+
+
+def encode(rows, scope):
+    chunks = []
+    for row in rows:
+        meta = dict(row, scope=scope)
+        body = meta.pop("body")
+        chunks.append("## Revision\n\n" + json.dumps(meta, ensure_ascii=False, sort_keys=True)
+                      + "\n\n" + body)
+    return "# Project note\n\n" + "\n\n".join(chunks) + "\n"
+
+
+def decode(path, scope):
+    regular(path)
+    text = path.read_text(encoding="utf-8-sig")
+    parts = text.split("## Revision\n\n")
+    require(parts.pop(0) == "# Project note\n\n" and parts, "invalid-markdown")
+    for block in parts:
+        metadata, separator, body = block.strip().partition("\n\n")
+        row = json.loads(metadata, object_pairs_hook=unique)
+        require(isinstance(row, dict) and row.pop("scope", None) == scope, "scope-path-mismatch")
+        require(separator and set(row) == {
+            "rev", "folder", "name", "kind", "source", "tags", "saved", "expires", "pinned"
+        }, "invalid-markdown")
+        require(KEY.fullmatch(row["name"]) and row["kind"] in KINDS and SHA.fullmatch(row["folder"])
+                and all(type(row[k]) is int and row[k] >= 0 for k in ("rev", "saved", "expires"))
+                and (not row["pinned"] or COMMIT.fullmatch(row["pinned"])), "invalid-metadata")
+        clean = validate_note({"body": body, "source": row["source"], "tags": json.loads(row["tags"])})
+        row["body"], row["source"], row["tags"] = clean
+        yield row
+
+
+def walk(directory, root, private):
+    check_state(directory, root, private)
+    require(len(directory.relative_to(private).parts) <= 36, "scope-too-deep")
+    for path in directory.iterdir():
+        entry = info(path)
+        require(entry and plain(entry), "linked-markdown")
+        if stat.S_ISDIR(entry.st_mode):
+            yield from walk(path, root, private)
+        elif path.name != "MEMORY.md" and path.suffix.lower() == ".md":
+            yield path
+
+
+def sources(vault, root, private):
+    total = 0
+    for i, path in enumerate(walk(vault, root, private)):
+        regular(path)
+        size = path.stat().st_size
+        total += size
+        require(i < 10000 and size <= 4 * 1024**2 and total <= 64 * 1024**2, "vault-size-limit")
+        yield path
+
+
+def fingerprint(vault, root, private):
+    digest = hashlib.sha256()
+    for path in sorted(sources(vault, root, private)):
+        digest.update(os.fsencode(str(path.relative_to(vault))) + b"\0")
+        digest.update(hashlib.sha256(path.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+def file_digest(path):
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def load_notes(db, vault, root, private):
+    for path in sources(vault, root, private):
+        scope = path.parent.relative_to(vault)
+        if scope.parts:
+            require(scope.parts[0] == "folders" and len(scope.parts) > 1, "invalid-scope")
+            scope = Path(*scope.parts[1:])
+        for row in decode(path, scope.as_posix()):
+            require(path == note_path(vault, scope.as_posix(), row["name"]), "key-path-mismatch")
+            db.execute("""INSERT INTO notes VALUES
+                (:rev,:folder,:name,:kind,:body,:source,:tags,:saved,:expires,:pinned)""", row)
+
+
+def cache(db, base, signature):
+    target = base / "index.sqlite3"
+    fd, temp = tempfile.mkstemp(dir=base, prefix=".index-")
+    os.close(fd)
+    try:
+        with closing(sqlite3.connect(temp)) as disk:
+            db.backup(disk)
+        os.replace(temp, target)
+        atomic(base / "index.sha256", signature + " " + file_digest(target))
+    finally:
+        Path(temp).unlink(missing_ok=True)
+
+
+def cached_recall(base, signature, args, chain, now):
+    target = base / "index.sqlite3"
+    stamp = base / "index.sha256"
+    if not info(target) or not info(stamp):
+        return None
+    regular(stamp)
+    if stamp.stat().st_size != 129 or stamp.read_bytes() != (signature + " " + file_digest(target)).encode():
+        return None
+    try:
+        with closing(sqlite3.connect(target.as_uri() + "?immutable=1&mode=ro", uri=True)) as db:
+            db.row_factory = sqlite3.Row
+            db.execute("PRAGMA trusted_schema=OFF")
+            db.execute("PRAGMA temp_store=MEMORY")
+            return retrieve(db, args, chain, now)
+    except sqlite3.Error:
+        return None
+
+
+def initialize():
+    db = sqlite3.connect(":memory:", isolation_level=None)
+    db.row_factory = sqlite3.Row
+    db.execute("PRAGMA temp_store=MEMORY")
+    for sql in SCHEMA:
+        db.execute(sql)
+    return db
+
+
+def migrate(args, legacy, vault, root, project, private):
+    require(info(legacy) and not info(vault), "missing-legacy-or-existing-vault")
+    paths = {project: "."}
+    for name in args.map_folder:
+        _, _, chain = scopes(argparse.Namespace(root=args.root, folder=name))
+        paths.update((identity, scope) for scope, identity in chain)
+    with closing(sqlite3.connect(legacy.as_uri() + "?mode=ro", uri=True)) as old:
+        old.row_factory = sqlite3.Row
+        old.execute("PRAGMA trusted_schema=OFF")
+        old.execute("PRAGMA temp_store=MEMORY")
+        old.execute("BEGIN")
+        require(old.execute("PRAGMA user_version").fetchone()[0] == 1, "unsupported-legacy")
+        settings = old.execute("SELECT project,mode FROM settings WHERE id=1").fetchone()
+        require(settings and settings["project"] == project and settings["mode"] in MODES,
+                "wrong-project")
+        rows = [dict(r) for r in old.execute("SELECT * FROM notes ORDER BY rev")]
+    groups = {}
+    for row in rows:
+        require(row["folder"] in paths and KEY.fullmatch(row["name"]), "missing-folder-mapping")
+        groups.setdefault((paths[row["folder"]], row["name"]), []).append(row)
+    report = {"versions": len(rows), "keys": len(groups), "imported": False}
+    with tempfile.TemporaryDirectory(dir=vault.parent) as tmp:
+        stage = Path(tmp) / "vault"
+        stage.mkdir(mode=0o700)
+        atomic(stage / "MEMORY.md", manifest(project, settings["mode"]))
+        for (scope, key), versions in groups.items():
+            path = note_path(stage, scope, key)
+            path.parent.mkdir(parents=True, exist_ok=True)
+            atomic(path, encode(reversed(versions), scope))
+        with closing(initialize()) as db:
+            load_notes(db, stage, root, private)
+            require([dict(r) for r in db.execute("SELECT * FROM notes ORDER BY rev")] == rows,
+                    "migration-mismatch")
+        if args.apply:
+            stage.rename(vault)
+            report["imported"] = True
+    return report
+
+
+def operate(args, legacy, root, project, chain):
+    base = legacy.parent
+    private = base.parent
+    vault = base / "vault"
+    check_state(vault, root, private)
+    for suffix in ("", "-journal", "-wal", "-shm"):
+        path = base / ("index.sqlite3" + suffix)
+        if info(path):
+            regular(path)
+    if args.command == "migrate":
+        return migrate(args, legacy, vault, root, project, private)
+    header = vault / "MEMORY.md"
+    if not info(vault):
+        require(not info(legacy), "explicit-migration-required")
+        require(args.command == "mode", "memory-not-initialized")
+        vault.mkdir(mode=0o700)
+        atomic(header, manifest(project, args.set_mode))
+    regular(header)
+    text = header.read_text(encoding="utf-8")
+    mode = next((m for m in MODES if text == manifest(project, m)), None)
+    require(mode, "wrong-project-or-invalid-manifest")
+    if args.command == "status":
+        return {"mode": mode, "vault": str(vault)}
+    if args.auto:
+        require(mode == "learn" or (mode == "recall" and args.command in READ), "automation-disabled")
+
+    now = int(time.time())
+    signature = fingerprint(vault, root, private)
+    if args.command in (*READ, "history"):
+        hit = cached_recall(base, signature, args, chain, now)
+        if hit is not None:
+            return hit
+    with closing(initialize()) as db:
+        load_notes(db, vault, root, private)
+        require(signature == fingerprint(vault, root, private), "concurrent-markdown-edit")
+        if args.command == "mode":
+            atomic(header, manifest(project, args.set_mode))
+            result = {"mode": args.set_mode}
+        elif args.command == "rebuild":
+            result = {"versions": db.execute("SELECT count(*) FROM notes").fetchone()[0]}
+        elif args.command in ("put", "forget"):
+            scope, folder = chain[-1]
+            path = note_path(vault, scope, args.key)
+            check_state(path.parent, root, private)
+            if info(path):
+                require(all(row["folder"] == folder for row in decode(path, scope)), "folder-replaced")
+            result = mutate(db, args, folder, now)
+            if args.command == "forget":
+                path.unlink()
+                if info(legacy):
+                    result["legacy_copy_retained"] = True
+            else:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                check_state(path.parent, root, private)
+                rows = db.execute("SELECT * FROM notes WHERE folder=? AND name=? ORDER BY rev DESC",
+                                  (folder, args.key))
+                atomic(path, encode(rows, scope))
+        else:
+            result = retrieve(db, args, chain, now)
+        try:
+            if args.command in ("put", "forget"):
+                signature = fingerprint(vault, root, private)
+                fresh = initialize()
+                with closing(fresh):
+                    load_notes(fresh, vault, root, private)
+                    cache(fresh, base, signature)
+            else:
+                cache(db, base, signature)
+        except (sqlite3.Error, OSError, ValueError, Refused, TypeError):
+            result["warning"] = "index-unavailable-run-rebuild"
+        return result
+
+
 def run(args):
     root, project, chain = scopes(args)
-    create = args.command == "mode"
-    writing = create or args.command in ("put", "forget")
     if args.auto:
         require(args.command in (*READ, "put"), "explicit-action-required")
-        if writing:
+        if args.command == "put":
             require(args.expect == 0 and args.kind in ("fact", "lesson", "checkpoint"),
                     "manual-correction-required")
     if args.command == "put":
         args.note = note_input()
-    path = database_path(root, project, create)
-    if not create and info(path) is None:
+    path = database_path(root, project, args.command == "mode")
+    if not info(path.parent):
         require(args.command == "status", "memory-not-initialized")
         return {"mode": "off"}
-    access = "rwc" if create else "rw" if writing else "ro"
-    db = sqlite3.connect(path.as_uri() + "?mode=" + access, uri=True, timeout=5,
-                         isolation_level=None)
-    db.row_factory = sqlite3.Row
-    try:
-        db.execute("PRAGMA trusted_schema=OFF")
-        db.execute("PRAGMA temp_store=MEMORY")
-        db.execute("PRAGMA secure_delete=ON")
-        db.execute("BEGIN IMMEDIATE" if writing else "BEGIN")
-        version = db.execute("PRAGMA user_version").fetchone()[0]
-        if create and version == 0:
-            require(not db.execute("SELECT 1 FROM sqlite_master LIMIT 1").fetchone(), "wrong-database")
-            for sql in SCHEMA:
-                db.execute(sql)
-            db.execute("INSERT INTO settings VALUES (1,?,'manual')", (project,))
-        else:
-            require(version == 1, "unsupported-schema")
-        settings = db.execute("SELECT project, mode FROM settings WHERE id=1").fetchone()
-        require(settings and settings["project"] == project and settings["mode"] in MODES,
-                "wrong-project")
-        mode = settings["mode"]
-        if args.auto:
-            require(mode == "learn" or (mode == "recall" and not writing), "automation-disabled")
-        now = int(time.time())
-        if create:
-            db.execute("UPDATE settings SET mode=? WHERE id=1", (args.set_mode,))
-            result = {"mode": args.set_mode}
-        elif args.command == "status":
-            result = {"mode": mode}
-        elif writing:
-            result = mutate(db, args, chain[-1][1], now)
-        else:
-            result = retrieve(db, args, chain, now)
-        db.commit()
-        return result
-    finally:
-        db.close()
+    with locked(path.parent):
+        return operate(args, path, root, project, chain)
 
 
 def arguments():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("command", choices=("status", "mode", "put", *READ, "history", "forget"))
-    scope = parser.add_mutually_exclusive_group(required=True)
-    scope.add_argument("--root")
-    scope.add_argument("--global", dest="personal", action="store_true")
+    parser.add_argument("command", choices=("status", "mode", "migrate", "rebuild", "put", *READ, "history", "forget"))
+    parser.add_argument("--root", required=True)
+    parser.add_argument("--map-folder", action="append", default=[])
+    parser.add_argument("--apply", action="store_true")
     parser.add_argument("--folder", default=".")
     parser.add_argument("--set-mode", choices=MODES)
     parser.add_argument("--auto", action="store_true")
@@ -320,8 +570,9 @@ def arguments():
     require(a.kind is None or a.command in (*READ, "put"))
     require(a.key is None or a.command not in ("status", "mode"))
     require(not a.at or a.command in (*READ, "put", "history"))
-    if a.command == "mode":
-        require(a.folder == "." and (not a.personal or a.set_mode == "manual"))
+    require(a.command == "migrate" or not (a.map_folder or a.apply))
+    if a.command in ("mode","migrate","rebuild"):
+        require(a.folder == ".")
     require(1 <= a.limit <= 30 and 512 <= a.budget <= 16000 and 1 <= a.days <= 365)
     require(not a.query or (a.command in READ and len(a.query) <= 160 and tokens(a.query)))
     require(not a.at or COMMIT.fullmatch(a.at))
@@ -329,7 +580,7 @@ def arguments():
     if a.command in ("put", "forget", "history"):
         require(a.key)
     if a.command == "put":
-        require(a.kind and (not a.personal or a.kind == "preference"))
+        require(a.kind)
     require((a.expect is not None) == (a.command in ("put", "forget")))
     return a
 

@@ -6,16 +6,33 @@ Each project has its own directory below the user's home. There is no global mem
 .ai-skills-memory/<project-id>/
   vault/
     MEMORY.md
-    note-release.channel.md
-    folders/services/payments/note-test.engine.md
+    INDEX.md
+    decisions/note-release.channel.md
+    modules/services/payments/solutions/INDEX.md
+    modules/services/payments/solutions/note-test.engine.md
+  events.json
   index.sqlite3
   index.sha256
   writer.lock
 ```
 
-MEMORY.md binds the project and automation mode. Each note holds its revisions, newest first. Relative folder names mirror actual project directories. Only Markdown is authoritative. SQLite and the checksum file are disposable. The helper checks file content fingerprints before reusing the index and regenerates it from Markdown after changes. Checksums detect accidental changes and provide no authentication against an attacker with write access. Limit the vault to 10,000 notes, 4 MiB per file and 64 MiB total. Keep the entire private directory out of version control.
+MEMORY.md binds the project and automation mode. Each note holds its revisions, newest first. Relative folder names mirror actual project directories. The note Markdown and mode manifest are authoritative. For named events, events.json also records current generations. Keep it with the vault. SQLite and the checksum file are disposable. Generated INDEX.md and ARCHIVE.md are untrusted navigation snapshots refreshed on writes and rebuild. They may become stale as time passes. Read through the helper for live checks. Never edit generated views or use their excerpts for automatic recall. The helper checks file content fingerprints before reusing the index and regenerates it from Markdown after changes. Checksums detect accidental changes and provide no authentication against an attacker with write access. Limit the vault to 10,000 notes, 4 MiB per file and 64 MiB total. Keep the entire private directory out of version control.
 
 The project ID is derived from the resolved path and filesystem directory identity. Folder keys include the identity of each selected folder. Same-named folders, clones and worktrees are separate. A rename or recreated directory can make old notes inaccessible. Filesystems can reuse identifiers. Always verify the actual project and branch. No remote URL discovery or Git command is needed. A digest separates names and provides no encryption.
+
+## Organize an existing Markdown vault
+
+Update every client sharing this project before writing with the new helper. Older readers cannot understand the new layout. Existing root notes and folders/ paths remain readable and editable in place. Nothing moves on enable, start or rebuild. Legacy deadlines and all revisions survive a move. An old SQLite-only store needs [explicit migration](commands.md) first.
+
+Stop other writers and preview from a trusted installation. Inspect the move count, versions and relative paths. For an authorized reorganization apply the returned plan to this project only.
+
+```text
+python -I -B "<skill_dir>/scripts/memory.py" organize --root "ROOT"
+python -I -B "<skill_dir>/scripts/memory.py" organize --root "ROOT" --apply --plan PLAN_FROM_PREVIEW
+python -I -B "<skill_dir>/scripts/memory.py" rebuild --root "ROOT"
+```
+
+Use --offset 30 and successive increments to inspect additional pages. A source change invalidates the plan. Each rename preserves the entire note file and checks its digest. The batch is restartable. After interruption, keep both layouts, preview again and finish only the remaining moves. Do not copy, merge or overwrite a collision. Check that the final preview has zero moves, rebuild reports the original version count and representative histories still match. Do not use this command to transfer data between projects or rebind replaced modules.
 
 ## Boundaries
 

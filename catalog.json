@@ -586,8 +586,8 @@
     },
     {
       "id": "project-memory",
-      "description": "Enable or disable memory for this project. „Activează memoria pentru acest proiect.” Remember, recall, correct or forget persistent project memory across sessions and agents. Save decisions, lessons and preferences by folder outside Git. „Ține minte pentru proiectul ăsta”, „ce am decis în acest folder?”, „uită regula salvată”. Use for resuming with opted-in local memory. For a one-time handoff use context-management.",
-      "version": "9474fc9a79503a06b17673aa4b9e4b81e3bf0524bb1f114a4a876ac64bdbeeaa",
+      "description": "Enable or disable memory for this project. „Activează memoria pentru acest proiect.” Remember, recall, correct or forget persistent project memory across sessions and agents. Organize notes by category and module outside Git. Pin, expire, verify or consolidate project notes. „Ține minte pentru proiectul ăsta”, „ce am decis în acest folder?”, „uită regula salvată”. Use for resuming with opted-in local memory. For a one-time handoff use context-management.",
+      "version": "341f1065209b3d5f0381f91bbda5d6e7932a7f20721d30907da7d006315ecf48",
       "path": "skills/project-memory/SKILL.md",
       "files": [
         "skills/project-memory/SKILL.md",
@@ -596,6 +596,8 @@
         "skills/project-memory/references/hierarchy.md",
         "skills/project-memory/references/privacy.md",
         "skills/project-memory/references/progressive.md",
+        "skills/project-memory/references/retention.md",
+        "skills/project-memory/references/runtime.md",
         "skills/project-memory/scripts/memory.py"
       ],
       "dependencies": [

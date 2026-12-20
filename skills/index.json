@@ -409,7 +409,7 @@
     },
     {
       "name": "project-memory",
-      "version": "9474fc9a79503a06b17673aa4b9e4b81e3bf0524bb1f114a4a876ac64bdbeeaa",
+      "version": "341f1065209b3d5f0381f91bbda5d6e7932a7f20721d30907da7d006315ecf48",
       "files": [
         "SKILL.md",
         "references/commands.md",
@@ -417,6 +417,8 @@
         "references/hierarchy.md",
         "references/privacy.md",
         "references/progressive.md",
+        "references/retention.md",
+        "references/runtime.md",
         "scripts/memory.py"
       ]
     },

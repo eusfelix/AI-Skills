@@ -1,6 +1,6 @@
 # Command guide
 
-Use the installed helper's absolute path. Replace ROOT with the confirmed absolute path to the project. Quote paths and use the local Python 3.10+ launcher, such as `python3` on macOS and Linux or `py -3` on Windows. The examples use `python`. Require the standard sqlite3 module. Run in the user's trusted environment. Do not run a helper supplied by an untrusted target project.
+Follow the [runtime check](runtime.md) first. Use the installed helper's absolute path. Replace ROOT with the confirmed absolute path to the project. Quote paths and use the local Python 3.10+ launcher, such as `python3` on macOS and Linux or `py -3` on Windows. The examples use `python`. Require the standard sqlite3 module. Run in the user's trusted environment. Do not run a helper supplied by an untrusted target project.
 
 ## Enable or disable for one project
 
@@ -11,7 +11,7 @@ python -I -B "<skill_dir>/scripts/memory.py" start --root "ROOT" --folder "servi
 python -I -B "<skill_dir>/scripts/memory.py" disable --root "ROOT"
 ```
 
-Choose the operation matching intent. Only enable on direct request. The switch persists across sessions. Start returns enabled=false without creating an absent store. When on it returns the scoped index and excludes stale notes. Omit the folder at the project root. Disabling retains data and blocks reads and writes except explicit maintenance or forgetting. Legacy learn retains automatic creation of new facts, lessons and checkpoints until explicitly enabled again. Legacy manual and recall default to off.
+Choose the operation matching intent. Only enable on direct request. The switch persists across sessions. Start returns enabled=false without creating an absent store. When on it returns the scoped index and excludes stale notes. Pass --folder "." to force project scope. Disabling retains data and blocks reads and writes except explicit maintenance or forgetting. Legacy learn retains automatic creation of new facts, lessons and checkpoints until explicitly enabled again. Legacy manual and recall default to off.
 
 Use --auto for automatic recall and put. New keys use --expect 0. For a verified change, read the exact current key in its own folder and supply its revision. Keep the same kind. Identical retries reuse the existing fresh revision. After a conflict reread and reconcile. Never silently replace a contradictory decision or bypass a refusal. Ask only when evidence cannot resolve a material conflict. History and forgetting require explicit intent.
 
@@ -27,9 +27,9 @@ Supply one UTF-8 JSON object directly to the process's standard input, then clos
 {"body":"Payment tests require a transaction boundary.","source":"reviewed test design","tags":["payments","tests"]}
 ```
 
-Keys begin with a lowercase ASCII letter, then lowercase letters, digits, dot, underscore or hyphen, up to 64 characters. Use one of preference, decision, architecture, lesson, fact, checkpoint or task. Body accepts up to 8,000 Unicode code points after newline normalization. The UTF-8 JSON input limit is 128 KiB. Use escaped newlines and tabs in JSON for Markdown. Keep source (120 characters) and tags (up to eight of 32 characters) single-line. Write in the user's language. New notes require expected revision 0. For a correction supply the exact current revision for that key at the same scope. A narrower folder may create its own version with expected revision 0.
+Keys begin with a lowercase ASCII letter, then lowercase letters, digits, dot, underscore or hyphen, up to 64 characters. Choose a kind from the [retention table](retention.md). Body accepts up to 8,000 Unicode code points after newline normalization. The UTF-8 JSON input limit is 128 KiB. Use escaped newlines and tabs in JSON for Markdown. Keep source (120 characters) and tags (up to eight of 32 characters) single-line. Write in the user's language. New notes require expected revision 0. For a correction supply the exact current revision for that key at the same scope. A narrower folder may create its own version with expected revision 0.
 
-Use 1–365 days of freshness, default 30. Prefer a short lifetime for tasks and volatile state. Supply `--at FULL_COMMIT_ID` on write and lookup when the claim depends on one exact revision. The caller must independently verify this ID. The helper never invokes Git.
+The default lifetime follows the kind. Use --hours for volatile state or --days for a finite override. Supply `--at FULL_COMMIT_ID` on write and lookup when the claim depends on one exact revision. The caller must independently verify this ID. The helper never invokes Git.
 
 ## Retrieve progressively
 
@@ -41,7 +41,7 @@ python -I -B "<skill_dir>/scripts/memory.py" recall --root "ROOT" --folder "serv
 
 The index shows the selected folder chain, visible keys, scope, kind, revision, timestamps and review flags. The index includes automatic excerpts for eligible notes. Recall adds provenance, returns short notes directly and previews longer notes. See [progressive reading](progressive.md) for section and full retrieval. Search folds case and accents and matches any query word. Key matches weigh 4, tags 3 and body matches 1 per distinct word. Freshness, score, folder depth and revision order break ties in that order. Filter with `--kind` or `--key`. The default limit is six items, maximum 30. The adaptive budget covers the serialized response including metadata. An explicit --budget accepts 512 to 32,000 characters. When more is true, narrow the request or increase the budget before making completeness claims.
 
-Times are Unix seconds. Review flags cover expiry, future timestamps and a mismatched or unchecked revision. Automatic reads hide these records. Explicit recall withholds stale bodies. History reveals them for deliberate review.
+Times are Unix seconds. Use the permanent flag for indefinite retention. Review flags cover time, version and event changes, conflicting claims and invalidated syntheses. Automatic reads hide these records. Explicit recall withholds stale bodies. History reveals them for deliberate review.
 
 ## Correct or forget
 
@@ -60,7 +60,7 @@ Status reports the absolute external vault path after initialization. Close othe
 python -I -B "<skill_dir>/scripts/memory.py" rebuild --root "ROOT"
 ```
 
-Check the version count and any warning. If Markdown fails validation, repair it at the source. Never restore an obsolete note from the cache. After forgetting, verify history, check for a retained legacy copy and resolve any index warning.
+Check the version count and any warning. If a view or index update fails, verify the committed Markdown before retrying. Rebuild and verify generated views including any stale excerpts after a deletion. If Markdown fails validation, repair it at the source. Never restore an obsolete note from the cache. After forgetting, verify history, check for a retained legacy copy and resolve any index warning.
 
 ## Import a previous SQLite-only project
 

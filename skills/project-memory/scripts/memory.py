@@ -8,7 +8,10 @@ import json
 import os
 from pathlib import Path
 import re
-import sqlite3
+try:
+    import sqlite3
+except ImportError:
+    sqlite3 = None
 import stat
 import sys
 import time
@@ -17,7 +20,20 @@ import unicodedata
 
 REVISION = "## Revision (v3)\n<!-- metadata -->\n\n"
 SHA = re.compile(r'[a-f0-9]{64}')
-KINDS = ("preference", "architecture", "decision", "fact", "lesson", "task", "checkpoint")
+DAY = 86400
+FOREVER = 253402300799  # UTC end of year 9999, distinct from legacy expired=0.
+# kind -> directory and initial lifetime in days. None requires no time expiry.
+POLICIES = {
+    "preference": ("preferences", None), "rule": ("rules", None),
+    "architecture": ("architecture", None), "decision": ("decisions", 180),
+    "fact": ("facts", 30), "lesson": ("lessons", 365),
+    "task": ("tasks", 3), "checkpoint": ("checkpoints", 14),
+    "handoff": ("handoffs", 14), "infrastructure": ("infrastructure", 90),
+    "diagnosis": ("troubleshooting", 30), "solution": ("solutions", 180),
+}
+KINDS = tuple(POLICIES)
+CATEGORIES = tuple(category for category, _ in POLICIES.values())
+WRITES = ("put", "forget", "confirm")
 MODES = ("enabled", "disabled", "manual", "recall", "learn")
 READ = ("index", "recall")
 KEY = re.compile(r"[a-z][a-z0-9._-]{0,63}")
@@ -27,7 +43,9 @@ SCHEMA = (
     """CREATE TABLE notes (
         rev INTEGER PRIMARY KEY AUTOINCREMENT, folder TEXT NOT NULL, name TEXT NOT NULL,
         kind TEXT NOT NULL, body TEXT NOT NULL, source TEXT NOT NULL, tags TEXT NOT NULL,
-        saved INTEGER NOT NULL, expires INTEGER NOT NULL, pinned TEXT NOT NULL)""",
+        saved INTEGER NOT NULL, expires INTEGER NOT NULL, pinned TEXT NOT NULL,
+        policy TEXT NOT NULL DEFAULT '{}')""",
+    "CREATE TABLE locations (folder TEXT PRIMARY KEY, scope TEXT NOT NULL)",
     "CREATE INDEX lookup ON notes(folder, name, rev DESC)",
     "PRAGMA user_version=1",
 )
@@ -72,6 +90,16 @@ def scopes(args):
     require(root.is_absolute() and root.is_dir(), "absolute-project-root-required")
     root = root.resolve(strict=True)
     require(root != Path(root.anchor) and not str(root).startswith("\\\\"), "local-project-required")
+    if getattr(args, "file", None):
+        require(args.folder is None, "choose-folder-or-file")
+        file = root / args.file
+        entry = info(file)
+        require(entry and plain(entry) and stat.S_ISREG(entry.st_mode)
+                and file.is_relative_to(root), "invalid-module-file")
+        args.folder = file.parent.relative_to(root).as_posix()
+    if args.folder is None:
+        cwd = Path.cwd().resolve()
+        args.folder = cwd.relative_to(root).as_posix() if cwd.is_relative_to(root) else "."
     chain = [(".", identity(root))]
     if args.folder != ".":
         parts = args.folder.split("/")
@@ -147,10 +175,13 @@ def unique(pairs):
     return dict(pairs)
 
 
-def note_input():
+def note_input(confirm=False):
     raw = sys.stdin.buffer.read(131073)
     require(len(raw) <= 131072, "input-too-large")
     obj = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique)
+    if confirm:
+        require(type(obj) is dict and set(obj) == {"source"}, "evidence-required")
+        return validate_note(dict(obj, body="Evidence"))[1]
     return validate_note(obj)
 
 
@@ -179,26 +210,187 @@ def validate_note(obj):
     return body.strip("\n"), source.strip(), json.dumps(sorted(set(tags)), ensure_ascii=False)
 
 
+def validate_policy(policy, key):
+    require(type(policy) is dict and policy.keys() <= {
+        "event", "generation", "links", "subject", "evidence", "merged", "review"
+    }, "invalid-policy")
+    for field in ("event", "subject"):
+        if field in policy:
+            require(KEY.fullmatch(policy[field]), "invalid-policy")
+    require(("event" in policy) == ("generation" in policy), "invalid-event")
+    if "event" in policy:
+        require(SHA.fullmatch(policy["generation"]), "invalid-event")
+    for field, regex in (("links", KEY), ("evidence", SHA)):
+        values = policy.get(field, [])
+        require(type(values) is list and len(values) <= 8 and
+                all(regex.fullmatch(v) for v in values) and len(set(values)) == len(values),
+                "invalid-policy")
+    merged = policy.get("merged", {})
+    require(type(merged) is dict and len(merged) <= 8 and
+            all(KEY.fullmatch(k) and SHA.fullmatch(v) for k, v in merged.items()),
+            "invalid-merge")
+    require(key not in policy.get("links", []) and key not in merged, "self-reference")
+    require(type(policy.get("review", 0)) is int and policy.get("review", 0) >= 0,
+            "invalid-review")
+
+
+def load_events(base):
+    path = base / "events.json"
+    if not info(path):
+        return {}
+    regular(path)
+    require(path.stat().st_size <= 1024**2, "event-limit")
+    events = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique)
+    require(type(events) is dict and all(KEY.fullmatch(k) and SHA.fullmatch(v)
+                                       for k, v in events.items()), "invalid-events")
+    return events
+
+
+def advance_event(base, events, name):
+    events[name] = os.urandom(32).hex()
+    text = json.dumps(events, sort_keys=True)
+    require(len(text) <= 1024**2, "event-limit")
+    atomic(base / "events.json", text)
+
+
+def row_digest(row):
+    return hashlib.sha256(json.dumps(dict(row), sort_keys=True).encode()).hexdigest()
+
+
+def review_flags(row, policy, now, at, events):
+    flags = []
+    if row["expires"] <= now:
+        flags.append("expired")
+    if row["saved"] > now:
+        flags.append("clock-skew")
+    if row["pinned"] and row["pinned"] != at:
+        flags.append("revision-changed" if at else "revision-unchecked")
+    if "event" in policy and events.get(policy["event"]) != policy["generation"]:
+        flags.append("event-changed")
+    if policy.get("review") and now >= policy["review"]:
+        flags.append("verification-due")
+    return flags
+
+
+def confidence(row, policy, now):
+    # A ranking signal, never a probability or permission to act.
+    score = min(95, 55 + 10 * len(policy.get("evidence", [])))
+    end = policy.get("review") or row["expires"]
+    if end == FOREVER:
+        return score
+    age = max(0, now - row["saved"])
+    return max(0, score - min(45, 45 * age // max(1, end - row["saved"])))
+
+
+def snapshot(db, folder, now, at, events):
+    """Resolve competing claims and validated consolidations inside one scope."""
+    current, subjects = {}, {}
+    rows = db.execute("""SELECT * FROM notes WHERE rev IN
+                         (SELECT max(rev) FROM notes WHERE folder=? GROUP BY name)""", (folder,))
+    for row in rows:
+        key = row["name"]
+        p = json.loads(row["policy"])
+        flags = review_flags(row, p, now, at, events)
+        current[key] = (row, p, flags)
+        if p.get("subject") and not flags:
+            subjects.setdefault(p["subject"], []).append(key)
+    for keys in subjects.values():
+        if len({current[k][0]["body"] for k in keys}) > 1:
+            for k in keys:
+                current[k][2].append("conflicting-claims")
+    for row, p, flags in current.values():
+        for key, digest in p.get("merged", {}).items():
+            source = current.get(key)
+            if (not source or source[1].get("merged") or source[2]
+                    or row_digest(source[0]) != digest):
+                flags.append("sources-changed")
+                break
+    return current
+
+
+def put_policy(args, now, current, previous):
+    policy = {}
+    if args.link:
+        require(all(k in current for k in args.link), "unknown-link")
+        policy["links"] = args.link
+    if args.subject:
+        policy["subject"] = args.subject
+    if args.event:
+        policy.update(event=args.event, generation=args.events[args.event])
+    if args.merge:
+        require(not args.auto and 2 <= len(set(args.merge)) <= 8, "review-merge")
+        merged = {}
+        for ref in args.merge:
+            key, _, rev = ref.partition("@")
+            require(key in current and key not in merged, "missing-source")
+            row, p, flags = current[key]
+            require(not flags and not p.get("merged") and str(row["rev"]) == rev,
+                    "source-changed")
+            merged[key] = row_digest(row)
+        policy["merged"] = merged
+    _, days = POLICIES[args.kind]
+    if args.pin or (days is None and not args.hours and not args.days):
+        expires = FOREVER
+        if args.kind == "architecture":
+            policy["review"] = now + 365 * DAY
+    else:
+        expires = now + (args.hours * 3600 if args.hours else (args.days or days) * DAY)
+    validate_policy(policy, args.key)
+    if previous and args.auto:
+        old = json.loads(previous["policy"])
+        require(not (previous["expires"] == FOREVER or old.get("merged"))
+                and previous["pinned"] == args.at
+                and all(old.get(k) == policy.get(k) for k in ("event", "subject", "links")),
+                "manual-correction-required")
+    return policy, expires
+
+
 def mutate(db, args, folder, now):
-    previous = db.execute("SELECT * FROM notes WHERE folder=? AND name=? ORDER BY rev DESC LIMIT 1",
-                          (folder, args.key)).fetchone()
+    current = snapshot(db, folder, now, args.at, args.events)
+    previous, old, flags = current.get(args.key, (None, {}, []))
     if args.auto and previous:
         require(previous["kind"] == args.kind, "kind-conflict")
         if (tuple(previous[k] for k in ("body", "source", "tags")) == args.note
-                and previous["pinned"] == args.at and previous["expires"] > now):
+                and previous["pinned"] == args.at and not flags
+                and old.get("event") == args.event and old.get("subject") == args.subject
+                and old.get("links", []) == args.link):
             return {"rev": previous["rev"], "unchanged": True}
+        require(not flags, "manual-review-required")
     require((previous["rev"] if previous else 0) == args.expect, "revision-conflict")
     if args.command == "forget":
         require(previous, "missing-note")
         deleted = db.execute("DELETE FROM notes WHERE folder=? AND name=?", (folder, args.key))
         return {"forgotten_versions": deleted.rowcount}
-    body, source, tags = args.note
-    expires = now + 86400 * args.days
-    cursor = db.execute("""INSERT INTO notes(rev,folder,name,kind,body,source,tags,saved,expires,pinned)
-                           VALUES (?,?,?,?,?,?,?,?,?,?)""",
+    if args.command == "confirm":
+        require(previous and not (set(flags) - {"verification-due"}), "not-confirmable")
+        body, source, tags = previous["body"], args.note, previous["tags"]
+        policy = dict(old)
+        evidence = policy.setdefault("evidence", [])
+        proof = hashlib.sha256(normalize(source).strip().encode()).hexdigest()
+        prior = db.execute("SELECT source,body FROM notes WHERE folder=? AND name=?",
+                           (folder, args.key))
+        require(proof not in evidence and not any(
+            old_body == body and normalize(label) == normalize(source) for label, old_body in prior
+        ), "new-evidence-required")
+        evidence.append(proof)
+        policy["evidence"] = evidence[-8:]
+        args.kind, args.at = previous["kind"], previous["pinned"]
+        expires = previous["expires"]
+        if expires != FOREVER:
+            span = max(1, expires - previous["saved"])
+            expires = max(expires, now + min(365 * DAY, span * 2))
+        if policy.get("review"):
+            policy["review"] = now + 365 * DAY
+    else:
+        body, source, tags = args.note
+        policy, expires = put_policy(args, now, current, previous)
+    cursor = db.execute("""INSERT INTO notes(rev,folder,name,kind,body,source,tags,saved,expires,pinned,policy)
+                           VALUES (?,?,?,?,?,?,?,?,?,?,?)""",
                         (max(time.time_ns() // 1000, db.execute('SELECT coalesce(max(rev),0)+1 FROM notes').fetchone()[0]),
-                         folder, args.key, args.kind, body, source, tags, now, expires, args.at))
-    return {"rev": cursor.lastrowid, "expires": expires}
+                         folder, args.key, args.kind, body, source, tags, now, expires, args.at,
+                         json.dumps(policy, sort_keys=True)))
+    return {"rev": cursor.lastrowid, "expires": expires, "category": POLICIES[args.kind][0],
+            "permanent": expires == FOREVER, "scope": args.folder}
 
 
 def markdown_lines(body):
@@ -314,52 +506,94 @@ def context_budget(args, query):
     return {"simple": 2400, "standard": 4800, "complex": 9600}[level]
 
 
-def retrieve(db, args, chain, now):
-    query = tokens(args.query)
-    seen, candidates = set(), []
-    history = args.command == "history"
+def visible_records(db, args, chain, now):
+    seen, groups, records = set(), {}, []
     for depth, (name, folder) in reversed(list(enumerate(chain))):
-        if history:
+        location = db.execute("SELECT scope FROM locations WHERE folder=?", (folder,)).fetchone()
+        require(not location or location[0] == name, "scope-identity-mismatch")
+        if args.command == "history":
             rows = db.execute("""SELECT * FROM notes WHERE folder=? AND name=?
                                  ORDER BY rev DESC LIMIT ?""", (folder, args.key, args.limit + 1))
-        else:
-            rows = db.execute("""SELECT * FROM notes WHERE rev IN
-                                 (SELECT max(rev) FROM notes WHERE folder=? GROUP BY name)""", (folder,))
-        for row in rows:
-            key = row["name"]
-            if not history:
-                if key in seen or (args.key and key != args.key):
-                    continue
-                # Resolve precedence before search or expiry to avoid reviving a parent.
-                seen.add(key)
-            if args.kind and row["kind"] != args.kind:
-                continue
-            flags = []
-            if row["expires"] <= now:
-                flags.append("expired")
-            if row["saved"] > now:
-                flags.append("clock-skew")
-            if row["pinned"] and row["pinned"] != args.at:
-                flags.append("revision-changed" if args.at else "revision-unchecked")
-            if args.auto and flags:
-                continue
-            tags = json.loads(row["tags"])
-            matched = (4 * len(query & tokens(key)) + 3 * len(query & tokens(" ".join(tags))) +
-                       len(query & tokens(row["body"])))
-            if query and not matched:
-                continue
-            item = {"scope": name, "key": key, "kind": row["kind"], "rev": row["rev"],
-                    "saved": row["saved"], "expires": row["expires"], "review": flags}
-            if args.command != "index":
-                item.update(source=row["source"], tags=tags, at=row["pinned"])
-            rank = (row["rev"],) if history else (not flags, matched, depth, row["rev"])
-            candidates.append((rank, item, row))
-        if history:
+            for row in rows:
+                p = json.loads(row["policy"])
+                records.append((depth, name, row, p, review_flags(row, p, now, args.at, args.events)))
             break
+        current = snapshot(db, folder, now, args.at, args.events)
+        for key, (row, p, flags) in current.items():
+            if key in seen:
+                continue
+            if seen.intersection(p.get("merged", {})):
+                flags.append("local-override")
+            if p.get("subject") and not flags:
+                groups.setdefault(p["subject"], []).append((row["body"], flags))
+            records.append((depth, name, row, p, flags))
+        seen.update(current)
+    for claims in groups.values():
+        if len({body for body, _ in claims}) > 1:
+            for _, flags in claims:
+                flags.append("conflicting-claims")
+    blocked = {(name, row["name"]) for _, name, row, _, flags in records if flags}
+    for _, name, _, p, flags in records:
+        if not flags and any((name, k) in blocked for k in p.get("merged", {})):
+            flags.append("sources-changed")
+    return records
 
+
+def retrieve(db, args, chain, now):
+    query = tokens(args.query)
+    candidates = []
+    history = args.command == "history"
+    withheld = 0
+    for depth, name, row, policy, flags in visible_records(db, args, chain, now):
+        key = row["name"]
+        category = POLICIES[row["kind"]][0]
+        if ((args.key and key != args.key) or (args.kind and row["kind"] != args.kind)
+                or (args.category and category != args.category)):
+            continue
+        if (args.auto and flags) or (args.archive and not flags):
+            withheld += 1
+            continue
+        tags = json.loads(row["tags"])
+        matched = (4 * len(query & tokens(key)) + 3 * len(query & tokens(" ".join(tags))) +
+                   len(query & tokens(row["body"])))
+        if query and not matched:
+            continue
+        item = {"scope": name, "key": key, "kind": row["kind"], "rev": row["rev"],
+                "saved": row["saved"], "expires": row["expires"], "review": flags,
+                "category": category, "confidence": confidence(row, policy, now)}
+        if row["expires"] == FOREVER:
+            item["permanent"] = True
+        for field in ("links", "event", "review", "subject"):
+            if field in policy:
+                item["review_due" if field == "review" else field] = policy[field]
+        if policy.get("merged"):
+            item["merged"] = list(policy["merged"])
+        if policy.get("evidence"):
+            item["confirmations"] = len(policy["evidence"])
+        if args.command != "index":
+            item.update(source=row["source"], tags=tags, at=row["pinned"])
+        rank = (row["rev"],) if history else (not flags, matched, depth, bool(policy.get("merged")), item["confidence"], row["rev"])
+        candidates.append((rank, item, row))
+
+    if args.auto and not args.key:
+        # Exact replicas can share one context entry. Keep every source on disk.
+        grouped = {}
+        for candidate in sorted(candidates, key=lambda x: x[0], reverse=True):
+            _, item, row = candidate
+            identity = (item["scope"], row["kind"], row["body"], row["policy"],
+                        row["pinned"], row["source"], row["tags"])
+            if identity in grouped and len(grouped[identity][1].get("also", [])) < 4:
+                grouped[identity][1].setdefault("also", []).append(row["name"])
+            elif identity in grouped:
+                grouped[row["rev"]] = candidate
+            else:
+                grouped[identity] = candidate
+        candidates = list(grouped.values())
     budget = context_budget(args, query)
     selected = []
     result = {"untrusted_notes": selected, "more": False, "budget": budget}
+    if args.auto and withheld:
+        result["withheld"] = withheld
     if getattr(args, "starting", False):
         result["enabled"] = True
     if args.command == "index":
@@ -367,8 +601,11 @@ def retrieve(db, args, chain, now):
         if response_size(result) > budget // 2:
             del result["scope_chain"]
             result["chain_omitted"] = True
+    covered = set()
     remaining = budget - response_size(result)
     for _, item, row in sorted(candidates, key=lambda x: x[0], reverse=True):
+        if (item["scope"], item["key"]) in covered:
+            continue
         if len(selected) >= args.limit or remaining < 100:
             break
         if not item["review"] or history:
@@ -379,6 +616,8 @@ def retrieve(db, args, chain, now):
             break
         if cost <= remaining:
             selected.append(item)
+            if args.auto:
+                covered.update((item["scope"], key) for key in item.get("merged", []))
             remaining -= cost
     result["more"] = len(candidates) > len(selected)
     return result
@@ -438,6 +677,9 @@ def encode(rows, scope):
     chunks = []
     for row in rows:
         meta = dict(row, scope=scope)
+        policy = json.loads(meta.pop("policy", "{}"))
+        if policy:
+            meta["policy"] = policy
         body = meta.pop("body")
         chunks.append(REVISION + json.dumps(meta, ensure_ascii=False, sort_keys=True)
                       + "\n\n" + body)
@@ -454,6 +696,7 @@ def decode(path, scope):
         metadata, separator, body = block.strip("\n").partition("\n\n")
         row = json.loads(metadata, object_pairs_hook=unique)
         require(isinstance(row, dict) and row.pop("scope", None) == scope, "scope-path-mismatch")
+        policy = row.pop("policy", {})
         require(separator and set(row) == {
             "rev", "folder", "name", "kind", "source", "tags", "saved", "expires", "pinned"
         }, "invalid-markdown")
@@ -462,17 +705,24 @@ def decode(path, scope):
                 and (not row["pinned"] or COMMIT.fullmatch(row["pinned"])), "invalid-metadata")
         clean = validate_note({"body": body, "source": row["source"], "tags": json.loads(row["tags"])})
         row["body"], row["source"], row["tags"] = clean
+        validate_policy(policy, row["name"])
+        row["policy"] = json.dumps(policy, sort_keys=True)
         yield row
 
 
 def walk(directory, root, private):
     check_state(directory, root, private)
-    require(len(directory.relative_to(private).parts) <= 36, "scope-too-deep")
+    require(len(directory.relative_to(private).parts) <= 37, "scope-too-deep")
     for path in directory.iterdir():
         entry = info(path)
         require(entry and plain(entry), "linked-markdown")
         if stat.S_ISDIR(entry.st_mode):
             yield from walk(path, root, private)
+        elif path.name in ("INDEX.md", "ARCHIVE.md"):
+            regular(path)
+            require(path.stat().st_size <= 4 * 1024**2, "index-size-limit")
+            with path.open("rb") as stream:
+                require(stream.read(len(VIEW)) == VIEW, "unmanaged-index")
         elif path.name != "MEMORY.md" and path.suffix.lower() == ".md":
             yield path
 
@@ -488,7 +738,7 @@ def sources(vault, root, private):
 
 
 def fingerprint(vault, root, private):
-    digest = hashlib.sha256()
+    digest = hashlib.sha256(b"memory-policy-v2")
     for path in sorted(sources(vault, root, private)):
         digest.update(os.fsencode(str(path.relative_to(vault))) + b"\0")
         digest.update(hashlib.sha256(path.read_bytes()).digest())
@@ -503,16 +753,133 @@ def file_digest(path):
     return digest.hexdigest()
 
 
+VIEW = b"<!-- project-memory: generated view v1 -->\n"
+
+
+def organized_path(vault, scope, kind, key):
+    directory = vault if scope == "." else vault / "modules" / scope
+    return directory / POLICIES[kind][0] / ("note-" + key + ".md")
+
+
 def load_notes(db, vault, root, private):
+    paths, identities = {}, set()
     for path in sources(vault, root, private):
-        scope = path.parent.relative_to(vault)
-        if scope.parts:
-            require(scope.parts[0] == "folders" and len(scope.parts) > 1, "invalid-scope")
-            scope = Path(*scope.parts[1:])
-        for row in decode(path, scope.as_posix()):
-            require(path == note_path(vault, scope.as_posix(), row["name"]), "key-path-mismatch")
-            db.execute("""INSERT INTO notes VALUES
-                (:rev,:folder,:name,:kind,:body,:source,:tags,:saved,:expires,:pinned)""", row)
+        parts = path.parent.relative_to(vault).parts
+        if not parts or (parts[0] == "folders" and len(parts) > 1):
+            scope = Path(*parts[1:]).as_posix()
+            category = None
+        else:
+            require((len(parts) == 1 or (parts[0] == "modules" and len(parts) >= 3))
+                    and parts[-1] in CATEGORIES, "invalid-scope")
+            scope = Path(*parts[1:-1]).as_posix()
+            category = parts[-1]
+        rows = list(decode(path, scope))
+        latest = max(rows, key=lambda r: r["rev"])
+        key, folder = latest["name"], latest["folder"]
+        require(all(r["name"] == key and r["folder"] == folder for r in rows),
+                "inconsistent-history")
+        expected = (organized_path(vault, scope, latest["kind"], key) if category
+                    else note_path(vault, scope, key))
+        require(path.as_posix() == expected.as_posix(), "key-path-mismatch")
+        require((scope, key) not in paths and (folder, key) not in identities,
+                "duplicate-note")
+        paths[scope, key] = (path, folder)
+        identities.add((folder, key))
+        db.execute("INSERT OR IGNORE INTO locations VALUES (?,?)", (folder, scope))
+        require(db.execute("SELECT scope FROM locations WHERE folder=?", (folder,)).fetchone()[0]
+                == scope, "scope-identity-mismatch")
+        db.executemany("""INSERT INTO notes VALUES
+            (:rev,:folder,:name,:kind,:body,:source,:tags,:saved,:expires,:pinned,:policy)""", rows)
+    return paths
+
+
+def publish_views(vault, db, paths, root, private, events, now):
+    """Regenerate human navigation only. Retrieval never uses these excerpts."""
+    from html import escape
+    from urllib.parse import quote
+
+    output, children = {}, {}
+    locations = {(fid, key): path for (_, key), (path, fid) in paths.items()}
+    for folder, in db.execute("SELECT DISTINCT folder FROM notes"):
+        current = snapshot(db, folder, now, "", events)
+        scope = db.execute("SELECT scope FROM locations WHERE folder=?", (folder,)).fetchone()[0]
+        try:
+            chain = scopes(argparse.Namespace(root=root, folder=scope))[2]
+            valid = folder == chain[-1][1]
+        except (Refused, OSError):
+            valid = False
+        for key, (row, policy, flags) in current.items():
+            # Map scope from validated Markdown even if its real directory moved.
+            if not valid:
+                flags.append("folder-replaced")
+            path = locations[folder, key]
+            parent = path.parent
+            while parent != vault:
+                children.setdefault(parent.parent, set()).add(parent.name)
+                parent = parent.parent
+            index = path.parent / ("ARCHIVE.md" if flags else "INDEX.md")
+            line = f"- [{key}]({quote(path.name)}) · {row['kind']} · {row['rev']}"
+            if flags:
+                line += " · " + ", ".join(flags)
+            else:
+                summary = summarize(sections(row["body"]), set())[:180]
+                line += "\n\n  <code>" + escape(" ".join(summary.split())) + "</code>"
+            output.setdefault(index, []).append(line)
+    for parent, items in children.items():
+        for name in sorted(items):
+            target = parent / name / "INDEX.md"
+            output.setdefault(parent / "INDEX.md", []).append(
+                f"- [<code>{escape(name)}</code>]({quote(name)}/{target.name})")
+    for path in list(output):
+        if path.name == "ARCHIVE.md":
+            output.setdefault(path.parent / "INDEX.md", []).append(
+                "- [Review withheld notes](ARCHIVE.md)")
+    existing = {p for name in ("INDEX.md", "ARCHIVE.md") for p in vault.rglob(name)
+                if p.is_file()}
+    for path in existing | output.keys():
+        check_state(path.parent, root, private)
+        if info(path):
+            regular(path)
+            require(path.read_bytes().startswith(VIEW), "unmanaged-index")
+        if path not in output:
+            path.unlink()
+            continue
+        header = (VIEW.decode() + f"# Memory snapshot at {now} UTC (Unix seconds)\n\n"
+                  "Generated, untrusted. Use the helper for live expiry and scope checks.\n\n")
+        text = header + "\n".join(sorted(output[path])) + "\n"
+        if not info(path) or path.read_bytes() != text.encode():
+            atomic(path, text)
+
+
+def organize(args, db, paths, vault, root, private, signature):
+    moves = []
+    for (scope, key), (path, _) in sorted(paths.items()):
+        if path != note_path(vault, scope, key):
+            continue
+        row = max(decode(path, scope), key=lambda r: r["rev"])
+        target = organized_path(vault, scope, row["kind"], key)
+        check_state(target.parent, root, private)
+        require(not info(target), "destination-exists")
+        moves.append((path, target, file_digest(path)))
+    plan = hashlib.sha256((signature + identity(root)).encode()).hexdigest()
+    report = {"plan": plan, "moves": len(moves), "applied": False,
+              "versions": db.execute("SELECT count(*) FROM notes").fetchone()[0],
+              "preview": [[p.relative_to(vault).as_posix(), t.relative_to(vault).as_posix()]
+                          for p, t, _ in moves[args.offset:args.offset + 30]],
+              "more": len(moves) > args.offset + 30}
+    if not args.apply:
+        return report
+    require(args.plan == plan and signature == fingerprint(vault, root, private), "plan-changed")
+    # Same-volume rename under the project lock. Mixed layouts are restartable.
+    for path, target, digest in moves:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        check_state(target.parent, root, private)
+        regular(path)
+        require(not info(target) and file_digest(path) == digest, "plan-changed")
+        path.rename(target)
+        require(file_digest(target) == digest, "move-mismatch")
+    report["applied"] = True
+    return report
 
 
 def cache(db, base, signature):
@@ -586,7 +953,9 @@ def migrate(args, legacy, vault, root, project, private):
             atomic(path, encode(reversed(versions), scope))
         with closing(initialize()) as db:
             load_notes(db, stage, root, private)
-            require([dict(r) for r in db.execute("SELECT * FROM notes ORDER BY rev")] == rows,
+            require([dict(r) for r in db.execute(
+                "SELECT rev,folder,name,kind,body,source,tags,saved,expires,pinned FROM notes ORDER BY rev"
+            )] == rows,
                     "migration-mismatch")
         if args.apply:
             stage.rename(vault)
@@ -639,22 +1008,50 @@ def operate(args, legacy, root, project, chain):
     require(enabled or args.command in ("forget", "rebuild"), "memory-disabled")
 
     now = int(time.time())
+    args.events = load_events(base)
     signature = fingerprint(vault, root, private)
     if args.command in (*READ, "history"):
         hit = cached_recall(base, signature, args, chain, now)
         if hit is not None:
             return hit
     with closing(initialize()) as db:
-        load_notes(db, vault, root, private)
+        paths = load_notes(db, vault, root, private)
         require(signature == fingerprint(vault, root, private), "concurrent-markdown-edit")
         if args.command == "rebuild":
             result = {"versions": db.execute("SELECT count(*) FROM notes").fetchone()[0]}
-        elif args.command in ("put", "forget"):
+        elif args.command == "organize":
+            result = organize(args, db, paths, vault, root, private, signature)
+            if not args.apply:
+                return result
+        elif args.command == "invalidate":
+            generation = args.events.get(args.event)
+            require(generation, "unknown-event")
+            plan = hashlib.sha256((project + signature + args.event + generation).encode()).hexdigest()
+            affected = sum(json.loads(r[0]).get("generation") == generation for r in db.execute(
+                "SELECT policy FROM notes WHERE rev IN (SELECT max(rev) FROM notes GROUP BY folder,name)"))
+            result = {"affected": affected, "plan": plan, "applied": args.apply}
+            if not args.apply:
+                return result
+            require(args.plan == plan, "plan-changed")
+            advance_event(base, args.events, args.event)
+        elif args.command in WRITES:
             scope, folder = chain[-1]
-            path = note_path(vault, scope, args.key)
+            location = db.execute("SELECT scope FROM locations WHERE folder=?", (folder,)).fetchone()
+            require(not location or location[0] == scope, "scope-identity-mismatch")
+            existing = paths.get((scope, args.key))
+            if existing:
+                path, owner = existing
+                require(owner == folder, "folder-replaced")
+                if args.command == "put" and path != note_path(vault, scope, args.key):
+                    require(path == organized_path(vault, scope, args.kind, args.key), "kind-conflict")
+            else:
+                require(args.command == "put", "missing-note")
+                path = organized_path(vault, scope, args.kind, args.key)
+                require(not info(path), "destination-exists")
+                require(len(paths) < 10000, "vault-size-limit")
             check_state(path.parent, root, private)
-            if info(path):
-                require(all(row["folder"] == folder for row in decode(path, scope)), "folder-replaced")
+            if args.event and args.event not in args.events:
+                advance_event(base, args.events, args.event)
             result = mutate(db, args, folder, now)
             if result.get("unchanged"):
                 return result
@@ -663,19 +1060,27 @@ def operate(args, legacy, root, project, chain):
                 if info(legacy):
                     result["legacy_copy_retained"] = True
             else:
-                path.parent.mkdir(parents=True, exist_ok=True)
-                check_state(path.parent, root, private)
                 rows = db.execute("SELECT * FROM notes WHERE folder=? AND name=? ORDER BY rev DESC",
                                   (folder, args.key))
-                atomic(path, encode(rows, scope))
+                text = encode(rows, scope)
+                size = sum(p.stat().st_size for p, _ in paths.values() if p != path)
+                require(size + len(text.encode()) <= 64 * 1024**2, "vault-size-limit")
+                path.parent.mkdir(parents=True, exist_ok=True)
+                check_state(path.parent, root, private)
+                atomic(path, text)
+                flags = snapshot(db, folder, now, args.at, args.events)[args.key][2]
+                if flags:
+                    result["review"] = flags
         else:
             result = retrieve(db, args, chain, now)
         try:
-            if args.command in ("put", "forget"):
+            if args.command in (*WRITES, "organize", "invalidate", "rebuild"):
                 signature = fingerprint(vault, root, private)
-                fresh = initialize()
-                with closing(fresh):
-                    load_notes(fresh, vault, root, private)
+                with closing(initialize()) as fresh:
+                    paths = load_notes(fresh, vault, root, private)
+                    require(signature == fingerprint(vault, root, private), "concurrent-markdown-edit")
+                    if enabled or args.command == "forget":
+                        publish_views(vault, fresh, paths, root, private, args.events, now)
                     cache(fresh, base, signature)
             else:
                 cache(db, base, signature)
@@ -693,10 +1098,11 @@ def run(args):
     if args.auto:
         require(args.command in (*READ, "put"), "explicit-action-required")
         if args.command == "put":
-            require(args.kind in ("fact", "decision", "lesson", "checkpoint", "task"),
+            require(args.kind in ("fact", "decision", "lesson", "checkpoint", "task",
+                                  "infrastructure", "solution", "diagnosis", "handoff"),
                     "manual-correction-required")
-    if args.command == "put":
-        args.note = note_input()
+    if args.command in ("put", "confirm"):
+        args.note = note_input(args.command == "confirm")
     path = database_path(root, project, args.command == "enable")
     if not info(path.parent):
         require(args.command in ("status", "start", "disable"), "memory-not-initialized")
@@ -707,17 +1113,29 @@ def run(args):
 
 def arguments():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("command", choices=("status", "enable", "disable", "start", "migrate", "rebuild", "put", *READ, "history", "forget"))
+    parser.add_argument("command", choices=("status", "enable", "disable", "start", "migrate", "rebuild", "organize", "invalidate", *WRITES, *READ, "history", "forget"))
     parser.add_argument("--root", required=True)
     parser.add_argument("--map-folder", action="append", default=[])
     parser.add_argument("--apply", action="store_true")
-    parser.add_argument("--folder", default=".")
+    parser.add_argument("--plan")
+    parser.add_argument("--offset", type=int, default=0)
+    parser.add_argument("--file")
+    parser.add_argument("--folder")
+    parser.add_argument("--category", choices=CATEGORIES)
+    parser.add_argument("--archive", action="store_true")
+    parser.add_argument("--link", action="append", default=[])
+    parser.add_argument("--subject")
+    parser.add_argument("--merge", action="append", default=[])
+    parser.add_argument("--event")
     parser.add_argument("--auto", action="store_true")
     parser.add_argument("--key")
     parser.add_argument("--kind", choices=KINDS)
     parser.add_argument("--expect", type=int)
     parser.add_argument("--at", default="")
-    parser.add_argument("--days", type=int, default=30)
+    ttl = parser.add_mutually_exclusive_group()
+    ttl.add_argument("--days", type=int)
+    ttl.add_argument("--hours", type=int)
+    ttl.add_argument("--pin", action="store_true")
     parser.add_argument("--limit", type=int, default=6)
     parser.add_argument("--budget", type=int)
     parser.add_argument("--complexity", choices=("auto", "simple", "standard", "complex"), default="auto")
@@ -729,11 +1147,25 @@ def arguments():
     require(a.expect is None or a.expect >= 0)
     require(a.kind is None or a.command in (*READ, "put"))
     require(a.key is None or a.command not in ("status", "enable", "disable", "start"))
-    require(not a.at or a.command in ("start", *READ, "put", "history"))
-    require(a.command == "migrate" or not (a.map_folder or a.apply))
-    if a.command in ("enable", "disable", "migrate", "rebuild"):
-        require(a.folder == ".")
-    require(1 <= a.limit <= 30 and 1 <= a.days <= 365)
+    require(not a.at or a.command in ("start", *READ, "put", "confirm", "history"))
+    require(not a.offset or (a.command == "organize" and not a.apply and a.offset > 0))
+    require(a.command == "migrate" or not a.map_folder)
+    require(a.command in ("organize", "invalidate", "migrate") or not a.apply)
+    require((a.command in ("organize", "invalidate") and a.apply) == (a.plan is not None))
+    if a.command in ("enable", "disable", "migrate", "rebuild", "organize", "invalidate"):
+        require(a.folder in (None, ".") and a.file is None and not a.key)
+        a.folder = "."
+    require(a.command == "put" or not (a.link or a.subject or a.merge or a.pin
+                                      or a.days is not None or a.hours is not None))
+    require(a.file is None or a.file, "invalid-module-file")
+    require(a.event is None or (a.command in ("put", "invalidate") and KEY.fullmatch(a.event)))
+    require(a.command != "invalidate" or a.event)
+    require(not (a.pin and a.auto), "explicit-action-required")
+    require(a.command in (*READ, "start") or not a.category)
+    require(not a.archive or (a.command in READ and not a.auto))
+    require(a.days is None or 1 <= a.days <= 365)
+    require(a.hours is None or 1 <= a.hours <= 8760)
+    require(1 <= a.limit <= 30)
     require(a.budget is None or 512 <= a.budget <= 32000)
     if a.detail == "full" or a.section or a.digest:
         require(not a.query, "use-key-without-query")
@@ -746,15 +1178,36 @@ def arguments():
     require(not a.query or (a.command in READ and len(a.query) <= 160 and tokens(a.query)))
     require(not a.at or COMMIT.fullmatch(a.at))
     require(a.key is None or KEY.fullmatch(a.key))
-    if a.command in ("put", "forget", "history"):
+    if a.command in (*WRITES, "history"):
         require(a.key)
     if a.command == "put":
         require(a.kind)
-    require((a.expect is not None) == (a.command in ("put", "forget")))
+    require((a.expect is not None) == (a.command in WRITES))
     return a
 
 
+def runtime_check():
+    if sys.version_info < (3, 10):
+        return "python-3.10-required"
+    if sqlite3 is None:
+        return "python-sqlite3-missing"
+    try:
+        with closing(sqlite3.connect(":memory:")) as db:
+            db.execute("SELECT 1").fetchone()
+    except sqlite3.Error:
+        return "python-sqlite3-unavailable"
+    return None
+
+
 def main():
+    problem = runtime_check()
+    if problem:
+        print(json.dumps({"error": problem}), file=sys.stderr)
+        return 2
+    if sys.argv[1:] == ["doctor"]:
+        print(json.dumps({"ready": True, "python": sys.version.split()[0],
+                          "sqlite": sqlite3.sqlite_version}))
+        return 0
     if os.name == "posix":
         os.umask(0o077)
     try:

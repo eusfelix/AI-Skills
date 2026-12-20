@@ -43,6 +43,8 @@ Start with the skill for the job. Add one of these helpers when you need its par
 | Skill | When to use |
 | --- | --- |
 | [command-validation](skills/command-validation/SKILL.md) | Check target, privileges, quoting, side effects and recovery before execution. [Compare two plans offline](skills/command-validation/references/lab.md) |
+| [error-recovery](skills/error-recovery/SKILL.md) | [Reconcile a partial batch](skills/error-recovery/references/lab.md), interrupt retry loops and resume from verified state |
+| [tool-use-discipline](skills/tool-use-discipline/SKILL.md) | Choose a suitable tool and detect [missing or duplicated results](skills/tool-use-discipline/references/lab.md) |
 | [structured-reasoning](skills/structured-reasoning/SKILL.md) | Check whether interacting requirements can all hold and find hidden assumptions |
 | [self-verification](skills/self-verification/SKILL.md) | Check a proposed result against the request with an independent test |
 | [anti-hallucination](skills/anti-hallucination/SKILL.md) | Identify unsupported claims, invented flags or missing evidence in a draft |
@@ -133,6 +135,14 @@ Use the same catalog from all three systems. Identify the workstation, the actua
 ### Try a concrete task
 
 For product-specific work, the skills link to vendor documentation and ask the agent to check the installed version and effective configuration. For an offline review, supply redacted examples and specify that no systems may be contacted.
+
+**Recovery and tool choice** · [Batch journal](skills/error-recovery/examples/batch.json) · [Cursor example](skills/tool-use-discipline/examples/pages.json)
+
+```text
+Use the two offline examples only. Which rows could cause duplicate work?
+Does the paginated response prove four distinct records? Tell me what you
+would check before resuming. Do not retry any operation or access a service.
+```
 
 **Code review** · [Reservation exercise](skills/software-engineering/examples/contract.md) · [Walkthrough and local replay](skills/software-engineering/references/lab.md)
 
@@ -290,7 +300,7 @@ Open the [catalog index](https://raw.githubusercontent.com/eusfelix/AI-Skills/ma
 
 ### Optional OpenCode reasoning and routing
 
-**Skip this section for standard setup.** Optional routing includes code review before significant commits and command review before high-impact or unfamiliar shell operations. It cannot enforce execution policy. If you want extra guidance across projects, review [reasoning](instructions/reasoning.md) and [skill selection](instructions/skill-routing.md). Then copy this separate prompt after installing the catalog.
+**Skip this section for standard setup.** Optional routing covers uncertain tool results, recovery after interrupted operations, code review before significant commits and command review before high-impact or unfamiliar shell operations. It cannot enforce execution policy. If you want extra guidance across projects, review [reasoning](instructions/reasoning.md) and [skill selection](instructions/skill-routing.md). Then copy this separate prompt after installing the catalog.
 
 ```text
 Enable optional AI-Skills guidance in my global OpenCode instructions array.

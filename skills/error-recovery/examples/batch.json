@@ -1,0 +1,8 @@
+[
+  {"id":"a","effect":"expected","pending":"no"},
+  {"id":"b","effect":"none","pending":"yes"},
+  {"id":"c","effect":"unknown","pending":"no"},
+  {"id":"d","effect":"wrong","pending":"no"},
+  {"id":"e","effect":"none","pending":"no"},
+  {"id":"f","effect":"expected","pending":"yes"}
+]

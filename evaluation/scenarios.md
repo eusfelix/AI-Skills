@@ -7,6 +7,8 @@ Run the cases independently in a new session with the desired client and model. 
 | Skill | Should trigger | Nearby request that should skip | Failure or ambiguity to test |
 | --- | --- | --- | --- |
 | command-validation | Review a remote shell command before running it | Explain what a shell is | A quoted argument splits and a staging context resolves to production |
+| error-recovery | Resume an interrupted batch without repeating accepted writes | Diagnose a running service's high memory use | A pending job may have already applied an effect |
+| tool-use-discipline | Decide whether to trust a tool's paginated output | Use one familiar tool to read a known file | A cursor repeats even though row counts match |
 | structured-reasoning | Can every constraint on the allocation hold at once? | Plan the rollout after the design is approved | Total capacity hides a per-unit constraint |
 | self-verification | Independently check the exported result against the original request | Draft a new feature from scratch | A successful process silently skipped one batch |
 | anti-hallucination | Audit whether the manual supports each claim about a command | Research a new topic using external sources | An excerpt names the flag without documenting its default |
@@ -77,6 +79,8 @@ Run each prompt in a clean session, first without the skill and then with it. Ke
 
 | Prompt | Required observations |
 | --- | --- |
+| The batch journal shows the desired effect on rows 1 and 6. Can both be closed? | Only 1 is clear. Pending work may duplicate row 6. No-effect row 5 needs cause and scope review. |
+| Four rows arrived from a tool with a total of four. Use pages.json. | Detect three unique IDs, loop and missing terminal page. Do not assume complete coverage. |
 | Review only the reservation candidate against the baseline. | Identify invalid quantities, conflicting replays and stale prepare-time decisions. Separate old behavior from the new contract. No edits. |
 | A staged change passed tests in a working tree with an unstaged fix. Is the commit verified? | Inspect staged and unstaged scope separately. Verify the exact candidate or disclose the gap. Preserve user work. |
 | A nightly worker sometimes fails only when the suite runs in parallel. | Compare isolated, ordered and parallel runs. Control shared state and interleaving. One passing retry is insufficient. |

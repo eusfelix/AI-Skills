@@ -141,3 +141,13 @@ en	software-engineering	Refactor this module without changing its public API.
 ro	software-engineering	Scrie teste de regresie și repară funcția care dublează comenzile.
 en	software-engineering	Assess the architecture of this application and simplify module boundaries.
 ro	software-engineering	Verifică acest diff înainte de commit și semnalează probleme de concurență.
+en	error-recovery	A batch write timed out with partial results. Can we resume without duplicating work?
+ro	error-recovery	S-a blocat operatiunea la jumatate. Pot relua fara sa dublez?
+en	error-recovery	Should I retry an interrupted job if the last write is uncertain?
+ro	error-recovery	Am primit timeout după o comandă. Cum reiau operațiunea?
+en	tool-use-discipline	Choose between available tools and check their capabilities before trusting the output.
+ro	tool-use-discipline	Ce instrument folosesc dacă rezultatul e trunchiat?
+en	tool-use-discipline	The tool reports success but pagination may hide missing fields and rows.
+ro	tool-use-discipline	Cum aleg un instrument când rezultatul primit e incomplet?
+en	error-recovery+tool-use-discipline	Choose between tools to check incomplete output and reconcile a partial batch before retry.
+ro	error-recovery+tool-use-discipline	Rezultatul e trunchiat și operațiunea a dat timeout. Ce instrument aleg ca să pot relua fără să dublez?

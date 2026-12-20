@@ -1,0 +1,7 @@
+{
+  "total": 4,
+  "pages": [
+    {"snapshot":"v7","cursor":null,"next":"p2","ids":["a","b"]},
+    {"snapshot":"v7","cursor":"p2","next":"p2","ids":["b","c"]}
+  ]
+}

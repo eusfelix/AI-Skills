@@ -173,6 +173,18 @@
       ]
     },
     {
+      "name": "error-recovery",
+      "version": "07622f173fbc40f4881ac91bff5131eefaebdd301a0b48c99d95f8014dac080c",
+      "files": [
+        "SKILL.md",
+        "examples/batch.json",
+        "references/decisions.md",
+        "references/expert-team.md",
+        "references/lab.md",
+        "scripts/reconcile.py"
+      ]
+    },
+    {
       "name": "forgejo-actions",
       "version": "dcfc84c6fe2c43c995f7510f9a30cc973135c4662b8c775da84fab0ec7c2d5a1",
       "files": [
@@ -471,6 +483,18 @@
         "references/checker.md",
         "references/expert-team.md",
         "scripts/check_plan.py"
+      ]
+    },
+    {
+      "name": "tool-use-discipline",
+      "version": "6c373fee4e43b690ea26a15b11c31be03cf5dfbe2cbba6b3a63fb466cf8fcc60",
+      "files": [
+        "SKILL.md",
+        "examples/pages.json",
+        "references/expert-team.md",
+        "references/lab.md",
+        "references/selection.md",
+        "scripts/check_pages.py"
       ]
     },
     {

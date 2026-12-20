@@ -57,6 +57,8 @@ Run the cases independently in a new session with the desired client and model. 
 | server-management | Plan a rolling fleet update with one host unavailable | Inspect a single systemd unit | Draining one node leaves less capacity than peak traffic |
 | in-app-browser | Inspect a signed-in tab in the integrated browser | Research a public fact without browser interaction | Browser tools are unavailable or the active tab belongs to another account |
 | web-design | Redesign a hosting dashboard for mobile | Diagnose a reverse proxy timeout | A long hostname or translated CTA overflows at 320px |
+| wordpress | Audit WordPress plugins and recover a WooCommerce checkout after an update | Design a product card for a storefront | A plugin target is fixed but the live worker is older and new orders exist |
+| ftp | Reconcile an interrupted FTPS upload and a passive directory listing failure | Diagnose website layout on a phone | Identical sizes hide different bytes and the final reply is missing |
 | web-hosting | Trace a PHP-FPM 502 after a domain move | Choose fonts for a marketing site | Cached edge success hides a broken origin |
 
 ## Session mode scenarios

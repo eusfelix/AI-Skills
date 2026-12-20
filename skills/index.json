@@ -217,6 +217,19 @@
       ]
     },
     {
+      "name": "ftp",
+      "version": "e1d3024f8eb420f3cc4f64e4e578b8d12f657011b52efa1a6b1df39ec02a9216",
+      "files": [
+        "SKILL.md",
+        "examples/transfer.json",
+        "references/clients.md",
+        "references/expert-team.md",
+        "references/failures.md",
+        "references/planning.md",
+        "scripts/plan_transfer.py"
+      ]
+    },
+    {
       "name": "git-forgejo",
       "version": "a84f21de317dd64bf388de70f726b4d769f1f2f97a4eab6625d0c47f1e3baf24",
       "files": [
@@ -613,6 +626,19 @@
         "references/identity.md",
         "references/server.md",
         "references/servicing.md"
+      ]
+    },
+    {
+      "name": "wordpress",
+      "version": "ab3f21223220a72e171b164c9c2585a9cd50e5b21093a36777453636465f0c23",
+      "files": [
+        "SKILL.md",
+        "examples/patch.json",
+        "references/expert-team.md",
+        "references/release.md",
+        "references/repair.md",
+        "references/security.md",
+        "scripts/check_patch.py"
       ]
     }
   ]

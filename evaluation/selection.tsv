@@ -161,3 +161,17 @@ en	project-memory	Enable memory for this project.
 ro	project-memory	Activează memoria pentru acest proiect.
 en	project-memory	Disable project memory.
 ro	project-memory	Dezactivează memoria pentru proiectul curent.
+en	wordpress	Audit WordPress core and repair broken plugins after an upgrade.
+ro	wordpress	Repară eroarea critică din wp-admin după actualizarea unui plugin.
+en	wordpress	WooCommerce checkout fails after a theme update. Diagnose and repair.
+ro	wordpress	Verifică vulnerabilitățile cunoscute și patch-urile de securitate WordPress.
+en	wordpress	Check WP-CLI multisite migration and WooCommerce upgrade compatibility.
+ro	wordpress	Nu mai intru în wp-admin după actualizarea WooCommerce.
+en	ftp	Troubleshoot an FTPS directory listing that hangs in passive mode.
+ro	ftp	Nu merge listarea fișierelor prin FTP și apare 425.
+en	ftp	Resume an interrupted FTP upload without overwriting existing files.
+ro	ftp	Încarcă fișierele prin FTPS fără să suprascrii nimic.
+en	ftp	FileZilla gives error 550 on download from FTP.
+ro	ftp	Primesc eroarea 530 în FileZilla la conectarea FTP.
+en	wordpress+ftp	Repair a WordPress plugin after an interrupted FTPS upload.
+ro	wordpress+ftp	Repară WordPress după actualizarea unui plugin și verifică transferul FTP în FileZilla.

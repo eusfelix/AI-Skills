@@ -81,6 +81,8 @@ Start with the skill for the job. Add one of these helpers when you need its par
 | [mail-server-management](skills/mail-server-management/SKILL.md) | Trace Exim, Postfix and Dovecot deliveries, diagnose spam and blocklists, inspect SPF, DKIM and DMARC |
 | [home-assistant](skills/home-assistant/SKILL.md) | Debug automations, templates, MQTT and radio networks, reconcile energy data and plan recovery |
 | [cpanel-whm](skills/cpanel-whm/SKILL.md) | Manage hosting accounts, transfers, PHP, AutoSSL, DNS, mail and recovery |
+| [wordpress](skills/wordpress/SKILL.md) | Audit and repair WordPress, rehearse WooCommerce upgrades and [verify known security fixes](skills/wordpress/references/security.md) |
+| [ftp](skills/ftp/SKILL.md) | Plan FTP and FTPS transfers, [compare inventories](skills/ftp/references/planning.md), diagnose failed listings and verify interrupted uploads |
 | [web-hosting](skills/web-hosting/SKILL.md) | Diagnose TLS, virtual hosts, PHP-FPM, reverse proxies and 502 errors |
 | [proxmox](skills/proxmox/SKILL.md) | Plan fleet maintenance, [node evacuation](skills/proxmox/references/drain.md), [disk layouts](skills/proxmox/references/disks.md), [performance](skills/proxmox/references/performance.md) and [Proxmox Backup Server](skills/proxmox/references/pbs.md) |
 | [database-operations](skills/database-operations/SKILL.md) | Investigate slow SQL, locks, replication lag and production migrations |
@@ -158,6 +160,17 @@ Try these offline exercises with synthetic data. Each runs with Python 3.10+ and
 - [Proxmox placement](skills/proxmox/references/drain.md#find-a-candidate) looks for an eligible destination for every guest, respecting reserved RAM.
 - [Fleet maintenance](skills/server-management/references/resilience.md) tests the proposed wave against a second failure, including a whole zone.
 - [Recovery timing](skills/backup-recovery/references/timing.md) finds a common recovery point across gaps and checks whether even ideal parallel work misses the deadline.
+
+### WordPress recovery with file access only
+
+Try this prompt with the [patch evidence](skills/wordpress/examples/patch.json) and [file inventories](skills/ftp/examples/transfer.json). Both exercises intentionally contain unresolved issues.
+
+```text
+After a plugin update, checkout fails. Only FTPS is available and the last
+upload lost its final reply. Review these examples offline. Which files can
+be skipped? Which patch still lacks proof? Explain what must be verified
+before any rollback that might affect new orders. Do not connect or write.
+```
 
 ### Try a concrete task
 

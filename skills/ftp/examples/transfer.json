@@ -1,0 +1,48 @@
+{
+  "direction": "upload",
+  "complete": true,
+  "local": [
+    {
+      "path": "assets/logo.svg",
+      "bytes": 120,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "path": "assets/style.css",
+      "bytes": 90,
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    },
+    {
+      "path": "docs/ghid nou.txt",
+      "bytes": 50,
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+    },
+    {
+      "path": "index.html",
+      "bytes": 100,
+      "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    }
+  ],
+  "remote": [
+    {
+      "path": "assets/logo.svg",
+      "bytes": 120,
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    {
+      "path": "assets/style.css",
+      "bytes": 90,
+      "sha256": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+    },
+    {
+      "path": "index.html",
+      "bytes": 100,
+      "sha256": null
+    },
+    {
+      "path": "uploads/photo.jpg",
+      "bytes": 500,
+      "sha256": null
+    }
+  ]
+}

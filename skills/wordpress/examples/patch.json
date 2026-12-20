@@ -1,0 +1,25 @@
+{
+  "restore_tested": true,
+  "staging_passed": true,
+  "incident": false,
+  "items": [
+    {
+      "component": "example-cart",
+      "advisory": "LAB-01",
+      "fixed": "2.10.0",
+      "target": "2.10.1",
+      "running": "2.9.9",
+      "same_line": true,
+      "retested": false
+    },
+    {
+      "component": "example-theme",
+      "advisory": "LAB-02",
+      "fixed": "1.4",
+      "target": "1.4",
+      "running": "1.4.0",
+      "same_line": true,
+      "retested": true
+    }
+  ]
+}

@@ -319,6 +319,24 @@
       ]
     },
     {
+      "id": "ftp",
+      "description": "Transfer, upload, download, resume or synchronize files over FTP and FTPS. Troubleshoot FileZilla, explicit TLS, passive mode, directory listing, 425, 530 and 550 errors. „Nu merge listarea pe FTP”, „încarcă fișierele prin FTPS fără să suprascrii”. Distinguish SSH-based SFTP. For wp-admin and plugin repair use wordpress.",
+      "version": "e1d3024f8eb420f3cc4f64e4e578b8d12f657011b52efa1a6b1df39ec02a9216",
+      "path": "skills/ftp/SKILL.md",
+      "files": [
+        "skills/ftp/SKILL.md",
+        "skills/ftp/examples/transfer.json",
+        "skills/ftp/references/clients.md",
+        "skills/ftp/references/expert-team.md",
+        "skills/ftp/references/failures.md",
+        "skills/ftp/references/planning.md",
+        "skills/ftp/scripts/plan_transfer.py"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
       "id": "git-forgejo",
       "description": "Use for Git commits, branches, merge conflicts, pull requests, releases and Forgejo repository operations. Trace a failed push mirror or diverging history. „De ce nu se sincronizează repository-ul pe GitHub?” For a failing CI job or runner use forgejo-actions.",
       "version": "a84f21de317dd64bf388de70f726b4d769f1f2f97a4eab6625d0c47f1e3baf24",
@@ -870,6 +888,24 @@
         "skills/windows-management/references/identity.md",
         "skills/windows-management/references/server.md",
         "skills/windows-management/references/servicing.md"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
+      "id": "wordpress",
+      "description": "Administer, audit, repair and upgrade WordPress and WooCommerce. Diagnose wp-admin lockouts, critical errors, failed updates, plugin conflicts, themes, WP-CLI, multisite, migrations and known vulnerability patches. „Repară eroarea critică după actualizarea unui plugin”, „audit de securitate WordPress”. For proxy or PHP-FPM outages use web-hosting. For FTP transfers pair with ftp.",
+      "version": "ab3f21223220a72e171b164c9c2585a9cd50e5b21093a36777453636465f0c23",
+      "path": "skills/wordpress/SKILL.md",
+      "files": [
+        "skills/wordpress/SKILL.md",
+        "skills/wordpress/examples/patch.json",
+        "skills/wordpress/references/expert-team.md",
+        "skills/wordpress/references/release.md",
+        "skills/wordpress/references/repair.md",
+        "skills/wordpress/references/security.md",
+        "skills/wordpress/scripts/check_patch.py"
       ],
       "dependencies": [
         "safe-mode"

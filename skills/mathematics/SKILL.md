@@ -7,6 +7,8 @@ description: "Use for a proof, counterexample, equation, optimization, probabili
 
 No OS-specific software is required. Keep intermediate values exact where feasible. State decimal conventions, units and rounding when transferring results between software or locales.
 
+For a matching case, see [Check conditional probability with a count table](references/advanced.md).
+
 ## Choose the proof or calculation
 
 | Task | Start with | Typical invalid shortcut |

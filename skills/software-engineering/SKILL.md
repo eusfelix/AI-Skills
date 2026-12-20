@@ -7,6 +7,8 @@ description: "Implement features, debug application code, refactor modules, asse
 
 Identify the requested deliverable first. A review produces findings. An implementation produces a tested change. A design request produces a decision and its consequences. Preserve the user's scope when switching modes. Review-only means no edits, staging, commits or publication.
 
+For a matching case, see [Prove rollback across a mixed-version release](references/advanced.md).
+
 ## Choose the next check
 
 Start with the relevant row. Read further references only as the work requires.

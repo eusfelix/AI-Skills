@@ -17,7 +17,7 @@ python -B skills/skill-creator/scripts/self_test.py
 node --test tests/portable.test.js
 ```
 
-The runner validates source files, generates native catalogs and plugin manifests in Git, and builds deterministic distribution packages in `dist/`. It outputs equivalent source directories for each client and one ZIP per skill. The offline tests compare the packaged bytes with the sources, check README and scenario coverage, and exercise the break-even and network helpers. Use the [small-model trials](evaluation/scenarios.md#small-model-trials) to evaluate agent behavior separately.
+The runner validates source files, generates native catalogs and plugin manifests in Git, and builds deterministic distribution packages in `dist/`. It outputs equivalent source directories for each client and one ZIP per skill. The offline tests compare the packaged bytes with the sources, check README and scenario coverage, and exercise the break-even and network helpers. Use the [small-model trials](evaluation/scenarios.md#small-model-trials) to evaluate agent behavior separately. Add a synthetic [Romanian behavior case](evaluation/scenarios.md#blind-romanian-trials) for each new skill. The test suite checks catalog coverage and separation of prompts from scoring keys.
 
 | Output | Purpose |
 | --- | --- |

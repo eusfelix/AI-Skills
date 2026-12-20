@@ -7,6 +7,8 @@ description: "Verify disputed, complex or time-sensitive claims with primary sou
 
 Use available search tools on any OS. Keep references as stable URLs and preserve the original document encoding. State which attachments or interactive sources could not be read.
 
+For a matching case, see [Audit a number that changes between sources](references/advanced.md).
+
 ## Evidence that changes the answer
 
 Use one row per disputed claim in working notes. Capture the claim, population or version, date in force, primary URL and section, supporting fact and strongest contrary evidence. Label a search snippet as a lead until the underlying material can be read.
@@ -16,8 +18,6 @@ Use one row per disputed claim in working notes. Capture the claim, population o
 - For a negative finding, state what was searched and what remains inaccessible. Stop once the decisive claims have direct support or a specific gap prevents stronger conclusions.
 
 Example. Documentation says a cache refreshes when a version changes. That establishes invalidation behavior. Claiming a periodic interval also requires evidence of a timer or repeated requests while the process stays running. Cite the two claims separately.
-
-## Workflow details
 
 ## Workflow
 

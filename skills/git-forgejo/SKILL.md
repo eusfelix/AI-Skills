@@ -7,6 +7,8 @@ description: "Use for Git commits, branches, merge conflicts, pull requests, rel
 
 Use Git on Windows, Linux or macOS. Inspect repository attributes, line endings, filename case and executable modes before staging. Check which SSH client, agent and known-hosts store the actual Git process uses.
 
+For a matching case, see [Classify an interrupted push when the remote has moved](references/advanced.md).
+
 Start from the requested outcome. Identify which remote accepts writes, which branch receives them, the review policy and which destinations are mirrors. Read repository instructions. Keep credentials out of displayed URLs and logs.
 
 ## Inspect without disturbing work

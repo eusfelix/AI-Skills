@@ -136,6 +136,10 @@ Use the same catalog from all three systems. Identify the workstation, the actua
 
 For product-specific work, the skills link to vendor documentation and ask the agent to check the installed version and effective configuration. For an offline review, supply redacted examples and specify that no systems may be contacted.
 
+**Compare smaller models** · Try the [blind Romanian trials](evaluation/scenarios.md#blind-romanian-trials) with one synthetic task per skill. Export prompts separately from the answer key and compare the same model with optional routing on and off.
+
+**Worked examples** · [Plan a Proxmox evacuation](skills/proxmox/references/advanced.md) · [Spot a misleading benchmark](skills/performance-engineering/references/advanced.md) · [Test a mixed-version rollback](skills/software-engineering/references/advanced.md)
+
 **Recovery and tool choice** · [Batch journal](skills/error-recovery/examples/batch.json) · [Cursor example](skills/tool-use-discipline/examples/pages.json)
 
 ```text

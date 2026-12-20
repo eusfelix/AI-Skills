@@ -5,6 +5,8 @@ description: "Configure or diagnose MikroTik RouterOS when WinBox access breaks,
 
 # MikroTik RouterOS
 
+For a matching case, see [Separate failover of new flows from existing sessions](references/advanced.md).
+
 ## Trace a real client flow
 
 Write the failing source, ingress port, VLAN, destination, protocol and expected egress. Separate traffic to the router from forwarded traffic and router-originated tests. Map bridge membership and tagging, selected routing table, filter order, translations and return path. Check which path is hardware-offloaded or accelerated before treating a quiet counter as proof.

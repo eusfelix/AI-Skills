@@ -7,6 +7,8 @@ description: "Choose between concrete options under competing priorities. Compar
 
 Use when the user needs a recommendation across competing priorities. For standalone cost calculations or market strategy use the corresponding business skill. A recommendation by itself authorizes no purchase or change.
 
+For a matching case, see [Compare options when forecast probabilities are unknown](references/advanced.md).
+
 1. Identify the outcome, time horizon and who bears the impact. Separate nonnegotiable constraints from preferences. Keep the current approach as a baseline if it is viable. Do not invent a deadline, budget or preference.
 2. Screen every option against the same hard constraints. Eliminate a proven violation. Mark missing evidence as unresolved, never as a pass. If nothing qualifies, identify the smallest constraint or information gap to revisit.
 3. Compare remaining options on the same units, horizon and assumptions. Include implementation effort, recurring cost, failure impact, rollback time and dependencies only where relevant. Check whether an option is worse on every relevant measure. Avoid scoring the same risk twice.

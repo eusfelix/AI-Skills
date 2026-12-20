@@ -1,11 +1,13 @@
 ---
 name: skill-orchestrator
-description: "Select the smallest set of available skills for a mixed request. Identify the primary skill, decide which companions to load and in what order, and avoid overlapping instructions. „Ce skill-uri aleg pentru sarcina asta și cum le combin?” For writing a new skill use skill-creator."
+description: "Select skills on request or when a mixed task needs multiple specialists. Skip single-domain work. Identify the primary skill, decide which companions to load and in what order, and avoid overlapping instructions. „Ce skill-uri aleg pentru sarcina asta și cum le combin?” For writing a new skill use skill-creator."
 ---
 
 # Select skills for a mixed request
 
 Use for explicit routing questions or genuinely mixed tasks. Skip orchestration when one obvious skill covers the work. This guide helps select procedures. It does not install skills, change client configuration or enable automatic loading.
+
+For a matching case, see [Route a partial job without loading every helper](references/advanced.md).
 
 1. Extract the requested outcomes and verbs. Identify the platform only when evidence supports it. A product mentioned in an example may be incidental. “Rewrite a message about spam” and “fix outgoing spam” need different expertise.
 2. Inspect available names and descriptions. Choose the most specific skill for the primary outcome. Select a companion only if it owns a distinct check, artifact or risk. For a small context window start with one and load another at the handoff. Never assume an unavailable skill ran.

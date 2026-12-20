@@ -7,6 +7,8 @@ description: "Turn a multi-step project into a plan with milestones, dependencie
 
 Use when a known goal needs sequencing across multiple deliverables. For a routine action, proceed directly. Planning alone gives no authority to execute.
 
+For a matching case, see [Recalculate the critical path with one shared specialist](references/advanced.md).
+
 1. State the target, definition of done, exclusions and constraints. Work backward from a concrete acceptance check. List only steps that produce an observable output or retire a material risk.
 2. Give each step a short ID, deliverable, prerequisite IDs and completion evidence. Add an owner or estimate only if known. Separate an actual dependency from a preferred order. If A needs B and B needs A, split out the missing prerequisite or flag the cycle.
 3. Identify the first unblocked steps. Parallelize only independent work. Check shared writers, operator time, locks and limited capacity even when no dependency exists on paper. Use the longest dependent path as a lower bound only when durations are known.

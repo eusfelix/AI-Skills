@@ -7,6 +7,8 @@ description: "Use Ansible to apply the same configuration to many Linux hosts. P
 
 Translate the request into desired state, exact inventory, allowed hosts, permitted restarts and a service-level acceptance test. For a playbook-only request deliver the files and verification steps. Live execution requires the appropriate target and change scope.
 
+For a matching case, see [Detect false convergence and partial rollouts](references/advanced.md).
+
 ## Select the right hosts
 
 1. Use a supported control environment such as Linux or macOS with compatible Python. From Windows use a configured WSL distribution, approved execution image or remote Linux controller. Use paths, SSH configuration and inventory visible to that controller. See [controller requirements](https://docs.ansible.com/projects/ansible/latest/installation_guide/intro_installation.html). Check `ansible --version` for the controller, Python and effective config file. Check required collections, OS families, managed Python and privilege escalation needs. Inspect trusted playbooks, plugins, inventory scripts and includes before executing them.

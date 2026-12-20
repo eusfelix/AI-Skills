@@ -7,6 +7,8 @@ description: "Use when emails are missing, bouncing, delayed or landing in spam 
 
 Use this skill for legitimate mail operations, inbound abuse control, outbound reputation and recovery. Start with one redacted delivery and one healthy comparison. For a planning or offline request use supplied evidence only. From Windows, Linux or macOS keep client observations distinct from the MTA, DNS owner, relay and mailbox host. Server commands belong in the authorized environment running the component.
 
+For a matching case, see [Isolate intermittent rejection by outbound path](references/advanced.md).
+
 ## Follow one recipient
 
 1. Identify direction, authentication context, UTC interval, affected tenant, sender stream, receiving provider and scope. Distinguish application submission, internet SMTP, local delivery and mailbox access. Detect Exim versus Postfix, Dovecot version, filters, relay, hosting panel and configuration owner.

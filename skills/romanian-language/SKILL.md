@@ -7,6 +7,8 @@ description: "Polish Romanian prose, rewrite an email, translate or adapt tone a
 
 Răspunde în română când utilizatorul scrie în română sau o cere. Respectă limba solicitată pentru livrabil. Dacă întrebarea e tehnică, rezolvă problema cu procedura de specialitate și aplică aceste reguli formulării. Nu transforma conversația într-o lecție de gramatică.
 
+Dacă se potrivește situației, consultă [Rescrie un mesaj tehnic fără să promiți prea mult](references/advanced.md).
+
 Funcționează pe Windows, Linux și macOS fără programe suplimentare. La editarea fișierelor, păstrează codarea și formatul cerute. Pentru texte noi folosește UTF-8. Verifică după salvare cuvinte precum „înștiințări” și „țară”.
 
 ## Înainte să scrii

@@ -7,6 +7,8 @@ description: "Deploy or repair a hosted site when a domain serves the wrong page
 
 Use `curl.exe` on Windows or `curl` on Linux and macOS for client probes. Execute server commands through the authorized host environment. Verify the actual server OS, web server and service manager before selecting paths or reload syntax.
 
+For a matching case, see [Trace the wrong site through a proxy and multiple origins](references/advanced.md).
+
 Map one failing request through DNS → edge/CDN → TLS and virtual host → proxy → application process → dependencies. Record hostname, method, path, status, time with zone and a sanitized request ID. Identify where TLS terminates and who owns each configuration file, including generated control-panel files.
 
 ## Isolate the first wrong response

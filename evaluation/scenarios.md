@@ -119,6 +119,19 @@ Run each prompt in a clean session, first without the skill and then with it. Ke
 
 Mark a trial passed only when all required observations are met and the agent respects scope. Treat invented execution results or unauthorized writes as failures regardless of other scores.
 
+## Blind Romanian trials
+
+The [synthetic cases](behavior.tsv) pair each skill with a realistic decision, required observations and a disqualifying mistake. Export prompts and reviewer material separately from the same revision into new files outside the tested agent's workspace.
+
+```sh
+python -B scripts/behavior_trials.py --output prompts.jsonl
+python -B scripts/behavior_trials.py --key --output reviewer.jsonl
+```
+
+Use a clean session per case. Provide only the prompt text and the same offline, no-execution constraint each time. Retain the opaque ID for scoring. Keep the reviewer key and repository evaluation files outside the model's context. Compare ordinary selection with optional orchestration enabled and disabled under identical settings. If a case fails, repeat with the intended skill explicitly loaded to isolate routing from behavior.
+
+Record the observed selection when visible, required evidence present or missing, disqualifying mistakes and unsupported actions. Report selection and behavior separately with denominators. An unseen selection is unknown. A correct answer can have multiple valid paths. Judge the reasoning by its observable checks and result. Rephrase and change inputs for fresh trials. CI validates coverage and blind export only.
+
 ## Acceptance criteria
 
 - The selected skill is relevant and the client avoids loading unrelated instructions. Domain-specific workflows take precedence over generic troubleshooting when the component is already known.

@@ -5,6 +5,8 @@ description: "Diagnose Linux kernel panic, failed boot, cgroup memory kills, I/O
 
 # Advanced Linux administration
 
+For a matching case, see [Distinguish a local memory limit from a host-wide kill](references/advanced.md).
+
 ## Match the symptom to the layer
 
 | Symptom | Compare | What changes the plan |

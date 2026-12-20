@@ -5,6 +5,8 @@ description: "Find the owner, schema, aspects and relationships of a dataset or 
 
 # Knowledge Catalog discovery
 
+For a matching case, see [Prove the row grain before recommending a join](references/advanced.md).
+
 ## Resolve ambiguous asset names
 
 Start with the exact business question and allowed project. Preserve the full resource name at each step. If two datasets both have an orders entry, compare their environment, owner, location, grain, schema, lineage and metadata timestamps. Rank by intended use. A newer staging entry may be less suitable than a documented production dataset.

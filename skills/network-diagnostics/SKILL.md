@@ -5,6 +5,8 @@ description: "Trace a failing connection from a Windows, Linux or macOS client. 
 
 # Network diagnostics
 
+For a matching case, see [Trace a site that works in only one client](references/advanced.md).
+
 ## Compare the smallest useful pair
 
 | Observed pair | Leading boundary | Next discriminating observation |

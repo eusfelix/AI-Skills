@@ -5,6 +5,8 @@ description: "Use OpenTerminal to run a bounded local task in a disposable Linux
 
 # OpenTerminal in local Docker
 
+For a matching case, see [Prove the exported file came from this run](references/advanced.md).
+
 ## Read the result in three parts
 
 1. **Execution** — Match run ID, command order, exit state, deadline and truncation. An interrupted submission may still have run.

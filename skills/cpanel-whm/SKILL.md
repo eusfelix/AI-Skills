@@ -7,6 +7,8 @@ description: "Use for hosting account or reseller administration in cPanel and W
 
 Start with the exact account, owner or reseller, domain, server, software build and intended effect. From Windows, Linux or macOS use the authorized panel, verified HTTPS API or existing SSH connection. Linux commands belong on the identified hosting server. For documentation or planning use supplied evidence only.
 
+For a matching case, see [Trace split ownership after an account transfer](references/advanced.md).
+
 ## Find the control that owns the setting
 
 | Request | Establish first | Guide |

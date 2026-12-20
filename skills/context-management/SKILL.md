@@ -7,6 +7,8 @@ description: "Summarize a long conversation into a compact handoff or resume int
 
 Use for a handoff, a context limit or resuming interrupted work. Preserve enough state to choose the next action. Avoid recording a play-by-play or changing persistent memory without authorization.
 
+For a matching case, see [Resume safely when the handoff is stale](references/advanced.md).
+
 ## Compress
 
 1. Read the latest user request and relevant earlier constraints. Keep corrections, explicit exclusions, output format and approval boundaries. Separate current requirements from superseded decisions and assistant suggestions.

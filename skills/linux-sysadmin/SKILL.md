@@ -7,6 +7,8 @@ description: "Use for everyday work on one Linux host. Check systemd service sta
 
 From Windows, Linux or macOS, run Linux probes in an authorized session on the target. Confirm the hostname and init system first. A local WSL distribution, VM or container is a separate target.
 
+For a matching case, see [Explain why disk usage and directory totals disagree](references/advanced.md).
+
 ## Routine service check
 
 Run only the needed reads on the selected host. Substitute a verified unit and an absolute application data path. These examples assume a systemd host.

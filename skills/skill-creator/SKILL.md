@@ -5,6 +5,8 @@ description: "Create, improve, evaluate or package portable SKILL.md workflows f
 
 # Skill Creator for Agent Skills clients
 
+For a matching case, see [Run a blind comparison for a smaller model](references/advanced.md).
+
 ## Design for a small context window
 
 Start with a real failure the new skill should prevent. Give the agent the first discriminating check, how to interpret the result, the next action and what proves success. Keep one short worked example near the decision. Put optional branches behind local links. Make any required helper runnable from the installed skill directory.

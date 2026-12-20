@@ -7,6 +7,8 @@ description: "Use for a standalone container that fails to start, an old image a
 
 Identify the object the user wants changed. Use `docker-compose` for the effective service model and project lifecycle, `forgejo-actions` for runner scheduling and `openterminal` for a disposable local job. A Dockerfile used by Compose can still need this skill.
 
+For a matching case, see [Prove which image is actually running](references/advanced.md).
+
 ## Establish where the action runs
 
 1. On Windows, Linux or macOS check `docker context show`, the invocation's explicit endpoint or context overrides and `docker version`. Distinguish a missing CLI, an inaccessible socket and an unavailable daemon. Do not switch global context, grant socket access or restart the daemon as a discovery step.

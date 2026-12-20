@@ -7,6 +7,8 @@ description: "Use when a Home Assistant automation fails, a light works manually
 
 Start with the intended behavior in everyday language. Identify the input, exact entity or event, required conditions, desired output, manual override and safe behavior if data, power or connectivity disappears. For troubleshooting, use one failed occurrence and a known-good one with local time, time zone and offset.
 
+For a matching case, see [Test restart, stale sensors and manual overrides](references/advanced.md).
+
 ## Pick the first broken link
 
 1. Identify Home Assistant Core version, installation type, configuration owner, integration and firmware. Windows, Linux and macOS can all be operator machines. Separate browser, host, container, integration, bridge and device. Avoid assuming a local shell can see the server's devices or files.

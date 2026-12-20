@@ -7,6 +7,8 @@ description: "Manage Windows 10, Windows 11 and Windows Server including Server 
 
 Cover Windows 10 and 11, Windows Server including Server Core, Desktop Experience and mixed-version estates. Detect the actual release and capabilities before selecting commands. A legacy host may lack newer cmdlets, policy support or servicing options. For documentation-only requests work from supplied evidence and do not connect to systems.
 
+For a matching case, see [Diagnose a setting that returns after every refresh](references/advanced.md).
+
 ## Start with scope and ownership
 
 1. Identify workstation, target, local or remote session, account scope, exact edition, build, architecture, provisioning channel and role. Distinguish standalone, AD member, Entra joined, hybrid, domain controller, cluster member and hypervisor. Check the installed PowerShell edition and modules.

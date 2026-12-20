@@ -7,6 +7,8 @@ description: "Use after service recovery or when an incident recurs. Build a bla
 
 Use for a postmortem or recurring failure once enough evidence exists. For an active outage, prioritize containment and use `troubleshooting` or the specialist for the known component. Preserve evidence before clearing state.
 
+For a matching case, see [Separate concurrent changes with a counterfactual](references/advanced.md).
+
 1. Bound the impact. Record affected and unaffected cohorts, counts with denominators, start, detection, mitigation and recovery. Normalize timestamps and note clock skew. Separate event time from logging or alert time.
 2. Build the shortest supported timeline. For each causal link distinguish the initiating event, mechanism, enabling conditions, amplification and missing detection or protection. Link each material claim to an observation. Avoid blame or an arbitrary number of “why” questions.
 3. Test a credible alternative. Predict what should differ between healthy and failing cases if each explanation is true. Look for an observation that contradicts the leading theory. A recent deployment or a successful restart alone cannot establish cause.

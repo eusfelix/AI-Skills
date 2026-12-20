@@ -7,6 +7,8 @@ description: "Use when an LLM works in one app but the IDE reports model not fou
 
 Use the client’s actual OS, network and trust store. On Windows call `curl.exe` explicitly, on Linux or macOS use `curl`, or use the installed SDK. Keep request JSON in a private UTF-8 file and credentials in the client’s secret store.
 
+For a matching case, see [Diagnose missing or duplicated tool calls](references/advanced.md).
+
 Trace client → configured API base → gateway → public alias → deployment → provider. Record exact versions, model identifiers, request type, caller scope, a sanitized request ID and time. Avoid dumping configurations, keys or prompts. Check current provider and gateway documentation for the installed version.
 
 ## Localize before changing settings

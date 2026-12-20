@@ -7,6 +7,8 @@ description: "Plan maintenance windows, rolling updates, capacity and availabili
 
 Separate the controller from each managed OS. Use SSH, an approved Windows management session or the provider console as appropriate. Confirm the target hostname before interpreting service, reboot or package state.
 
+For a matching case, see [Size a maintenance wave against simultaneous failures](references/advanced.md).
+
 Start with a service and its consumers. Bound the work to named environments and hosts. Build a minimal inventory from existing records and scoped observations.
 
 | Target | Role and owner | Version and drift | Dependencies | Current health | Recovery path |

@@ -7,6 +7,8 @@ description: "Use when services in a Docker Compose stack cannot communicate, re
 
 Use this skill when Compose owns the service or the task is to write a Compose project. For a Dockerfile, daemon or standalone runtime incident use `docker` for that layer. For an isolated local script use `openterminal`.
 
+For a matching case, see [Recover apparently missing data after a project rename](references/advanced.md).
+
 ## Identify the project before acting
 
 1. On Windows, Linux or macOS establish the actual Docker context, daemon OS, architecture, Compose version and deployment owner. Check `docker compose version` and installed subcommand help. Distinguish the CLI directory from the daemon's bind paths. On Desktop check path sharing, filename case and WSL boundaries.

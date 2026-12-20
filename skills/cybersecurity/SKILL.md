@@ -7,6 +7,8 @@ description: "Use for defensive incident triage and hardening. Investigate a sus
 
 Identify the affected OS independently of the workstation. Use authorized Windows Event Logs, Linux journal or syslog, or macOS unified logs as applicable. Preserve original timestamps and record collection scope and access gaps.
 
+For a matching case, see [Distinguish a false positive from an unresolved account incident](references/advanced.md).
+
 ## Triage before containment
 
 Start a short timeline in a common time zone. Keep original timestamps, clock skew and source. Identify the affected identity or asset, the relevant interval and whether harm is ongoing. Preserve scoped evidence with access controls. Prioritize authorized containment when delay increases harm.

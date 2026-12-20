@@ -7,6 +7,8 @@ description: "Use when several constraints interact, requirements conflict or a 
 
 Use when the difficulty is understanding which conclusions follow from several constraints. Keep the domain skill in charge of specialist facts. Skip this workflow for a direct lookup, standard calculation or routine fix.
 
+For a matching case, see [Disprove a plausible plan with a minimal conflict](references/advanced.md).
+
 ## Test what must be true
 
 1. State the question as one checkable outcome. Fix the time window, scope, units and meaning of ambiguous terms such as “available” or “all”. Separate hard requirements from preferences.

@@ -7,6 +7,8 @@ description: "Use after data loss or corruption, or to prove a backup can restor
 
 For Windows sources check ACLs and locked files. For Linux and macOS check ownership, symlinks, case sensitivity and extended attributes. Verify the restore using the target filesystem’s semantics, especially across platforms.
 
+For a matching case, see [Prove recovery across systems with different restore points](references/advanced.md).
+
 Start from what must be recovered. Define data, service, owner, acceptable data loss (RPO), restoration time (RTO), incident window, clock and availability of encryption keys. For a live incident protect current evidence and any writes after the candidate restore point.
 
 1. Inventory required components and their consistency boundary. Include databases, logs for point-in-time recovery, uploads, configurations, identity, secrets dependencies and external state. For each, record latest completed job, usable recovery point, retention, fault domain, access and latest restore test.

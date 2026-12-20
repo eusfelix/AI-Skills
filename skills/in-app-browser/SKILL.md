@@ -7,6 +7,8 @@ description: Use the built-in browser to inspect an open tab, navigate a page, c
 
 Use when the user requests the integrated browser or needs a visible tab, authenticated session or interactive page. Match the user's chosen client. For ordinary research use the available research tools.
 
+For a matching case, see [Resume a form after sign-in or a popup](references/advanced.md).
+
 ## Select the browser before acting
 
 - **OpenCode Desktop.** If the native `browser` skill is advertised, load it before the first browser operation and follow its current instructions. It includes a runtime operation list. If the browser tools exist without that skill, read the [official OpenCode browser instructions](references/opencode.md) and discover the actual signatures in Code Mode using `search({ namespace: "browser" })`. Prefer the live schema over examples.

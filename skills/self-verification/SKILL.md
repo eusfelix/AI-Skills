@@ -1,11 +1,13 @@
 ---
 name: self-verification
-description: "Double-check a proposed result against the original requirements before claiming success. Independently verify calculations, units, artifacts, tests and missed edge cases. „Verifică din nou rezultatul și calculele înainte să spui că e gata.” For unsupported factual claims use anti-hallucination."
+description: "Double-check a critical result or audit a proposed answer against the original requirements on request. Independently verify calculations, units, artifacts, tests and missed edge cases. „Verifică din nou rezultatul și calculele înainte să spui că e gata.” For unsupported factual claims use anti-hallucination."
 ---
 
 # Verify a proposed result
 
 Use for a requested second pass, a disputed result or a consequential completion claim. Start with the original request and the actual artifact. A previous assistant's summary is a claim to test.
+
+For a matching case, see [Check whether the test can actually catch a wrong result](references/advanced.md).
 
 ## Find a failure that would change the verdict
 

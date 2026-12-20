@@ -1,11 +1,13 @@
 ---
 name: performance-engineering
-description: Diagnose slow requests, high latency, CPU saturation, memory pressure, disk I/O, network bottlenecks and throughput regressions. Compare benchmarks, p95 and p99 under matched load. „Serverul merge greu și timpul de răspuns a crescut.” For long-term fleet sizing use server-management.
+description: Measure workload regressions and diagnose slow requests, high latency, CPU saturation, memory pressure, disk I/O, network bottlenecks and throughput regressions. Compare benchmarks, p95 and p99 under matched load. „Serverul merge greu și timpul de răspuns a crescut.” For long-term fleet sizing use server-management.
 ---
 
 # Performance engineering
 
 Start with a user-visible symptom, a matched healthy interval and a target. Use supplied evidence for offline work. Select the affected operation, workload class, environment and measurement boundary. Keep client latency, server time and queue time distinct.
+
+For a matching case, see [Detect a regression hidden by a faster average](references/advanced.md).
 
 1. Establish baseline and impact. Record offered load, completed rate, success within budget, error and timeout counts, p50, p95, p99 and sample size. Separate cold starts, cache hits, regions, tenants, payload sizes and revisions. Compare like with like before pooling.
 2. Follow the critical path. Split client wait into resolution, connection, TLS, server wait and transfer when available. Inside the service distinguish queued, running, blocked and downstream time. Do not sum overlapping spans, nested calls or independent p99 values.

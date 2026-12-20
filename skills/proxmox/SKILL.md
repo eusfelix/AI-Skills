@@ -7,6 +7,8 @@ description: "Manage Proxmox VE (PVE) clusters and Proxmox Backup Server (PBS). 
 
 From Windows, Linux or macOS use the authorized web UI, verified HTTPS API or SSH. Run node commands only on the identified PVE or PBS host. Resolve local upload paths separately from server storage IDs.
 
+For a matching case, see [Prove evacuation feasibility and a PBS recovery path](references/advanced.md).
+
 ## Start with the requested scope
 
 - For a plan or document-only task, use supplied facts, clearly labeled assumptions and synthetic examples. Do not log in, inspect infrastructure or run performance tests without live scope.

@@ -7,6 +7,8 @@ description: "Use when a WHMCS order is paid but hosting provisioning fails, the
 
 Start with the exact request, release, environment, client and affected records. Work from redacted evidence for planning. From Windows, Linux or macOS an authorized operator can use the admin UI or verified HTTPS API. Run PHP and cron checks only in the identified application environment. The workstation's PHP version cannot establish the web or cron runtime.
 
+For a matching case, see [Reconcile a paid invoice with partial provisioning](references/advanced.md).
+
 ## Build a timeline before touching state
 
 Map client → order and line → service, add-on or domain → invoice item → transaction or credit → module action → actual provider resource. Record timestamps with time zone, currency, identifiers, last result and evidence gaps. Keep separate rows when a single invoice covers multiple services. Never join solely by email or domain name.

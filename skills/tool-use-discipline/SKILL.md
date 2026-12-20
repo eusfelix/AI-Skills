@@ -7,6 +7,10 @@ description: Choose between available tools when capabilities or result quality 
 
 Use for a real choice between tools or a reliability problem with a tool response. Skip the extra workflow for a familiar, well-scoped operation. A user asking which tool to use has not asked you to run it.
 
+**When a capability appears to be absent.** Test the exact interface that will consume the tool. A shell binary can exist while an application connector is detached, a container uses another PATH or a role cannot see an operation. Check a harmless known input under the same identity. For genuinely missing software offer automatic installation with consent and retest there. For a permission boundary preserve the original identity and continue only supported work.
+
+The optional page coverage helper runs locally with Python 3.10+ and the standard library.
+
 ## Before the call
 
 1. Define the smallest observation or effect needed. If supplied evidence already resolves the question, answer from it. Identify the user's chosen interface, target account, environment, revision, time window and prohibited effects.

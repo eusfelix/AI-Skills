@@ -9,6 +9,10 @@ Separate the workstation, runner host and job environment. Inspect `runs-on`, th
 
 For a matching case, see [Stop an older run from publishing over a newer release](references/advanced.md).
 
+**A tool exists on the runner but the step cannot find it.** Check whether the step runs in the job image, a separate action container or the host shell. In that exact context inspect OS, architecture, selected shell and one executable lookup. Distinguish a missing binary from a version unavailable in a setup cache. For an unsupported image, propose a compatible pinned job image or its native package. Verify the interpreter and required imports in the consuming step, including a cold run.
+
+Offer to add a genuinely missing prerequisite in the consuming job image or workflow, within the authorized repository. Do not change the runner host by default. Verify the version inside the consuming step after approval.
+
 Identify the repository, event, ref, workflow path, run ID and failing commit. Compare the job with the last successful run on the same runner class. Recover the first failing step and exit status before editing YAML. Redact logs.
 
 ## Pick the failing layer

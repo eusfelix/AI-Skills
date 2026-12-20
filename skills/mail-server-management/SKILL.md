@@ -9,6 +9,10 @@ Use this skill for legitimate mail operations, inbound abuse control, outbound r
 
 For a matching case, see [Isolate intermittent rejection by outbound path](references/advanced.md).
 
+**A recipient reports a missing accepted message.** Find which hop issued acceptance and whether it followed the end of message data. Track the per-recipient result through queue ID changes, forwarding, filtering, local delivery and mailbox rules. If the next hop accepted delivery, preserve its timestamp and response for a trace there. For local delivery compare the target mailbox and folder with the client's subscriptions. Avoid resending during diagnosis.
+
+The optional DMARC report helper runs locally with Python 3.10+ and the standard library. If needed and unavailable, offer automatic setup with consent, then verify the helper locally. In read-only mode use the manual checks and disclose any limits.
+
 ## Follow one recipient
 
 1. Identify direction, authentication context, UTC interval, affected tenant, sender stream, receiving provider and scope. Distinguish application submission, internet SMTP, local delivery and mailbox access. Detect Exim versus Postfix, Dovecot version, filters, relay, hosting panel and configuration owner.

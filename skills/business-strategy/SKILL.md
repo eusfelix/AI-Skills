@@ -9,6 +9,8 @@ No desktop application is required. Present offers and assumptions in a portable
 
 For a matching case, see [Test whether an add-on grows total contribution](references/advanced.md).
 
+**A successful pilot may not transfer.** Compare eligible nonparticipants and participants by acquisition channel, baseline activity and support load. If only loyal customers volunteered, bound the finding to that segment. Stage the next decision around incremental contribution for a comparable cohort, an explicit support ceiling and an exit condition. Keep costs already incurred separate from avoidable rollout costs.
+
 Frame a real choice. Identify who buys, who uses the service, which problem creates urgency, current alternative, geography, time horizon and constraints. State the decision that changes if an assumption proves false.
 
 1. Segment by buying trigger, pain, willingness to pay, reachability and cost to serve. Use interviews, lost deals, support requests or actual transactions. Label hypotheses. Competitor list prices need date, scope, contract length, tax and service level before comparison.

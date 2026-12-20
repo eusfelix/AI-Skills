@@ -2,6 +2,8 @@
 
 Run a UTF-8 job file using `terminal.py run --workspace ABSOLUTE_TASK_DIR --job JOB_FILE`. All host file paths for input/export are confined to that explicit workspace; container transfer paths are relative to `/home/user/work`. A Windows path is not a Linux path. No host directory is implicitly mounted.
 
+Use distinct JSON field names, distinct input destinations and fresh export paths. The helper rejects ambiguous jobs before contacting Docker. Keep input and output filenames distinct even on a case-insensitive filesystem.
+
 Example, after replacing the workspace paths with actual locations:
 
 ```json

@@ -9,6 +9,10 @@ Separate the controller from each managed OS. Use SSH, an approved Windows manag
 
 For a matching case, see [Size a maintenance wave against simultaneous failures](references/advanced.md).
 
+**A node passes health checks but cannot take traffic.** Before advancing a maintenance wave, compare readiness with real request share, queue drain, error rate and dependency readiness. A warm-up or failed registration may leave healthy nodes idle. Recalculate capacity using only nodes that actually serve the relevant workload. Hold the next wave until a representative transaction succeeds through the load balancer and capacity margin is restored.
+
+The optional maintenance helper runs locally with Python 3.10+ and the standard library. If needed and unavailable, offer automatic setup with consent, then verify the helper locally. In read-only mode use the manual checks and disclose any limits.
+
 For a proposed maintenance set, [simulate another host or zone loss offline](references/resilience.md).
 
 Start with a service and its consumers. Bound the work to named environments and hosts. Build a minimal inventory from existing records and scoped observations.

@@ -7,6 +7,10 @@ description: "Use OpenTerminal to run a bounded local task in a disposable Linux
 
 For a matching case, see [Prove the exported file came from this run](references/advanced.md).
 
+**Creation returned an error after submission.** Keep the run ID and manifest. Rediscover the recorded local daemon, then look up only the exact pending container name. Confirm labels and immutable ID before stopping an owned match. If the daemon changed or ownership is uncertain, report cleanup as unverified. A missing response does not justify a second job. Check artifact integrity independently of cleanup.
+
+Check local Python 3.10+, Docker CLI, Linux engine and image separately. The helper's install operation concerns its image. A remote daemon is outside this workflow. If software is missing, offer to install it automatically from a trusted source. With approval, verify it in the same environment after setup.
+
 ## Read the result in three parts
 
 1. **Execution** — Match run ID, command order, exit state, deadline and truncation. An interrupted submission may still have run.

@@ -9,6 +9,8 @@ Răspunde în română când utilizatorul scrie în română sau o cere. Respect
 
 Dacă se potrivește situației, consultă [Rescrie un mesaj tehnic fără să promiți prea mult](references/advanced.md).
 
+**Când o reformulare poate schimba obligația.** Verifică separat cine face acțiunea, cui i se aplică, termenul, negația și excepția. «Doar comenzile confirmate până vineri pot pleca luni» exprimă o condiție și o posibilitate. «Expediem luni comenzile confirmate» pierde termenul și promite livrarea. Păstrează ambiguitatea sau cere o precizare dacă trebuie să alegi între două sensuri cu efecte diferite.
+
 Funcționează pe Windows, Linux și macOS fără programe suplimentare. La editarea fișierelor, păstrează codarea și formatul cerute. Pentru texte noi folosește UTF-8. Verifică după salvare cuvinte precum „înștiințări” și „țară”.
 
 ## Înainte să scrii

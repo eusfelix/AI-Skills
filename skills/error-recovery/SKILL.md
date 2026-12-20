@@ -7,6 +7,10 @@ description: Recover a failed command, interrupted job, partial batch or uncerta
 
 Use when an attempted action failed, stalled, partly completed or returned an uncertain outcome. Preserve the user's goal and active limits. For an unexplained service outage start with `troubleshooting`. For a known product, retain its specialist.
 
+**A batch failed between two durable steps.** For each item compare the authoritative receipt, downstream state and checkpoint. A committed payment with a missing notification needs a notification repair only. If the second system has no lookup by operation ID, hold that item as uncertain and continue independent work. Reuse an existing idempotency key only within its documented scope and lifetime.
+
+The optional reconciliation helper runs locally with Python 3.10+ and the standard library. If needed and unavailable, offer automatic setup with consent, then verify the helper locally. In read-only mode use the manual checks and disclose any limits.
+
 ## Stop the loop
 
 1. **Freeze repetitions of the affected action.** Record the last confirmed step, exact target and revision, operation or job ID, time and redacted error. Distinguish tool transport failure from process failure and application rejection. Changing clients can still repeat the same effect.

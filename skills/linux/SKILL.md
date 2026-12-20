@@ -7,6 +7,8 @@ description: "Diagnose Linux kernel panic, failed boot, cgroup memory kills, I/O
 
 For a matching case, see [Distinguish a local memory limit from a host-wide kill](references/advanced.md).
 
+**A write succeeds on the host but fails in a service.** Compare how the same path resolves inside the unit's mount namespace and on the host. Check the service identity, mount flags, bind mappings and sandbox write paths. Distinguish read-only filesystem errors from permission denials and storage exhaustion. A host-side administrator write proves little about the service context. Verify the narrow fix through the original application path.
+
 ## Match the symptom to the layer
 
 | Symptom | Compare | What changes the plan |

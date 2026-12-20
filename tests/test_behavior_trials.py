@@ -1,5 +1,6 @@
 """Behavior fixtures are graded by humans. CI checks the blind export contract."""
 
+from collections import Counter
 import json
 from pathlib import Path
 import subprocess
@@ -14,6 +15,9 @@ class BehaviorTrials(unittest.TestCase):
     def test_blind_export_and_coverage(self):
         prompts, keys = trials.prepare()
         self.assertEqual(prompts.keys(), keys.keys())
+        coverage = Counter(row["skill"] for row in keys.values())
+        for name, count in coverage.items():
+            self.assertGreaterEqual(count, 2, name)
         for code, row in prompts.items():
             self.assertEqual(set(row), {"prompt", "id"})
             self.assertEqual(code, keys[code]["id"])

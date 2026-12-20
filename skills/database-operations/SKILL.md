@@ -9,6 +9,8 @@ Use the installed database client or an approved remote session on any OS. Keep 
 
 For a matching case, see [Trace stale reads without repeating a write](references/advanced.md).
 
+**A migration waits behind a quiet connection.** Identify engine, database, blocked operation and lock owner in a time-bounded read-only snapshot. For PostgreSQL distinguish waiting sessions from blockers using activity and blocking PID information. For MySQL inspect transaction and metadata lock evidence supported by that version. A session can hold a transaction while idle. Confirm owner, rollback cost and application impact before any cancellation. Recheck queue and application latency together.
+
 Identify engine and version, database, environment, primary or replica, tenant scope and connection path. Ask for the smallest redacted sample including parameter types and timing. Check clock, deployment window, transaction semantics and actual privileges. Use read-only metadata first.
 
 ## Diagnose by symptom

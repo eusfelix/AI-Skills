@@ -9,6 +9,8 @@ Use when the user needs a recommendation across competing priorities. For standa
 
 For a matching case, see [Compare options when forecast probabilities are unknown](references/advanced.md).
 
+**Decide whether more evidence is worth buying.** If a reversible choice is available, bound the value of the next experiment. With reliable probabilities compare expected loss before and after the test, including delay. Even a perfect test cannot save more than the expected loss it could prevent. Without probabilities use scenario bounds and identify which result would actually switch the decision.
+
 1. Identify the outcome, time horizon and who bears the impact. Separate nonnegotiable constraints from preferences. Keep the current approach as a baseline if it is viable. Do not invent a deadline, budget or preference.
 2. Screen every option against the same hard constraints. Eliminate a proven violation. Mark missing evidence as unresolved, never as a pass. If nothing qualifies, identify the smallest constraint or information gap to revisit.
 3. Compare remaining options on the same units, horizon and assumptions. Include implementation effort, recurring cost, failure impact, rollback time and dependencies only where relevant. Check whether an option is worse on every relevant measure. Avoid scoring the same risk twice.

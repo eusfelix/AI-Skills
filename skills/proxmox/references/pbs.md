@@ -16,7 +16,7 @@ For planning, use supplied inventory and anonymized job summaries. For authorize
 | --- | --- |
 | First backup slow, later runs fast | Compare source bytes read, changed blocks, chunk reuse, transferred bytes, CPU and wall time. A logical throughput above link speed may reflect reuse. Do not use it as restore bandwidth. |
 | Backup completes but sync misses its window | Check direction, remote endpoint, group filters, namespace mapping and depth, last success, destination free space, bandwidth limits and competing tasks. Compare WAN bytes with actual elapsed time. |
-| Prune ran but space is unchanged | Check snapshot protection, shared chunks, active writers, GC task result and pending removals. Prune removes references. GC accounts for referenced chunks and a safety interval. Never delete chunks manually or bypass safety checks. |
+| Prune ran but space is unchanged | Check snapshot protection, shared chunks, active writers, GC task result and pending removals. Prune removes references. GC accounts for referenced chunks and a safety interval. Never delete chunks manually. Keep all safety checks enabled. |
 | Verify fails | Identify affected snapshots and hardware or filesystem errors. Preserve logs, prevent deletion of known-good copies, check independent replicas and test an isolated restore. Avoid overwriting evidence by automatically resyncing from an uncertain source. |
 | Datastore nearly full | Check growth slope, actual physical free space, concurrent ingest, GC completion and metadata health. Avoid launching a large new backup or restore onto the same stressed store. Protect recovery objectives before freeing space. |
 

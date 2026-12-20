@@ -9,6 +9,8 @@ Use for a postmortem or recurring failure once enough evidence exists. For an ac
 
 For a matching case, see [Separate concurrent changes with a counterfactual](references/advanced.md).
 
+**A recovery action hides the original cause.** Separate the trigger, enabling condition and mechanism that prolonged impact. A restart can clear a backlog and replace a failing worker at once. Find an unaffected control with comparable load, compare queue age before the first error and test one explanation on a fixture. State which evidence would disprove the proposed cause. Preserve uncertainty when only recovery is observed.
+
 1. Bound the impact. Record affected and unaffected cohorts, counts with denominators, start, detection, mitigation and recovery. Normalize timestamps and note clock skew. Separate event time from logging or alert time.
 2. Build the shortest supported timeline. For each causal link distinguish the initiating event, mechanism, enabling conditions, amplification and missing detection or protection. Link each material claim to an observation. Avoid blame or an arbitrary number of “why” questions.
 3. Test a credible alternative. Predict what should differ between healthy and failing cases if each explanation is true. Look for an observation that contradicts the leading theory. A recent deployment or a successful restart alone cannot establish cause.

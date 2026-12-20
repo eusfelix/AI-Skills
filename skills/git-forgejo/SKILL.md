@@ -9,6 +9,10 @@ Use Git on Windows, Linux or macOS. Inspect repository attributes, line endings,
 
 For a matching case, see [Classify an interrupted push when the remote has moved](references/advanced.md).
 
+**One remote name can send to multiple destinations.** Before a scoped push inspect the effective push URLs locally with `git remote get-url --push --all REMOTE`. Keep raw values out of logs. Verify host, owner, repository and destination ref for each. If any target is outside scope, use only a verified single destination. Do not edit the remote configuration as a side effect. Verify the canonical branch ID separately from any downstream mirror.
+
+Check the Git executable and existing transport on the workstation. Missing repository access requires identity verification. If software is missing, offer to install it automatically from a trusted source. With approval, verify it in the same environment after setup.
+
 Start from the requested outcome. Identify which remote accepts writes, which branch receives them, the review policy and which destinations are mirrors. Read repository instructions. Keep credentials out of displayed URLs and logs.
 
 ## Inspect without disturbing work

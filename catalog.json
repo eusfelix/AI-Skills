@@ -5,7 +5,7 @@
     {
       "id": "ai-gateway",
       "description": "Use when an LLM works in one app but the IDE reports model not found, quota errors, slow streaming or missing tool calls. Trace LiteLLM and OpenAI-compatible gateway routes, model aliases and client permissions. „Modelul nu apare în client după ce am adăugat un alias.” For a bug inside the calling app use software-engineering.",
-      "version": "5dea2ee1a4992eca5c036153adefe62f60cb99602214d5064f827e46f3c9d9d5",
+      "version": "3d7a2ae67463f557fc3bbc21b299a612ed221358728f5f383c10819144c67c44",
       "path": "skills/ai-gateway/SKILL.md",
       "files": [
         "skills/ai-gateway/SKILL.md",
@@ -19,7 +19,7 @@
     {
       "id": "ansible",
       "description": "Use Ansible to apply the same configuration to many Linux hosts. Plan inventory groups, playbooks, roles, handlers, idempotent runs and rolling batches. Diagnose unreachable hosts or drift. „Vreau aceeași configurație pe 30 de servere, în loturi.” For maintenance windows and service capacity use server-management.",
-      "version": "0b46a9ec19834269ceb110023a114687fdea465010678f10c29ed86d67b307ff",
+      "version": "bc956eef43c08ba70f98df90f00d19421bce47639e8bb4da4d8160a041999bee",
       "path": "skills/ansible/SKILL.md",
       "files": [
         "skills/ansible/SKILL.md",
@@ -36,7 +36,7 @@
     {
       "id": "anti-hallucination",
       "description": "Audit unsupported claims in a draft against supplied evidence. Identify invented facts, citations, command flags, versions and API fields. „Ai inventat parametrul ăsta? Separă faptele de presupuneri.” For broad research or finding new sources use deep-research.",
-      "version": "e21a4dc959c6f672bad076db57ca2f9712c0d2dbbe0c06be2b1460972c6f9032",
+      "version": "44bc69704647399f10134d42e22918db74cb8e436fc989131e1bf7224a0efa23",
       "path": "skills/anti-hallucination/SKILL.md",
       "files": [
         "skills/anti-hallucination/SKILL.md",
@@ -50,7 +50,7 @@
     {
       "id": "backup-recovery",
       "description": "Use after data loss or corruption, or to prove a backup can restore files, uploads, orders and databases together. Choose a recovery point, test an isolated restore and check RPO/RTO. „Am șters fișiere. Cum fac o restaurare din backup?” Pair with proxmox for PBS datastore and restore procedures.",
-      "version": "5633c2df081f77570ad68fb9a1ef242f6796ec506547bedd7cfaa63924e880fe",
+      "version": "908dda7997b11c40bde32625e5a11b3bea998551e66b7394f8a4dfe59bf5cfb8",
       "path": "skills/backup-recovery/SKILL.md",
       "files": [
         "skills/backup-recovery/SKILL.md",
@@ -68,12 +68,14 @@
     {
       "id": "billing-automation",
       "description": "Trace duplicate invoices, missing payment callbacks, refunds and subscription renewals across providers. Reconcile events with actual charges and service activation. „Clientul a fost taxat de două ori la reînnoire” or „plata e confirmată, dar serviciul e inactiv”. For the WHMCS module queue or cron use whmcs.",
-      "version": "556a12c4668e18953b9a367b3ea9e837e8a3ce6491ea337a43ea2f8861af0a41",
+      "version": "aa6daadf561bad0f71b4b6d9037c97e4ace3019fbf1e507c863f6a9ba6c9e2f4",
       "path": "skills/billing-automation/SKILL.md",
       "files": [
         "skills/billing-automation/SKILL.md",
         "skills/billing-automation/references/advanced.md",
-        "skills/billing-automation/references/expert-team.md"
+        "skills/billing-automation/references/expert-team.md",
+        "skills/billing-automation/references/ledger.md",
+        "skills/billing-automation/scripts/reconcile.py"
       ],
       "dependencies": [
         "safe-mode"
@@ -82,7 +84,7 @@
     {
       "id": "business-analysis",
       "description": "Compare supplier offers, costs, margins, cash impact and unit economics. Calculate break-even and test how assumptions change the decision. „Care ofertă e mai rentabilă?” or „Cum se schimbă pragul de rentabilitate dacă avem costuri lunare diferite?” For choosing a target market use business-strategy. Skip simple arithmetic.",
-      "version": "0059ea311469e37129a858040f490e4abffc0a19ec905f97ecc45ee02158114a",
+      "version": "e7889734f1290bf55ec73bf348287cb6c6ab8c70e6a86b5eba86dfa5ad11d76f",
       "path": "skills/business-analysis/SKILL.md",
       "files": [
         "skills/business-analysis/SKILL.md",
@@ -97,7 +99,7 @@
     {
       "id": "business-management",
       "description": "Use to organize people and day-to-day operations. Plan shifts, assign owners, reduce a support backlog, track KPIs and turn goals into SOPs and handoffs. „Cum organizăm echipa de suport când se adună tichete?” For product positioning or market choice use business-strategy.",
-      "version": "50191007efde7bedb06d7ba9172ba5b56fa07f617c8c46cd39636900743ad8e4",
+      "version": "a09350960e45243cee0a239af4f3f3488091549d672d0178a6acf80fc83813d0",
       "path": "skills/business-management/SKILL.md",
       "files": [
         "skills/business-management/SKILL.md",
@@ -111,7 +113,7 @@
     {
       "id": "business-strategy",
       "description": "Choose a target market, position a new service, design a pricing model or test a growth idea. „Căror clienți să le vindem serviciul nou și la ce preț?” Pair with business-analysis for margin and break-even calculations, or business-management for staffing and execution.",
-      "version": "f6be1c20b66daa0b33d1c4e074bb648f62ea2abfd25dfa795d5f834b485f85d9",
+      "version": "7837be2b81d200ec49bfe30df1d3e6e7d83a152a506be98b68e37b126927b445",
       "path": "skills/business-strategy/SKILL.md",
       "files": [
         "skills/business-strategy/SKILL.md",
@@ -126,7 +128,7 @@
     {
       "id": "command-validation",
       "description": "Review a shell command before execution. Check target host, shell syntax, quoting, flags, paths, privileges, side effects, dry run and rollback for PowerShell, Bash, zsh or remote jobs. „Verifică această comandă înainte să o rulez.” Use safe-mode for authorization and self-verification for outcome checks.",
-      "version": "0a84386ab47ffad269b94c24886708f0e7315edef5daf2027d2e8749258d3833",
+      "version": "34ff27ca670a2e8f9af05c8b195e169aacd3728d7a042ac3233070efea52fe1d",
       "path": "skills/command-validation/SKILL.md",
       "files": [
         "skills/command-validation/SKILL.md",
@@ -145,7 +147,7 @@
     {
       "id": "context-management",
       "description": "Summarize a long conversation into a compact handoff or resume interrupted work in a fresh session. Retain the current goal, decisions, constraints, verified results and pending actions. „Rezumă conversația pentru predare. Păstrează deciziile și restricțiile.” Skip ordinary text summaries.",
-      "version": "931f20843021c68f0f40636fddb3c22049e97e3aa14becd3b0c40522e0c3e171",
+      "version": "9dd12f3eddd6f3f7ea3bc70e450778bfe192cf9d9249ef2e6f6089ad45632851",
       "path": "skills/context-management/SKILL.md",
       "files": [
         "skills/context-management/SKILL.md",
@@ -159,7 +161,7 @@
     {
       "id": "cpanel-whm",
       "description": "Use for hosting account or reseller administration in cPanel and WHM. Diagnose account transfer failures, limits, AutoSSL, PHP-FPM, DNS zones, mail routing and backups. „Nu se emite certificatul pentru un domeniu.” Pair with mail-server-management for Exim delivery. For orders and billing use whmcs.",
-      "version": "ded4fc71721e91ab270a28edb521df9f27d30ac6a4cb70a19a8b350b5844a6ec",
+      "version": "a09d5a9454497ace8bbb907b6609713a56fcdea9f1596113fec01de8dd617af2",
       "path": "skills/cpanel-whm/SKILL.md",
       "files": [
         "skills/cpanel-whm/SKILL.md",
@@ -176,7 +178,7 @@
     {
       "id": "cve-research",
       "description": "Check a published CVE or vendor advisory against an installed product, package version and backport. Establish affected versions, prerequisites, impact, patch availability and urgency. „Ce versiuni sunt afectate de vulnerabilitatea publicată?” For evidence of an active incident use cybersecurity.",
-      "version": "da6339ec2ae16a467752eaa6ecd1fc93ee897a3685a5df2b93f0b0a4723c2324",
+      "version": "2e8b267e3c70f536c0b4109cc512d4a6e1d4cd829f8e9eb3d5754e0bb25510e6",
       "path": "skills/cve-research/SKILL.md",
       "files": [
         "skills/cve-research/SKILL.md",
@@ -192,7 +194,7 @@
     {
       "id": "cybersecurity",
       "description": "Use for defensive incident triage and hardening. Investigate a suspicious login, account compromise or unexplained security alert using authorized logs. „Avem o alertă de securitate după o conectare suspectă.” For published vulnerability impact and fixed versions use cve-research.",
-      "version": "8ecae0e0035b95075f920d646b497c1b842cdc3a4ea71fd60fc923a1e4e31c75",
+      "version": "f53328b9afc9181e7214cc54e7a8ff8477c7b4dd88dcde8667f35f5d26a48d70",
       "path": "skills/cybersecurity/SKILL.md",
       "files": [
         "skills/cybersecurity/SKILL.md",
@@ -206,7 +208,7 @@
     {
       "id": "database-operations",
       "description": "Diagnose slow SQL queries, lock contention, replication lag, capacity or failed schema changes on PostgreSQL, MySQL and MariaDB. Plan live migrations and backfills. „Baza de date are interogări lente și blocaje.” For application logic and API bugs use software-engineering.",
-      "version": "17045a8896d4aec5f1c5a27574f1aa3d14afc2aca69e0a6fa99bd80df7a41910",
+      "version": "7601fcbc63f47f346793039c83b66606df4508119388d450bc817cd33d58e990",
       "path": "skills/database-operations/SKILL.md",
       "files": [
         "skills/database-operations/SKILL.md",
@@ -220,7 +222,7 @@
     {
       "id": "decision-making",
       "description": "Choose between concrete options under competing priorities. Compare cost, risk, time and reversibility, reject infeasible choices and explain when the recommendation changes. „Ce variantă alegem dacă ne preocupă riscul și timpul de revenire?” For supplier economics use business-analysis.",
-      "version": "e00e6f6f467c8733195475d362302eefc8911c63ab45629afe3bca295efd15f8",
+      "version": "fe89c83729f8d5ebbf3773b8a45e6bd0ef65cb9bdd35b070ef31654a8bcafb0e",
       "path": "skills/decision-making/SKILL.md",
       "files": [
         "skills/decision-making/SKILL.md",
@@ -234,7 +236,7 @@
     {
       "id": "deep-research",
       "description": "Verify disputed, complex or time-sensitive claims with primary sources, compare conflicting evidence and give a cited answer with dates and remaining uncertainty. „Verifică afirmațiile și dă-mi surse oficiale.” Skip rewriting supplied prose. For CVE applicability use cve-research.",
-      "version": "46b94b8f0e6d099adae26431bfbab237e630fa9462ed5bd4bcd2f6d5c0b86e8d",
+      "version": "c0150230c5e1d11a0a13dc6512febac7c6a6f807b914290218f8aabe5b728660",
       "path": "skills/deep-research/SKILL.md",
       "files": [
         "skills/deep-research/SKILL.md",
@@ -248,7 +250,7 @@
     {
       "id": "docker",
       "description": "Use for a standalone container that fails to start, an old image after a build or a full Docker disk. Debug Dockerfiles, BuildKit, Buildx, registries, Engine, Desktop, volumes and networks. „Nu mai pornește un container după ce am schimbat imaginea.” For multi-service stacks use docker-compose. For runner setup use forgejo-actions.",
-      "version": "1f351a65ec59d0a9ffddeba2632d659307ad9ab43cc9b246fe546a21d7be0fde",
+      "version": "8437ab8e8f8c15d0c914eef8cf690e26b917aa6b7a173b76aa1602065ef497c4",
       "path": "skills/docker/SKILL.md",
       "files": [
         "skills/docker/SKILL.md",
@@ -268,7 +270,7 @@
     {
       "id": "docker-compose",
       "description": "Use when services in a Docker Compose stack cannot communicate, restart repeatedly or lose data after an upgrade. Inspect compose.yaml, overrides, profiles, secrets, service DNS, health checks, dependency order and volume identity. „Nu comunică serviciile din Compose între ele.” For image builds use docker.",
-      "version": "a98b37921d01d9f24f24db85697db3fe7b0d3a7cd7851462d7dbb7fe13e01180",
+      "version": "a78a8d974579308b1477614d96b846c173e9c22776f817ea68ec652e12971c75",
       "path": "skills/docker-compose/SKILL.md",
       "files": [
         "skills/docker-compose/SKILL.md",
@@ -288,7 +290,7 @@
     {
       "id": "error-recovery",
       "description": "Recover a failed command, interrupted job, partial batch or uncertain write after a timeout. Decide what to reconcile, resume or retry without duplicating effects. „S-a blocat operațiunea. Pot relua fără să dublez?” For an ongoing service fault use troubleshooting.",
-      "version": "07622f173fbc40f4881ac91bff5131eefaebdd301a0b48c99d95f8014dac080c",
+      "version": "81af0ddde3f0baaeb52dc0cd8d21b1de31bf1f10190cfcf7093c949d5b11fd3b",
       "path": "skills/error-recovery/SKILL.md",
       "files": [
         "skills/error-recovery/SKILL.md",
@@ -305,7 +307,7 @@
     {
       "id": "forgejo-actions",
       "description": "Debug Forgejo Actions CI when a job stays pending, a Docker runner cannot find Python during setup or an artifact is missing. Check workflow YAML, labels, toolchains and publication steps. „Runnerul nu găsește Python și jobul rămâne blocat.” For Git history and mirror sync use git-forgejo.",
-      "version": "4ab82b7b23b0ea2f73aa5dc8715777ef0652f445a0e9b4cab6c20e37f3181040",
+      "version": "b44a230c8177882073d399c7ea020067b1047d39fc9938dead1ecb48568bb101",
       "path": "skills/forgejo-actions/SKILL.md",
       "files": [
         "skills/forgejo-actions/SKILL.md",
@@ -321,7 +323,7 @@
     {
       "id": "ftp",
       "description": "Transfer, upload, download, resume or synchronize files over FTP and FTPS. Troubleshoot FileZilla, explicit TLS, passive mode, directory listing, 425, 530 and 550 errors. „Nu merge listarea pe FTP”, „încarcă fișierele prin FTPS fără să suprascrii”. Distinguish SSH-based SFTP. For wp-admin and plugin repair use wordpress.",
-      "version": "e1d3024f8eb420f3cc4f64e4e578b8d12f657011b52efa1a6b1df39ec02a9216",
+      "version": "4251e5c1148503c3b197149d8d247debfdaf42d9db7c85c1a2eeb587553b3e8d",
       "path": "skills/ftp/SKILL.md",
       "files": [
         "skills/ftp/SKILL.md",
@@ -339,7 +341,7 @@
     {
       "id": "git-forgejo",
       "description": "Use for Git commits, branches, merge conflicts, pull requests, releases and Forgejo repository operations. Trace a failed push mirror or diverging history. „De ce nu se sincronizează repository-ul pe GitHub?” For a failing CI job or runner use forgejo-actions.",
-      "version": "a84f21de317dd64bf388de70f726b4d769f1f2f97a4eab6625d0c47f1e3baf24",
+      "version": "d4c2c5914601983f4f989ac37a94760effb4a01e7e4d97d39455ae7a4be704b4",
       "path": "skills/git-forgejo/SKILL.md",
       "files": [
         "skills/git-forgejo/SKILL.md",
@@ -354,7 +356,7 @@
     {
       "id": "home-assistant",
       "description": "Use when a Home Assistant automation fails, a light works manually, a Zigbee sensor goes offline or energy totals look wrong. Trace triggers, YAML, Jinja, helpers, dashboards, MQTT, ESPHome, Z-Wave, Matter and Thread. Plan upgrades and recovery. „În HA lumina nu se aprinde când intru.” For high availability of VM clusters use proxmox.",
-      "version": "f58c7c0d41b73e964e1dbb458b12850e33eac1bf3d55892cf1483991fa3d5446",
+      "version": "8cb9a1bd1842d7289da789fb94f66c631e7d7327cff433f23129ec05e4aaad09",
       "path": "skills/home-assistant/SKILL.md",
       "files": [
         "skills/home-assistant/SKILL.md",
@@ -374,7 +376,7 @@
     {
       "id": "in-app-browser",
       "description": "Use the built-in browser to inspect an open tab, navigate a page, click controls, fill forms or take screenshots. „Folosește browserul intern, m-am autentificat deja în tab.” Prefer the native OpenCode browser skill when available. Skip ordinary web research and external browser automation.",
-      "version": "fb0fbf78892b035272b9328534239cef43f61291984ba733e13a84b8fb8591d4",
+      "version": "84848d3090f922e7d0f39817cfba15c70f433dffe95da7811e95f02a5d86c80e",
       "path": "skills/in-app-browser/SKILL.md",
       "files": [
         "skills/in-app-browser/SKILL.md",
@@ -390,7 +392,7 @@
     {
       "id": "knowledge-catalog-discovery",
       "description": "Find the owner, schema, aspects and relationships of a dataset or table in Google Cloud Dataplex using read-only metadata. „Cine deține tabelul din catalogul de date?” Check project and region when results are empty. Skip web research and agent skill catalogs.",
-      "version": "70ce390848447de02b4105d0b049182443e395109851350d06d9ab55ac9f9a43",
+      "version": "46d96fb996d0ecb399a876efeeecc89963dd3e1254297a1cfd7b30f2ee4e15dc",
       "path": "skills/knowledge-catalog-discovery/SKILL.md",
       "files": [
         "skills/knowledge-catalog-discovery/LICENSE",
@@ -412,7 +414,7 @@
     {
       "id": "linux",
       "description": "Diagnose Linux kernel panic, failed boot, cgroup memory kills, I/O stalls, disk errors, storage layers and difficult SSH or package recovery. „Serverul Linux nu mai pornește după actualizarea de kernel.” For routine service status, package inventory and free space use linux-sysadmin.",
-      "version": "0be71f16517af1cbf0fb657a5ace04f829483e3c35c702978cbdcee22fcf268f",
+      "version": "336ad05fb15deac0e3ceaac0ec4db0a778d7f59cc896fb872b53c266108421bb",
       "path": "skills/linux/SKILL.md",
       "files": [
         "skills/linux/SKILL.md",
@@ -429,7 +431,7 @@
     {
       "id": "linux-sysadmin",
       "description": "Use for everyday work on one Linux host. Check systemd service status and logs, free disk space, installed packages and routine maintenance. „Verifică spațiul liber și serviciile oprite pe server.” For kernel, boot or storage recovery use linux. For repeatable fleet configuration use ansible.",
-      "version": "22139f1baaa68f0fb674d5fe6d260fe4dda61e4f0ab4176ca6546a71d90f3322",
+      "version": "012be7dc618f12679d73bc39a166087ada1cf416bbed351b3002a2077dc7a830",
       "path": "skills/linux-sysadmin/SKILL.md",
       "files": [
         "skills/linux-sysadmin/SKILL.md",
@@ -443,7 +445,7 @@
     {
       "id": "log-analysis",
       "description": "Correlate logs across services, hosts and time zones. Parse stack traces, group errors, trace request IDs, reconstruct a timeline and identify missing events. „Analizează logurile și corelează erorile după oră.” For a postmortem after recovery use root-cause-analysis.",
-      "version": "c22a4d8428359b6a7f1218b3a6d914d33017d486ff9049ae456e82fe7fb19479",
+      "version": "bf521acc74ab37a07a59436d6f9c7deecb4594cbbd393bb6e68e73791ef0f837",
       "path": "skills/log-analysis/SKILL.md",
       "files": [
         "skills/log-analysis/SKILL.md",
@@ -461,7 +463,7 @@
     {
       "id": "mail-server-management",
       "description": "Use when emails are missing, bouncing, delayed or landing in spam or junk. Trace Exim, Postfix and Dovecot delivery, SMTP queues, IMAP, LMTP, TLS, migrations, Rspamd, SpamAssassin, reputation, blacklists, SPF, DKIM and DMARC. „Nu pleacă mailurile” or „ajung în spam la Gmail”. Pair with cpanel-whm for panel settings. Skip email rewriting.",
-      "version": "cedc0fd4ddb0d2d49c234f6aab0f0a8c9c99b5fcfcdc0b4efeb2dbb738bbb5a8",
+      "version": "96080876b78dac491828980744d8d12d39c42da9da2184ca9977121a65decb77",
       "path": "skills/mail-server-management/SKILL.md",
       "files": [
         "skills/mail-server-management/SKILL.md",
@@ -483,7 +485,7 @@
     {
       "id": "mathematics",
       "description": "Use for a proof, counterexample, equation, optimization, probability or statistics problem that needs reasoning and verification. Check domain restrictions and edge cases. „Rezolvă ecuația și verifică soluțiile reale.” Skip trivial arithmetic. For comparing commercial offers use business-analysis.",
-      "version": "7a9aed60b26064e92b717b21c4bc16c529bda9e616ebcc6022d2caef3a552780",
+      "version": "d6251907bddd4256659f29539eb588d8420ae8d274e89773e82e9b0cd7c6f583",
       "path": "skills/mathematics/SKILL.md",
       "files": [
         "skills/mathematics/SKILL.md",
@@ -497,7 +499,7 @@
     {
       "id": "mikrotik",
       "description": "Configure or diagnose MikroTik RouterOS when WinBox access breaks, bridge VLAN filtering drops traffic or WAN failover fails. Check NAT, firewall, VPN and queues over SSH or API from Windows, Linux or macOS. „Nu merge comutarea pe conexiunea de rezervă.” For an unknown device along a failing path use network-diagnostics.",
-      "version": "de10ae4340ff3bb5bfc730c7f33c68647e7bab2bff4a31ce5d4165a158d59ea4",
+      "version": "63803834ea222e580bbdf981e359ea7208ee53f9610ff6f34d14ad820e59e873",
       "path": "skills/mikrotik/SKILL.md",
       "files": [
         "skills/mikrotik/SKILL.md",
@@ -518,7 +520,7 @@
     {
       "id": "network-diagnostics",
       "description": "Trace a failing connection from a Windows, Linux or macOS client. Isolate packet loss, timeouts, DNS, TCP, TLS, HTTP, VPN, IPv4/IPv6, MTU and VLAN faults. „Se pierd pachete” or „site-ul merge doar pe altă rețea”. For a new addressing or routing plan use network-engineering.",
-      "version": "9166ba64ad2fa25d3db04ca42e44879c6abd51dd0a0ee0cc74209348ed9a5d10",
+      "version": "b53eb7cd0a1792e25e3260eacd894158f13c37c4912bc7fd93a788bb928849ac",
       "path": "skills/network-diagnostics/SKILL.md",
       "files": [
         "skills/network-diagnostics/SKILL.md",
@@ -537,7 +539,7 @@
     {
       "id": "network-engineering",
       "description": "Design or review a network before changing it. Plan IP addressing, subnet boundaries, VLAN segmentation, firewall policies, redundant routing and failover. „Cum separăm rețeaua de oaspeți de cea a birourilor și alocăm subrețele?” For packet loss on an existing path use network-diagnostics.",
-      "version": "65138f1932eb8c01a0d79ce7e2a424b61d00386d21b1ce7eaba4db98dd4f30b6",
+      "version": "d9d222cf515441145a1ce6bdf2e114daae566c20cb0e267b36d0af82e5588a31",
       "path": "skills/network-engineering/SKILL.md",
       "files": [
         "skills/network-engineering/SKILL.md",
@@ -552,7 +554,7 @@
     {
       "id": "openterminal",
       "description": "Use OpenTerminal to run a bounded local task in a disposable Linux sandbox with Docker, convert a file, export results and verify cleanup. „Rulează un script într-un mediu temporar izolat.” For a real host problem check that host. A temporary container cannot diagnose its live state.",
-      "version": "68b598e1856c7a74e088f6f57e3744681956909b972718669b750c4d9a20a2b6",
+      "version": "cd5acaa3371d0097067cf61a6e6569cc1357a9b098325f48f85a5f0f2ad7abab",
       "path": "skills/openterminal/SKILL.md",
       "files": [
         "skills/openterminal/SKILL.md",
@@ -569,7 +571,7 @@
     {
       "id": "performance-engineering",
       "description": "Measure workload regressions and diagnose slow requests, high latency, CPU saturation, memory pressure, disk I/O, network bottlenecks and throughput regressions. Compare benchmarks, p95 and p99 under matched load. „Serverul merge greu și timpul de răspuns a crescut.” For long-term fleet sizing use server-management.",
-      "version": "17408c097c418e49430542db312d2d12973ebbfeb3f829ad75fcb57c6c2da3b4",
+      "version": "a344639ae2aeacb51596f31e8b3fcd8fbae4755079fa7c3fa24ef51b7d577cb4",
       "path": "skills/performance-engineering/SKILL.md",
       "files": [
         "skills/performance-engineering/SKILL.md",
@@ -607,7 +609,7 @@
     {
       "id": "proxmox",
       "description": "Manage Proxmox VE (PVE) clusters and Proxmox Backup Server (PBS). Check node migration, VM/LXC, quorum, HA, disks, IOPS, ZFS, Ceph, LVM-thin, datastore sizing, sync, retention and restore speed. „Merge greu restaurarea din PBS” or „pot opri un nod?” Pair with backup-recovery for application consistency. For faults inside a guest use its OS skill.",
-      "version": "e09bc30a5f3ef47bc4fbf0739740b0f131e7d5363468615218ff1f582f453af0",
+      "version": "4c9232446cceb33c7241d7a9ab0a49b105c8144e33152ab4faa7786d5e1d479c",
       "path": "skills/proxmox/SKILL.md",
       "files": [
         "skills/proxmox/SKILL.md",
@@ -635,7 +637,7 @@
     {
       "id": "romanian-language",
       "description": "Polish Romanian prose, rewrite an email, translate or adapt tone and diacritics. „Rescrie politicos emailul”, „pune diacritice” or „cum îi explic clientului în română?” Păstrează sensul și termenii tehnici. For technical requests use the domain skill first. Romanian input alone does not require this skill.",
-      "version": "fc803279c4cd68b1f7dca548e9dcd34665f14ada6e243920780fb6e73396c01d",
+      "version": "39cd1355180071c0d9e95ccc54c45b92877e0c9037a33f92825d57b05149b393",
       "path": "skills/romanian-language/SKILL.md",
       "files": [
         "skills/romanian-language/SKILL.md",
@@ -650,7 +652,7 @@
     {
       "id": "root-cause-analysis",
       "description": "Use after service recovery or when an incident recurs. Build a blameless postmortem, test the causal chain and separate the trigger from contributing conditions. „Care a fost cauza reală? Cum prevenim repetarea incidentului?” For initial isolation of an active fault use troubleshooting.",
-      "version": "086b0db8efa48bf843fa63808eefd81839d2c3216733e85ee9ba559316fde286",
+      "version": "ecf1a6194a47c2b160d2944b9c1d1482ccc26f2e016de304944e566d8fb59a3e",
       "path": "skills/root-cause-analysis/SKILL.md",
       "files": [
         "skills/root-cause-analysis/SKILL.md",
@@ -664,7 +666,7 @@
     {
       "id": "safe-mode",
       "description": "Use alongside the domain skill for consequential actions or a request to choose Safe Mode or Automatic Mode. Respect the session preference, existing scoped approvals and runtime limits. „Nu vreau safe mode” means work in Automatic Mode. „Lucrează automat în sesiunea asta” does not expand permissions. Skip routine explanations.",
-      "version": "85364e382138121996f76cb8e6b2d4a23ec0f4013707c1aacb13cb1752aa1303",
+      "version": "d27114ccad311c8e1550c094f048e9f47fb95f2ce17f88072e193e95065b119c",
       "path": "skills/safe-mode/SKILL.md",
       "files": [
         "skills/safe-mode/SKILL.md",
@@ -677,7 +679,7 @@
     {
       "id": "self-verification",
       "description": "Double-check a critical result or audit a proposed answer against the original requirements on request. Independently verify calculations, units, artifacts, tests and missed edge cases. „Verifică din nou rezultatul și calculele înainte să spui că e gata.” For unsupported factual claims use anti-hallucination.",
-      "version": "da1aa1cee007a0ab61103c4ee05add40eba7f7cebb075788db18364db26a6707",
+      "version": "f3b8acf49fdc73b6e1d2ca9cf9eb5532ff3886861fdfbd4ea32f13af4c32642b",
       "path": "skills/self-verification/SKILL.md",
       "files": [
         "skills/self-verification/SKILL.md",
@@ -691,7 +693,7 @@
     {
       "id": "server-management",
       "description": "Plan maintenance windows, rolling updates, capacity and availability across hosts. Check service dependencies and how to keep operating during an outage. „Cum facem mentenanță pe rând pe mai multe servere, fără întreruperi?” Pair with ansible for automated rollout or proxmox for VM placement.",
-      "version": "7c03c4b44f4d5a53733103d1e93d8216eb280aa0e7f4fe2b451810fe28ce830f",
+      "version": "0a6e2581c3e25ab447c999c2559585c8c2b75e95de87d7d2c3aa0082b016b8a8",
       "path": "skills/server-management/SKILL.md",
       "files": [
         "skills/server-management/SKILL.md",
@@ -709,7 +711,7 @@
     {
       "id": "skill-creator",
       "description": "Create, improve, evaluate or package portable SKILL.md workflows for OpenCode, Codex and Claude Code. Fix missed triggers, overlapping descriptions, references and helper scripts. „Cum facem un skill nou ca agentul să îl aleagă automat?” „Adaugă teste de selecție.” Skip executing the underlying task when asked only to author a skill.",
-      "version": "68abe639aab8fd87599dca991d1398c83ffaf13dcd4acf742dfdd0dea2173e65",
+      "version": "505840348a2fe888c60c90bbdba9375bf57b12ecf3015e8f98c52e6575102ccd",
       "path": "skills/skill-creator/SKILL.md",
       "files": [
         "skills/skill-creator/SKILL.md",
@@ -733,7 +735,7 @@
     {
       "id": "skill-orchestrator",
       "description": "Select skills on request or when a mixed task needs multiple specialists. Skip single-domain work. Identify the primary skill, decide which companions to load and in what order, and avoid overlapping instructions. „Ce skill-uri aleg pentru sarcina asta și cum le combin?” For writing a new skill use skill-creator.",
-      "version": "02f244439e90a9f44722a554f18f68708610d4148f59233ab601a7a080ef3498",
+      "version": "61bcd971f778494197da268e771cafea9fcc97d13000d20b1c4a839e48702293",
       "path": "skills/skill-orchestrator/SKILL.md",
       "files": [
         "skills/skill-orchestrator/SKILL.md",
@@ -747,7 +749,7 @@
     {
       "id": "software-engineering",
       "description": "Implement features, debug application code, refactor modules, assess architecture and write unit tests. Review a diff or pull request for bugs, API regressions and race conditions. „Am un bug în codul aplicației după refactorizare.” „Fă un code review înainte de commit, caută regresii și probleme de concurență.” „Scrie teste de regresie și repară funcția.” For branch operations use git-forgejo.",
-      "version": "3a6effbdebc2a1213c742d3fbfefb5f44a32f610a3d3ccd3cbc1a261d85a2aad",
+      "version": "d47d08fa8c63f45d420978c4b4925b4f8036008317182a152e4af04836589bdd",
       "path": "skills/software-engineering/SKILL.md",
       "files": [
         "skills/software-engineering/SKILL.md",
@@ -772,7 +774,7 @@
     {
       "id": "structured-reasoning",
       "description": "Use when several constraints interact, requirements conflict or a conclusion depends on a hidden assumption. Break down the problem, test competing interpretations and find a counterexample. „Descompune problema. Cerințele se contrazic?” For choosing between feasible options use decision-making.",
-      "version": "d22850b2d655340650f59ae739e7f4bb267369b61462e73977833d5c0476304c",
+      "version": "376e08caf5ac236106ccda9ae9fbd2586d6e0f0234e1ed6c11ce2a6cda48af6b",
       "path": "skills/structured-reasoning/SKILL.md",
       "files": [
         "skills/structured-reasoning/SKILL.md",
@@ -786,7 +788,7 @@
     {
       "id": "task-planning",
       "description": "Turn a multi-step project into a plan with milestones, dependencies, parallel work, blockers and acceptance checks. „Fă un plan pe etape. Ce putem face în paralel și ce ne blochează?” Use when the goal is known but the order of work is unclear. For choosing an option use decision-making.",
-      "version": "a6f29259ca426d4e815257847e5f45e8292765f0623862a0120e56e7f20f9d38",
+      "version": "70511b284eae43b966b8b93515912fd22cf6b569ba051ee67c4d5023162b7e5f",
       "path": "skills/task-planning/SKILL.md",
       "files": [
         "skills/task-planning/SKILL.md",
@@ -803,7 +805,7 @@
     {
       "id": "tool-use-discipline",
       "description": "Choose between available tools when capabilities or result quality are unclear. Check tool schemas, incomplete output, pagination, missing fields and misleading success responses. „Ce instrument folosesc? Rezultatul e trunchiat.” For a failed operation or retry use error-recovery.",
-      "version": "6c373fee4e43b690ea26a15b11c31be03cf5dfbe2cbba6b3a63fb466cf8fcc60",
+      "version": "94d5ee0853452e8b715231639611818ed889d45772cc495965d9a2084589b4b9",
       "path": "skills/tool-use-discipline/SKILL.md",
       "files": [
         "skills/tool-use-discipline/SKILL.md",
@@ -820,7 +822,7 @@
     {
       "id": "troubleshooting",
       "description": "Use when an intermittent failure crosses components and the cause is unknown. Reproduce the symptom, compare healthy and failing paths and isolate the first broken dependency. „Uneori pică tot și nu știm de unde să începem diagnosticul.” Switch to the relevant specialist once the failing layer is known.",
-      "version": "87615fa61b14ea7a7fc5c48d3fe08862e770d7ddf1e14f4088f85bf3db701666",
+      "version": "23183c09a4be888d1da0f258d4da6ef7e198652aee9637796ef106cddd1aa050",
       "path": "skills/troubleshooting/SKILL.md",
       "files": [
         "skills/troubleshooting/SKILL.md",
@@ -834,7 +836,7 @@
     {
       "id": "web-design",
       "description": "Design, build or improve a website, landing page, dashboard or web app interface. Fix mobile layout, accessibility, UX, visual hierarchy and responsive behavior. „Se suprapun butoanele pe telefon” or „fă formularul mai ușor de completat de pe mobil”. For server errors or downtime use web-hosting.",
-      "version": "9a1f5bde7e87e0f06fd63635395054917c2476239e2020bb73602fba0e171f79",
+      "version": "a8f43f15be6b32f4b4c94da850da5da4fb4b5a3e70be04d85cd8d76aabcc71ba",
       "path": "skills/web-design/SKILL.md",
       "files": [
         "skills/web-design/SKILL.md",
@@ -850,7 +852,7 @@
     {
       "id": "web-hosting",
       "description": "Deploy or repair a hosted site when a domain serves the wrong page, HTTPS fails at the origin or a reverse proxy returns 502 or 504. Check Nginx, Apache, virtual hosts, TLS and PHP-FPM. „Site-ul dă eroare după ce am schimbat proxy-ul.” For visual layout use web-design. For client connectivity use network-diagnostics.",
-      "version": "888af93f0c4a3a83f56b5dc27d13394bc1f7e3be966368a5fe28ccaf4e8bd686",
+      "version": "b218545a622f829e0588437e98959f303a356fb5f80af1adb7aa09975133f187",
       "path": "skills/web-hosting/SKILL.md",
       "files": [
         "skills/web-hosting/SKILL.md",
@@ -864,7 +866,7 @@
     {
       "id": "whmcs",
       "description": "Use when a WHMCS order is paid but hosting provisioning fails, the module queue times out or cron misses a renewal. Inspect invoices, payments, domains, upgrades, API hooks and modules. „Factura e plătită dar contul de găzduire nu s-a creat.” Pair with cpanel-whm for the target server or billing-automation for cross-provider reconciliation.",
-      "version": "bc45952fb751ada3ce1d7df4a9c7d80fc6ddf86d764386625c472b719b6a3324",
+      "version": "f4f2dcd4fdbf7bc83776bd774067916807d5d2be623ce20294230e1444377d7f",
       "path": "skills/whmcs/SKILL.md",
       "files": [
         "skills/whmcs/SKILL.md",
@@ -881,7 +883,7 @@
     {
       "id": "windows-management",
       "description": "Manage Windows 10, Windows 11 and Windows Server including Server Core. Diagnose sign-in, RDP, SMB shares, Group Policy (GPO), Active Directory, PowerShell, services, updates, storage and Hyper-V. „Nu mai merge accesul la foldere partajate.” For a connection failing across several platforms use network-diagnostics.",
-      "version": "8da7778cb593d566702531c67d339fffa971b9803e0901fe1795676bacc07d03",
+      "version": "b41dde326f4e450b2e30e7c49a543676d14b61090937f23f6a4d9c75bd6a8100",
       "path": "skills/windows-management/SKILL.md",
       "files": [
         "skills/windows-management/SKILL.md",
@@ -899,7 +901,7 @@
     {
       "id": "wordpress",
       "description": "Administer, audit, repair and upgrade WordPress and WooCommerce. Diagnose wp-admin lockouts, critical errors, failed updates, plugin conflicts, themes, WP-CLI, multisite, migrations and known vulnerability patches. „Repară eroarea critică după actualizarea unui plugin”, „audit de securitate WordPress”. For proxy or PHP-FPM outages use web-hosting. For FTP transfers pair with ftp.",
-      "version": "ab3f21223220a72e171b164c9c2585a9cd50e5b21093a36777453636465f0c23",
+      "version": "2496c1606dd1f30b58412363b0b3ae312730fdc9f701a91b714a69b106524a02",
       "path": "skills/wordpress/SKILL.md",
       "files": [
         "skills/wordpress/SKILL.md",

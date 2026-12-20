@@ -9,6 +9,8 @@ Use when the difficulty is understanding which conclusions follow from several c
 
 For a matching case, see [Disprove a plausible plan with a minimal conflict](references/advanced.md).
 
+**A percentage has more than one possible base.** Write each constraint using its own reference quantity and unit. Example: adding 20% to a cost of 100 gives 120. A margin of 20% of selling price instead requires 125. Substitute each candidate into the original condition. If two interpretations survive, give the conditional outcomes and identify the one missing definition.
+
 ## Test what must be true
 
 1. State the question as one checkable outcome. Fix the time window, scope, units and meaning of ambiguous terms such as “available” or “all”. Separate hard requirements from preferences.

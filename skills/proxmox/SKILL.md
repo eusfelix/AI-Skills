@@ -9,6 +9,10 @@ From Windows, Linux or macOS use the authorized web UI, verified HTTPS API or SS
 
 For a matching case, see [Prove evacuation feasibility and a PBS recovery path](references/advanced.md).
 
+**A healthy PBS job still leaves a recovery gap.** Map every guest disk, mount point and external dependency to a recoverable source. Compare the current guest configuration with the actual backup manifest, including intentionally excluded volumes. Check the destination storage mapping, usable restore space and required keys separately. In an isolated restore verify a recent application record and its corresponding file on the expected volume. Boot alone cannot prove coverage.
+
+The optional drain planning helper runs locally with Python 3.10+ and the standard library. If needed and unavailable, offer automatic setup with consent, then verify the helper locally. In read-only mode use the manual checks and disclose any limits.
+
 For a blocked target assignment, [search eligible destinations offline](references/drain.md#find-a-candidate).
 
 ## Start with the requested scope

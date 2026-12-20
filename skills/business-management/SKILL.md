@@ -9,6 +9,8 @@ Use the team’s existing tools. If formats differ, provide a plain Markdown act
 
 For a matching case, see [Separate throughput gains from a growing service backlog](references/advanced.md).
 
+**When the queue shrinks but deadlines slip.** Split open work into age bands at two fixed cutoffs. Track items entering the overdue band, resolved late, reopened and still blocked. A fall from 60 to 40 open items can hide a rise from five to twelve overdue. Assign a specific owner and next review to the oldest blocked group. Check both overdue count and new arrivals at the next cutoff.
+
 Start with a measurable outcome, baseline, due date, accountable role, budget, available hours and constraints. When data is missing, give a provisional plan with labeled assumptions and a specific measurement to replace each one.
 
 ## Build a plan people can run

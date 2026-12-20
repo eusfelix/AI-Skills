@@ -9,6 +9,8 @@ Start with the intended behavior in everyday language. Identify the input, exact
 
 For a matching case, see [Test restart, stale sensors and manual overrides](references/advanced.md).
 
+**A missing measurement can look like zero.** Treat unavailable, unknown, stale, zero and negative readings as separate inputs. Check unit and last valid update before arithmetic. For a simulated low reading, then disconnection, then recovery, trace which branch runs and whether old queued actions are still valid. Keep the existing safe fallback and manual control when freshness is unknown. Use a harmless test output.
+
 ## Pick the first broken link
 
 1. Identify Home Assistant Core version, installation type, configuration owner, integration and firmware. Windows, Linux and macOS can all be operator machines. Separate browser, host, container, integration, bridge and device. Avoid assuming a local shell can see the server's devices or files.

@@ -9,11 +9,13 @@ Use `curl.exe` on Windows or `curl` on Linux and macOS for client probes. Execut
 
 For a matching case, see [Trace the wrong site through a proxy and multiple origins](references/advanced.md).
 
+**The homepage works but assets fail after deployment.** Take one failed asset URL directly from the served HTML. Compare its revision, content type and body marker at the edge and origin. A 200 containing the HTML fallback can still break a script. Check whether old cached HTML points to removed assets. Restore a compatible asset set or coordinate the version switch before any broad cache purge.
+
 Map one failing request through DNS → edge/CDN → TLS and virtual host → proxy → application process → dependencies. Record hostname, method, path, status, time with zone and a sanitized request ID. Identify where TLS terminates and who owns each configuration file, including generated control-panel files.
 
 ## Isolate the first wrong response
 
-- **Wrong site or certificate** — Compare A and AAAA, SNI, Host, matching virtual host, certificate names, chain and expiry. To test an authorized origin, pin its address while preserving hostname and certificate validation. For example, adapt `curl --resolve example.org:443:192.0.2.10 --max-time 10 -sS -o /dev/null -w "%{http_code}" https://example.org/health` on Unix.
+- **Wrong site or certificate** — Compare A and AAAA, SNI, Host, matching virtual host, certificate names, chain and expiry. To test an authorized origin, pin its address while preserving hostname and certificate validation. For example, adapt `curl --resolve example.org:443:192.0.2.10 --max-time 10 -sS -o /dev/null -w "%{http_code}" https://example.org/health` on Unix. In PowerShell use the same arguments with `curl.exe` and `-o NUL`. Keep certificate checks enabled.
 - **Redirect loop** — Inspect one Location at a time. Compare original scheme, trusted proxy headers, canonical host and app base URL. Choose one redirect owner. Treat forwarded headers as trustworthy only from configured proxies.
 - **502 or 504** — Match proxy errors and upstream logs at the same time. Refused connection suggests listener or routing, permission denied suggests socket access or policy, and a slow upstream calls for upstream timings and worker or database queue measurements. Raising timeouts can hide saturation.
 - **PHP downloads or source appears** — Treat source exposure as an incident. Minimize captured data, contain the affected route within scope and verify handler mapping, document root and socket or pool identity before serving it again.

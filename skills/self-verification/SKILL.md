@@ -9,6 +9,8 @@ Use for a requested second pass, a disputed result or a consequential completion
 
 For a matching case, see [Check whether the test can actually catch a wrong result](references/advanced.md).
 
+**A round trip can reproduce the same bug.** If writer and reader share a conversion routine, passing a round trip can hide a consistent unit error. Inspect one serialized value against an independently computed example and an external consumer where available. Include a known bad fixture. If the check accepts that fixture, report the verification gap and repair the check before trusting the output.
+
 ## Find a failure that would change the verdict
 
 1. Extract the material acceptance criteria, including exclusions. Match each to observable evidence on the correct version, target and date. Mark missing evidence as unverified. Separate delivery, correctness and side effects.

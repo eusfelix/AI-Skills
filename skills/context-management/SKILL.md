@@ -9,6 +9,8 @@ Use for a handoff, a context limit or resuming interrupted work. Preserve enough
 
 For a matching case, see [Resume safely when the handoff is stale](references/advanced.md).
 
+**Preserve the exact resumption boundary.** For a partially processed batch record a stable input revision, completed IDs, uncertain IDs, failed IDs and untouched IDs. State which evidence confirms each group. A positional cursor is unsafe after a reorder. On resume compare the current snapshot and reconcile uncertain effects before claiming any item is ready to repeat.
+
 ## Compress
 
 1. Read the latest user request and relevant earlier constraints. Keep corrections, explicit exclusions, output format and approval boundaries. Separate current requirements from superseded decisions and assistant suggestions.

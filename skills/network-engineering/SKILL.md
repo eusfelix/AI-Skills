@@ -9,6 +9,10 @@ Run the offline helper with Python 3 (`py -3` or `python` on Windows, `python3` 
 
 For a matching case, see [Verify redundancy under shared-path failure](references/advanced.md).
 
+**Overlapping address space across tenants.** Run overlap checks per routing domain and address family. Identical prefixes in isolated VRFs can be intentional. At an interconnect map imports, translations and route selection in both directions. Trace one representative source and destination through the proposed change, including the return lookup. If two destinations become indistinguishable, block that interconnect until the design disambiguates them.
+
+The optional prefix comparison helper runs locally with Python 3.10+ and the standard library. If needed and unavailable, offer automatic setup with consent, then verify the helper locally. In read-only mode use the manual checks and disclose any limits.
+
 ## Design the packet path
 
 1. Build a flow matrix with source zone, destination, family, protocol, port, direction, expected decision and owner. Include management, DNS, time and return traffic. Record explicit isolation requirements.

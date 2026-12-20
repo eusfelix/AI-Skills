@@ -9,6 +9,10 @@ Use the client’s actual OS, network and trust store. On Windows call `curl.exe
 
 For a matching case, see [Diagnose missing or duplicated tool calls](references/advanced.md).
 
+**An alias works in one client only.** Compare one synthetic exchange at the same alias, route and tenancy. Record the endpoint family, streaming mode, first structured tool event and final completion marker at each hop. A successful plain reply does not exercise streaming. If a completed non-streaming response survives but a fragmented call fails, compare the reconstructed arguments by call ID before changing model parameters. Keep credentials and real prompts out of traces.
+
+Use an existing client or a sanitized captured exchange first. A missing SDK and a gateway refusing access require different remedies. If software is missing, offer to install it automatically from a trusted source. With approval, verify it in the same environment after setup.
+
 Trace client → configured API base → gateway → public alias → deployment → provider. Record exact versions, model identifiers, request type, caller scope, a sanitized request ID and time. Avoid dumping configurations, keys or prompts. Check current provider and gateway documentation for the installed version.
 
 ## Localize before changing settings

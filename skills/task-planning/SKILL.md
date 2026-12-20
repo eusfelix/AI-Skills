@@ -9,6 +9,10 @@ Use when a known goal needs sequencing across multiple deliverables. For a routi
 
 For a matching case, see [Recalculate the critical path with one shared specialist](references/advanced.md).
 
+**Plan backward from the last safe rollback.** Reserve the time to detect failure, decide, restore and verify recovery before scheduling more forward work. In a 60-minute window, 8 minutes to detect and decide, 15 to restore and 7 to validate leave 30 minutes for the forward change. Name who stops the work and what signal triggers the fallback. Recalculate when any stage slips.
+
+The optional plan validation helper runs locally with Python 3.10+ and the standard library. If needed and unavailable, offer automatic setup with consent, then verify the helper locally. In read-only mode use the manual checks and disclose any limits.
+
 1. State the target, definition of done, exclusions and constraints. Work backward from a concrete acceptance check. List only steps that produce an observable output or retire a material risk.
 2. Give each step a short ID, deliverable, prerequisite IDs and completion evidence. Add an owner or estimate only if known. Separate an actual dependency from a preferred order. If A needs B and B needs A, split out the missing prerequisite or flag the cycle.
 3. Identify the first unblocked steps. Parallelize only independent work. Check shared writers, operator time, locks and limited capacity even when no dependency exists on paper. Use the longest dependent path as a lower bound only when durations are known.

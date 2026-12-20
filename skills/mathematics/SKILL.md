@@ -9,6 +9,8 @@ No OS-specific software is required. Keep intermediate values exact where feasib
 
 For a matching case, see [Check conditional probability with a count table](references/advanced.md).
 
+**Check solutions against the original domain.** Write domain restrictions before canceling factors, squaring or taking logarithms. Label any step that only gives a necessary condition. For √(x + 2) = x, nonnegativity requires x ≥ 0. Squaring yields 2 and −1 as candidates. Substitution retains only 2. Finally check whether any excluded case was lost through division.
+
 ## Choose the proof or calculation
 
 | Task | Start with | Typical invalid shortcut |

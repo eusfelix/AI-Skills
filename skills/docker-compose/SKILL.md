@@ -9,6 +9,10 @@ Use this skill when Compose owns the service or the task is to write a Compose p
 
 For a matching case, see [Recover apparently missing data after a project rename](references/advanced.md).
 
+**A dependency is healthy but clients fail.** Read the health probe from the effective model and identify where it runs. A local socket probe inside the database can succeed while the application resolves a different service or uses the published host port. From the affected service context verify the shared network, service name and container port. Exercise one bounded application read and check reconnection after an authorized replacement.
+
+Check the Compose implementation and its version in the invoking shell. A working Docker CLI alone does not establish Compose availability. If software is missing, offer to install it automatically from a trusted source. With approval, verify it in the same environment after setup.
+
 ## Identify the project before acting
 
 1. On Windows, Linux or macOS establish the actual Docker context, daemon OS, architecture, Compose version and deployment owner. Check `docker compose version` and installed subcommand help. Distinguish the CLI directory from the daemon's bind paths. On Desktop check path sharing, filename case and WSL boundaries.

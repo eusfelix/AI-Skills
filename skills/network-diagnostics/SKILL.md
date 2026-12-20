@@ -7,6 +7,8 @@ description: "Trace a failing connection from a Windows, Linux or macOS client. 
 
 For a matching case, see [Trace a site that works in only one client](references/advanced.md).
 
+**Small requests work but larger transfers stall.** Hold route, protocol, destination and client constant. Compare a bounded small and large payload on the same permitted path with a known working path. Separate a repeatable size threshold from a fixed elapsed timeout. Correlate any retransmissions and packet-too-big evidence with tunnel overhead. Missing ICMP alone is inconclusive. Validate the original transfer before changing unrelated network settings.
+
 ## Compare the smallest useful pair
 
 | Observed pair | Leading boundary | Next discriminating observation |

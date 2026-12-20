@@ -9,6 +9,8 @@ Use the project's existing build and preview tools on the available OS. Check fo
 
 For a matching case, see [Audit a complete form journey under failure](references/advanced.md).
 
+**A layout works only with sample content.** Stress a real screen with a long Romanian label, an unbroken identifier, an empty result and a narrow viewport at increased zoom. Keep the primary action reachable by keyboard. Let prose wrap, preserve copyable full identifiers and give wide data its own scroll region where needed. Check focus after filtering removes the selected item. Verify reading order and that the page itself stays usable.
+
 Identify the audience, their primary task and what success looks like. Inspect the existing route, design system, assets, data and build command. For a requested implementation, build the working interface through the real application route. For a critique, prioritize findings by blocked task and user impact.
 
 ## Compose the screen

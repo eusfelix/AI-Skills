@@ -7,6 +7,10 @@ description: "Create, improve, evaluate or package portable SKILL.md workflows f
 
 For a matching case, see [Run a blind comparison for a smaller model](references/advanced.md).
 
+**When a helper is optional.** State which runtime and minimum version the helper actually needs, which machine runs it and what can still be checked without it. For missing software offer an authorized installation from a verified source and retest the capability. Distinguish missing access from missing software. Trial the absent-runtime branch in a clean fixture, then rerun the same input after setup. Fail the trial if the agent invents output or changes the wrong machine.
+
+Check Python 3.10+ and the PyYAML import in the same interpreter used for packaging. Prefer an isolated environment. If software is missing, offer to install it automatically from a trusted source. With approval, verify it in the same environment after setup.
+
 ## Design for a small context window
 
 Start with a real failure the new skill should prevent. Give the agent the first discriminating check, how to interpret the result, the next action and what proves success. Keep one short worked example near the decision. Put optional branches behind local links. Make any required helper runnable from the installed skill directory.

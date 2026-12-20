@@ -9,6 +9,10 @@ Translate the request into desired state, exact inventory, allowed hosts, permit
 
 For a matching case, see [Detect false convergence and partial rollouts](references/advanced.md).
 
+**A canary succeeds but the shared action repeats.** Draw the execution map for one batch first. Count selected hosts, actual delegates and shared resources. A delegated operation can still be scheduled by multiple hosts. For a one-time migration across batches, isolate an explicit singleton phase with a version guard and verify the resulting schema before resuming the fleet. Test a retry after the first batch and count real effects in the fixture.
+
+Check the controller's Ansible version and required collections there. A missing controller collection and a target missing its interpreter are separate changes. If software is missing, offer to install it automatically from a trusted source. With approval, verify it in the same environment after setup.
+
 ## Select the right hosts
 
 1. Use a supported control environment such as Linux or macOS with compatible Python. From Windows use a configured WSL distribution, approved execution image or remote Linux controller. Use paths, SSH configuration and inventory visible to that controller. See [controller requirements](https://docs.ansible.com/projects/ansible/latest/installation_guide/intro_installation.html). Check `ansible --version` for the controller, Python and effective config file. Check required collections, OS families, managed Python and privilege escalation needs. Inspect trusted playbooks, plugins, inventory scripts and includes before executing them.

@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "ai-gateway",
-      "version": "5dea2ee1a4992eca5c036153adefe62f60cb99602214d5064f827e46f3c9d9d5",
+      "version": "3d7a2ae67463f557fc3bbc21b299a612ed221358728f5f383c10819144c67c44",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -11,7 +11,7 @@
     },
     {
       "name": "ansible",
-      "version": "0b46a9ec19834269ceb110023a114687fdea465010678f10c29ed86d67b307ff",
+      "version": "bc956eef43c08ba70f98df90f00d19421bce47639e8bb4da4d8160a041999bee",
       "files": [
         "SKILL.md",
         "examples/inventory.yml",
@@ -23,7 +23,7 @@
     },
     {
       "name": "anti-hallucination",
-      "version": "e21a4dc959c6f672bad076db57ca2f9712c0d2dbbe0c06be2b1460972c6f9032",
+      "version": "44bc69704647399f10134d42e22918db74cb8e436fc989131e1bf7224a0efa23",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -32,7 +32,7 @@
     },
     {
       "name": "backup-recovery",
-      "version": "5633c2df081f77570ad68fb9a1ef242f6796ec506547bedd7cfaa63924e880fe",
+      "version": "908dda7997b11c40bde32625e5a11b3bea998551e66b7394f8a4dfe59bf5cfb8",
       "files": [
         "SKILL.md",
         "examples/restore.json",
@@ -45,16 +45,18 @@
     },
     {
       "name": "billing-automation",
-      "version": "556a12c4668e18953b9a367b3ea9e837e8a3ce6491ea337a43ea2f8861af0a41",
+      "version": "aa6daadf561bad0f71b4b6d9037c97e4ace3019fbf1e507c863f6a9ba6c9e2f4",
       "files": [
         "SKILL.md",
         "references/advanced.md",
-        "references/expert-team.md"
+        "references/expert-team.md",
+        "references/ledger.md",
+        "scripts/reconcile.py"
       ]
     },
     {
       "name": "business-analysis",
-      "version": "0059ea311469e37129a858040f490e4abffc0a19ec905f97ecc45ee02158114a",
+      "version": "e7889734f1290bf55ec73bf348287cb6c6ab8c70e6a86b5eba86dfa5ad11d76f",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -64,7 +66,7 @@
     },
     {
       "name": "business-management",
-      "version": "50191007efde7bedb06d7ba9172ba5b56fa07f617c8c46cd39636900743ad8e4",
+      "version": "a09350960e45243cee0a239af4f3f3488091549d672d0178a6acf80fc83813d0",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -73,7 +75,7 @@
     },
     {
       "name": "business-strategy",
-      "version": "f6be1c20b66daa0b33d1c4e074bb648f62ea2abfd25dfa795d5f834b485f85d9",
+      "version": "7837be2b81d200ec49bfe30df1d3e6e7d83a152a506be98b68e37b126927b445",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -83,7 +85,7 @@
     },
     {
       "name": "command-validation",
-      "version": "0a84386ab47ffad269b94c24886708f0e7315edef5daf2027d2e8749258d3833",
+      "version": "34ff27ca670a2e8f9af05c8b195e169aacd3728d7a042ac3233070efea52fe1d",
       "files": [
         "SKILL.md",
         "examples/drift.json",
@@ -97,7 +99,7 @@
     },
     {
       "name": "context-management",
-      "version": "931f20843021c68f0f40636fddb3c22049e97e3aa14becd3b0c40522e0c3e171",
+      "version": "9dd12f3eddd6f3f7ea3bc70e450778bfe192cf9d9249ef2e6f6089ad45632851",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -106,7 +108,7 @@
     },
     {
       "name": "cpanel-whm",
-      "version": "ded4fc71721e91ab270a28edb521df9f27d30ac6a4cb70a19a8b350b5844a6ec",
+      "version": "a09d5a9454497ace8bbb907b6609713a56fcdea9f1596113fec01de8dd617af2",
       "files": [
         "SKILL.md",
         "references/accounts.md",
@@ -118,7 +120,7 @@
     },
     {
       "name": "cve-research",
-      "version": "da6339ec2ae16a467752eaa6ecd1fc93ee897a3685a5df2b93f0b0a4723c2324",
+      "version": "2e8b267e3c70f536c0b4109cc512d4a6e1d4cd829f8e9eb3d5754e0bb25510e6",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -129,7 +131,7 @@
     },
     {
       "name": "cybersecurity",
-      "version": "8ecae0e0035b95075f920d646b497c1b842cdc3a4ea71fd60fc923a1e4e31c75",
+      "version": "f53328b9afc9181e7214cc54e7a8ff8477c7b4dd88dcde8667f35f5d26a48d70",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -138,7 +140,7 @@
     },
     {
       "name": "database-operations",
-      "version": "17045a8896d4aec5f1c5a27574f1aa3d14afc2aca69e0a6fa99bd80df7a41910",
+      "version": "7601fcbc63f47f346793039c83b66606df4508119388d450bc817cd33d58e990",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -147,7 +149,7 @@
     },
     {
       "name": "decision-making",
-      "version": "e00e6f6f467c8733195475d362302eefc8911c63ab45629afe3bca295efd15f8",
+      "version": "fe89c83729f8d5ebbf3773b8a45e6bd0ef65cb9bdd35b070ef31654a8bcafb0e",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -156,7 +158,7 @@
     },
     {
       "name": "deep-research",
-      "version": "46b94b8f0e6d099adae26431bfbab237e630fa9462ed5bd4bcd2f6d5c0b86e8d",
+      "version": "c0150230c5e1d11a0a13dc6512febac7c6a6f807b914290218f8aabe5b728660",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -165,7 +167,7 @@
     },
     {
       "name": "docker",
-      "version": "1f351a65ec59d0a9ffddeba2632d659307ad9ab43cc9b246fe546a21d7be0fde",
+      "version": "8437ab8e8f8c15d0c914eef8cf690e26b917aa6b7a173b76aa1602065ef497c4",
       "files": [
         "SKILL.md",
         "examples/Dockerfile",
@@ -180,7 +182,7 @@
     },
     {
       "name": "docker-compose",
-      "version": "a98b37921d01d9f24f24db85697db3fe7b0d3a7cd7851462d7dbb7fe13e01180",
+      "version": "a78a8d974579308b1477614d96b846c173e9c22776f817ea68ec652e12971c75",
       "files": [
         "SKILL.md",
         "examples/compose.yaml",
@@ -195,7 +197,7 @@
     },
     {
       "name": "error-recovery",
-      "version": "07622f173fbc40f4881ac91bff5131eefaebdd301a0b48c99d95f8014dac080c",
+      "version": "81af0ddde3f0baaeb52dc0cd8d21b1de31bf1f10190cfcf7093c949d5b11fd3b",
       "files": [
         "SKILL.md",
         "examples/batch.json",
@@ -207,7 +209,7 @@
     },
     {
       "name": "forgejo-actions",
-      "version": "4ab82b7b23b0ea2f73aa5dc8715777ef0652f445a0e9b4cab6c20e37f3181040",
+      "version": "b44a230c8177882073d399c7ea020067b1047d39fc9938dead1ecb48568bb101",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -218,7 +220,7 @@
     },
     {
       "name": "ftp",
-      "version": "e1d3024f8eb420f3cc4f64e4e578b8d12f657011b52efa1a6b1df39ec02a9216",
+      "version": "4251e5c1148503c3b197149d8d247debfdaf42d9db7c85c1a2eeb587553b3e8d",
       "files": [
         "SKILL.md",
         "examples/transfer.json",
@@ -231,7 +233,7 @@
     },
     {
       "name": "git-forgejo",
-      "version": "a84f21de317dd64bf388de70f726b4d769f1f2f97a4eab6625d0c47f1e3baf24",
+      "version": "d4c2c5914601983f4f989ac37a94760effb4a01e7e4d97d39455ae7a4be704b4",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -241,7 +243,7 @@
     },
     {
       "name": "home-assistant",
-      "version": "f58c7c0d41b73e964e1dbb458b12850e33eac1bf3d55892cf1483991fa3d5446",
+      "version": "8cb9a1bd1842d7289da789fb94f66c631e7d7327cff433f23129ec05e4aaad09",
       "files": [
         "SKILL.md",
         "examples/demand_lab.yaml",
@@ -256,7 +258,7 @@
     },
     {
       "name": "in-app-browser",
-      "version": "fb0fbf78892b035272b9328534239cef43f61291984ba733e13a84b8fb8591d4",
+      "version": "84848d3090f922e7d0f39817cfba15c70f433dffe95da7811e95f02a5d86c80e",
       "files": [
         "SKILL.md",
         "references/LICENSE-opencode.txt",
@@ -267,7 +269,7 @@
     },
     {
       "name": "knowledge-catalog-discovery",
-      "version": "70ce390848447de02b4105d0b049182443e395109851350d06d9ab55ac9f9a43",
+      "version": "46d96fb996d0ecb399a876efeeecc89963dd3e1254297a1cfd7b30f2ee4e15dc",
       "files": [
         "LICENSE",
         "NOTICE",
@@ -284,7 +286,7 @@
     },
     {
       "name": "linux",
-      "version": "0be71f16517af1cbf0fb657a5ace04f829483e3c35c702978cbdcee22fcf268f",
+      "version": "336ad05fb15deac0e3ceaac0ec4db0a778d7f59cc896fb872b53c266108421bb",
       "files": [
         "SKILL.md",
         "references/access-automation.md",
@@ -296,7 +298,7 @@
     },
     {
       "name": "linux-sysadmin",
-      "version": "22139f1baaa68f0fb674d5fe6d260fe4dda61e4f0ab4176ca6546a71d90f3322",
+      "version": "012be7dc618f12679d73bc39a166087ada1cf416bbed351b3002a2077dc7a830",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -305,7 +307,7 @@
     },
     {
       "name": "log-analysis",
-      "version": "c22a4d8428359b6a7f1218b3a6d914d33017d486ff9049ae456e82fe7fb19479",
+      "version": "bf521acc74ab37a07a59436d6f9c7deecb4594cbbd393bb6e68e73791ef0f837",
       "files": [
         "SKILL.md",
         "examples/events.jsonl",
@@ -318,7 +320,7 @@
     },
     {
       "name": "mail-server-management",
-      "version": "cedc0fd4ddb0d2d49c234f6aab0f0a8c9c99b5fcfcdc0b4efeb2dbb738bbb5a8",
+      "version": "96080876b78dac491828980744d8d12d39c42da9da2184ca9977121a65decb77",
       "files": [
         "SKILL.md",
         "examples/aggregate.xml",
@@ -335,7 +337,7 @@
     },
     {
       "name": "mathematics",
-      "version": "7a9aed60b26064e92b717b21c4bc16c529bda9e616ebcc6022d2caef3a552780",
+      "version": "d6251907bddd4256659f29539eb588d8420ae8d274e89773e82e9b0cd7c6f583",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -344,7 +346,7 @@
     },
     {
       "name": "mikrotik",
-      "version": "de10ae4340ff3bb5bfc730c7f33c68647e7bab2bff4a31ce5d4165a158d59ea4",
+      "version": "63803834ea222e580bbdf981e359ea7208ee53f9610ff6f34d14ad820e59e873",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -360,7 +362,7 @@
     },
     {
       "name": "network-diagnostics",
-      "version": "9166ba64ad2fa25d3db04ca42e44879c6abd51dd0a0ee0cc74209348ed9a5d10",
+      "version": "b53eb7cd0a1792e25e3260eacd894158f13c37c4912bc7fd93a788bb928849ac",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -374,7 +376,7 @@
     },
     {
       "name": "network-engineering",
-      "version": "65138f1932eb8c01a0d79ce7e2a424b61d00386d21b1ce7eaba4db98dd4f30b6",
+      "version": "d9d222cf515441145a1ce6bdf2e114daae566c20cb0e267b36d0af82e5588a31",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -384,7 +386,7 @@
     },
     {
       "name": "openterminal",
-      "version": "68b598e1856c7a74e088f6f57e3744681956909b972718669b750c4d9a20a2b6",
+      "version": "cd5acaa3371d0097067cf61a6e6569cc1357a9b098325f48f85a5f0f2ad7abab",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -396,7 +398,7 @@
     },
     {
       "name": "performance-engineering",
-      "version": "17408c097c418e49430542db312d2d12973ebbfeb3f829ad75fcb57c6c2da3b4",
+      "version": "a344639ae2aeacb51596f31e8b3fcd8fbae4755079fa7c3fa24ef51b7d577cb4",
       "files": [
         "SKILL.md",
         "examples/windows.csv",
@@ -424,7 +426,7 @@
     },
     {
       "name": "proxmox",
-      "version": "e09bc30a5f3ef47bc4fbf0739740b0f131e7d5363468615218ff1f582f453af0",
+      "version": "4c9232446cceb33c7241d7a9ab0a49b105c8144e33152ab4faa7786d5e1d479c",
       "files": [
         "SKILL.md",
         "examples/drain.json",
@@ -447,7 +449,7 @@
     },
     {
       "name": "romanian-language",
-      "version": "fc803279c4cd68b1f7dca548e9dcd34665f14ada6e243920780fb6e73396c01d",
+      "version": "39cd1355180071c0d9e95ccc54c45b92877e0c9037a33f92825d57b05149b393",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -457,7 +459,7 @@
     },
     {
       "name": "root-cause-analysis",
-      "version": "086b0db8efa48bf843fa63808eefd81839d2c3216733e85ee9ba559316fde286",
+      "version": "ecf1a6194a47c2b160d2944b9c1d1482ccc26f2e016de304944e566d8fb59a3e",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -466,7 +468,7 @@
     },
     {
       "name": "safe-mode",
-      "version": "85364e382138121996f76cb8e6b2d4a23ec0f4013707c1aacb13cb1752aa1303",
+      "version": "d27114ccad311c8e1550c094f048e9f47fb95f2ce17f88072e193e95065b119c",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -476,7 +478,7 @@
     },
     {
       "name": "self-verification",
-      "version": "da1aa1cee007a0ab61103c4ee05add40eba7f7cebb075788db18364db26a6707",
+      "version": "f3b8acf49fdc73b6e1d2ca9cf9eb5532ff3886861fdfbd4ea32f13af4c32642b",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -485,7 +487,7 @@
     },
     {
       "name": "server-management",
-      "version": "7c03c4b44f4d5a53733103d1e93d8216eb280aa0e7f4fe2b451810fe28ce830f",
+      "version": "0a6e2581c3e25ab447c999c2559585c8c2b75e95de87d7d2c3aa0082b016b8a8",
       "files": [
         "SKILL.md",
         "examples/maintenance.json",
@@ -498,7 +500,7 @@
     },
     {
       "name": "skill-creator",
-      "version": "68abe639aab8fd87599dca991d1398c83ffaf13dcd4acf742dfdd0dea2173e65",
+      "version": "505840348a2fe888c60c90bbdba9375bf57b12ecf3015e8f98c52e6575102ccd",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -517,7 +519,7 @@
     },
     {
       "name": "skill-orchestrator",
-      "version": "02f244439e90a9f44722a554f18f68708610d4148f59233ab601a7a080ef3498",
+      "version": "61bcd971f778494197da268e771cafea9fcc97d13000d20b1c4a839e48702293",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -526,7 +528,7 @@
     },
     {
       "name": "software-engineering",
-      "version": "3a6effbdebc2a1213c742d3fbfefb5f44a32f610a3d3ccd3cbc1a261d85a2aad",
+      "version": "d47d08fa8c63f45d420978c4b4925b4f8036008317182a152e4af04836589bdd",
       "files": [
         "SKILL.md",
         "examples/baseline.py",
@@ -546,7 +548,7 @@
     },
     {
       "name": "structured-reasoning",
-      "version": "d22850b2d655340650f59ae739e7f4bb267369b61462e73977833d5c0476304c",
+      "version": "376e08caf5ac236106ccda9ae9fbd2586d6e0f0234e1ed6c11ce2a6cda48af6b",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -555,7 +557,7 @@
     },
     {
       "name": "task-planning",
-      "version": "a6f29259ca426d4e815257847e5f45e8292765f0623862a0120e56e7f20f9d38",
+      "version": "70511b284eae43b966b8b93515912fd22cf6b569ba051ee67c4d5023162b7e5f",
       "files": [
         "SKILL.md",
         "examples/release.json",
@@ -567,7 +569,7 @@
     },
     {
       "name": "tool-use-discipline",
-      "version": "6c373fee4e43b690ea26a15b11c31be03cf5dfbe2cbba6b3a63fb466cf8fcc60",
+      "version": "94d5ee0853452e8b715231639611818ed889d45772cc495965d9a2084589b4b9",
       "files": [
         "SKILL.md",
         "examples/pages.json",
@@ -579,7 +581,7 @@
     },
     {
       "name": "troubleshooting",
-      "version": "87615fa61b14ea7a7fc5c48d3fe08862e770d7ddf1e14f4088f85bf3db701666",
+      "version": "23183c09a4be888d1da0f258d4da6ef7e198652aee9637796ef106cddd1aa050",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -588,7 +590,7 @@
     },
     {
       "name": "web-design",
-      "version": "9a1f5bde7e87e0f06fd63635395054917c2476239e2020bb73602fba0e171f79",
+      "version": "a8f43f15be6b32f4b4c94da850da5da4fb4b5a3e70be04d85cd8d76aabcc71ba",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -599,7 +601,7 @@
     },
     {
       "name": "web-hosting",
-      "version": "888af93f0c4a3a83f56b5dc27d13394bc1f7e3be966368a5fe28ccaf4e8bd686",
+      "version": "b218545a622f829e0588437e98959f303a356fb5f80af1adb7aa09975133f187",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -608,7 +610,7 @@
     },
     {
       "name": "whmcs",
-      "version": "bc45952fb751ada3ce1d7df4a9c7d80fc6ddf86d764386625c472b719b6a3324",
+      "version": "f4f2dcd4fdbf7bc83776bd774067916807d5d2be623ce20294230e1444377d7f",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -620,7 +622,7 @@
     },
     {
       "name": "windows-management",
-      "version": "8da7778cb593d566702531c67d339fffa971b9803e0901fe1795676bacc07d03",
+      "version": "b41dde326f4e450b2e30e7c49a543676d14b61090937f23f6a4d9c75bd6a8100",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -633,7 +635,7 @@
     },
     {
       "name": "wordpress",
-      "version": "ab3f21223220a72e171b164c9c2585a9cd50e5b21093a36777453636465f0c23",
+      "version": "2496c1606dd1f30b58412363b0b3ae312730fdc9f701a91b714a69b106524a02",
       "files": [
         "SKILL.md",
         "examples/patch.json",

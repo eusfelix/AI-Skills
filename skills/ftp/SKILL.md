@@ -7,6 +7,10 @@ description: "Transfer, upload, download, resume or synchronize files over FTP a
 
 Identify the required outcome first. Listing a directory, downloading one backup, staging a release and replacing an existing site have different effects. If only a plan is requested, work from supplied manifests without connecting.
 
+**A resume starts from the wrong bytes.** Check transfer mode, source identity and whether the partial destination is an exact prefix of the current source. A byte count alone cannot establish that after a rotation or text conversion. If a trustworthy prefix comparison is unavailable, stage a complete binary transfer at a fresh name. Verify the final content independently and preserve the old destination until replacement is authorized.
+
+Check for an existing client that supports the exact transport and trust requirements. The optional offline planner needs Python 3.10+ only on the controller. If software is missing, offer to install it automatically from a trusted source. With approval, verify it in the same environment after setup.
+
 ## Pick the actual transport
 
 | Server contract | Client setting and trust check |

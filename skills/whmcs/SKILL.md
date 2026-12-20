@@ -9,6 +9,8 @@ Start with the exact request, release, environment, client and affected records.
 
 For a matching case, see [Reconcile a paid invoice with partial provisioning](references/advanced.md).
 
+**A recurring service is invoiced twice.** Map both invoice lines to service ID, covered period, order, automation run and any manual action. Distinguish two invoice records from two settled provider transactions. Check credits, cancellations and next due date before proposing a correction. For a sandbox replay prove the next cycle creates one intended line without disturbing the current entitlement.
+
 ## Build a timeline before touching state
 
 Map client → order and line → service, add-on or domain → invoice item → transaction or credit → module action → actual provider resource. Record timestamps with time zone, currency, identifiers, last result and evidence gaps. Keep separate rows when a single invoice covers multiple services. Never join solely by email or domain name.

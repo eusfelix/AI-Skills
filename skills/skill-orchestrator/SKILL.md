@@ -9,6 +9,8 @@ Use for explicit routing questions or genuinely mixed tasks. Skip orchestration 
 
 For a matching case, see [Route a partial job without loading every helper](references/advanced.md).
 
+**A companion is missing.** Route by the next observable deliverable. A missing helper may leave an independent manual check available. Carry that check as a stated fallback and label what remains unverified. If a distinct capability is essential, identify the exact gap before offering setup. Never claim an unavailable skill ran. For a routing-only request, stop at the recommendation even when the example mentions deployment.
+
 1. Extract the requested outcomes and verbs. Identify the platform only when evidence supports it. A product mentioned in an example may be incidental. “Rewrite a message about spam” and “fix outgoing spam” need different expertise.
 2. Inspect available names and descriptions. Choose the most specific skill for the primary outcome. Select a companion only if it owns a distinct check, artifact or risk. For a small context window start with one and load another at the handoff. Never assume an unavailable skill ran.
 3. Order work by what each step needs. Pass the minimum verified facts, remaining uncertainty and permitted effects to the next step. Reuse the same session mode, operator and review team. Do not recursively invoke this router, launch one team per helper or let a helper expand scope.

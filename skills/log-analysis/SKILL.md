@@ -9,6 +9,10 @@ Start with one question, an affected operation and a bounded interval. Prefer sa
 
 For a matching case, see [Order events when clocks disagree](references/advanced.md).
 
+**One trace can contain retries and duplicates.** Group by request, operation and attempt, then compare event ID, producer and ingestion path. A repeated log shipped twice has a different meaning from two distinct attempts. Keep raw counts alongside deduplicated counts. Without a stable event identity, report a range and reconcile business effects against a separate receipt.
+
+The optional timeline helper runs locally with Python 3.10+ and the standard library. If needed and unavailable, offer automatic setup with consent, then verify the helper locally. In read-only mode use the manual checks and disclose any limits.
+
 1. Map sources and coverage. Record host, instance, process, boot or deployment, version, clock, time zone, rotation boundaries and collection filters. Preserve originals and stable file plus line or event references. Use a private working copy.
 2. Reconstruct event boundaries before counting. Parse structured records with a format-aware parser. Attach multiline exceptions only within the same stream. Preserve unmatched lines, duplicate candidates, truncated tails and parsing failures.
 3. Normalize time while retaining the original value and offset. Distinguish event, receipt and ingestion times. Estimate clock uncertainty before inferring order. See [collection and normalization](references/collection.md).

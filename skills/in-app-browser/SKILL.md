@@ -9,6 +9,8 @@ Use when the user requests the integrated browser or needs a visible tab, authen
 
 For a matching case, see [Resume a form after sign-in or a popup](references/advanced.md).
 
+**A click succeeded but the list has not refreshed.** Capture a non-sensitive object label and the expected state before acting. If the screen goes blank after submission, re-identify the tab and account. Use a read-only detail view or activity record to confirm the object and resulting status. A transient toast or unchanged list is insufficient. Leave the effect unresolved when no independent read is available.
+
 ## Select the browser before acting
 
 - **OpenCode Desktop.** If the native `browser` skill is advertised, load it before the first browser operation and follow its current instructions. It includes a runtime operation list. If the browser tools exist without that skill, read the [official OpenCode browser instructions](references/opencode.md) and discover the actual signatures in Code Mode using `search({ namespace: "browser" })`. Prefer the live schema over examples.

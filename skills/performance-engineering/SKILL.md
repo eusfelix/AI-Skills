@@ -9,6 +9,10 @@ Start with a user-visible symptom, a matched healthy interval and a target. Use 
 
 For a matching case, see [Detect a regression hidden by a faster average](references/advanced.md).
 
+**A faster percentile may hide dropped work.** Reconcile offered, admitted, completed, timed out and still pending work over the same steady window, accounting for the initial backlog. If only successful completions enter the histogram, report the excluded share beside each percentile. Repeat with matched arrival rates and workload mix. Check useful throughput and the error budget before accepting a latency gain.
+
+The optional benchmark comparison helper runs locally with Python 3.10+ and the standard library. If needed and unavailable, offer automatic setup with consent, then verify the helper locally. In read-only mode use the manual checks and disclose any limits.
+
 1. Establish baseline and impact. Record offered load, completed rate, success within budget, error and timeout counts, p50, p95, p99 and sample size. Separate cold starts, cache hits, regions, tenants, payload sizes and revisions. Compare like with like before pooling.
 2. Follow the critical path. Split client wait into resolution, connection, TLS, server wait and transfer when available. Inside the service distinguish queued, running, blocked and downstream time. Do not sum overlapping spans, nested calls or independent p99 values.
 3. Identify the first queue that grows as useful throughput flattens. Compare utilization, saturation and errors per resource at the affected layer. A busy component can be doing useful work. Demand evidence that it limits the target.

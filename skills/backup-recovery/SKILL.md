@@ -9,6 +9,10 @@ For Windows sources check ACLs and locked files. For Linux and macOS check owner
 
 For a matching case, see [Prove recovery across systems with different restore points](references/advanced.md).
 
+**A restore finishes with fewer usable files.** Before a cross-platform restore, compare the source name list under the destination's actual case and Unicode rules. Two distinct paths can map to one name. If so, preserve both under an isolated compatible target and record a reversible mapping before any cutover. Compare per-file size, content digest and effective access, then open a known file as the application identity.
+
+The optional restore timing helper runs locally with Python 3.10+ and the standard library. If needed and unavailable, offer automatic setup with consent, then verify the helper locally. In read-only mode use the manual checks and disclose any limits.
+
 For multiple data sources or parallel stages, [calculate the common recovery point and critical path](references/timing.md).
 
 Start from what must be recovered. Define data, service, owner, acceptable data loss (RPO), restoration time (RTO), incident window, clock and availability of encryption keys. For a live incident protect current evidence and any writes after the candidate restore point.

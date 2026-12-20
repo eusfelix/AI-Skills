@@ -9,6 +9,8 @@ Identify both the affected system and the shell running the probe. Match timesta
 
 For a matching case, see [Separate two faults hidden behind one symptom](references/advanced.md).
 
+**A failure disappears when observed.** Record what instrumentation changes, such as timing, cache warmth, permissions or concurrency. Compare a bounded sequence with and without the probe under the same input. If logging prevents reproduction, prefer existing counters or a low-impact trace. A non-reproduction is meaningful only with the number of attempts and the conditions stated.
+
 ## Reduce uncertainty one test at a time
 
 Write down the exact failing operation, one comparable success and the last time each was observed. Use a compact working table of hypothesis, predicted observation, actual observation and next action. Drop explanations contradicted by the latest result.

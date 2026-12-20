@@ -9,6 +9,8 @@ From Windows, Linux or macOS, run Linux probes in an authorized session on the t
 
 For a matching case, see [Explain why disk usage and directory totals disagree](references/advanced.md).
 
+**When systemctl cannot reach a bus.** Identify PID 1 from the target environment, for example with `ps -p 1 -o comm=` where supported. For OpenRC check `rc-service NAME status` after confirming the service name. For a single-process container check entrypoint, exit history and health in its actual supervisor. Verify the user-facing check before proposing a restart. A missing bus alone does not establish a service outage.
+
 ## Routine service check
 
 Run only the needed reads on the selected host. Substitute a verified unit and an absolute application data path. These examples assume a systemd host.

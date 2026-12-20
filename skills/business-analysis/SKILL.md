@@ -9,6 +9,10 @@ Calculations work on any OS. In the examples use the installed Python 3 launcher
 
 For a matching case, see [Model stepped costs and a false break-even point](references/advanced.md).
 
+**Averages hide an impossible sales mix.** Normalize to one feasible bundle before rounding. If A contributes 8 and B contributes 2, a fixed 1:3 mix contributes 14 per four units. Fixed cost 29 needs three bundles, hence nine units of B. A capacity of eight B rules it out even if total capacity exceeds twelve. Report the binding constraint and check the previous whole bundle.
+
+The optional break-even helper runs locally with Python 3.10+ and the standard library. If needed and unavailable, offer automatic setup with consent, then verify the helper locally. In read-only mode use the manual checks and disclose any limits.
+
 ## Turn the question into a checkable decision
 
 Build a small input table with value, unit, period, population, source and uncertainty. Compare on the same currency, tax basis and service level. Mark a missing denominator as unknown. Reconstruct the baseline before forecasting an alternative.

@@ -30,6 +30,8 @@ At the first consequential action for which this skill is relevant, establish th
 
 For missing authority, name the specific effect and its impact in one question. Avoid requesting a second confirmation of a plan the user already approved. A user can revoke or narrow the request at any time.
 
+**A dependency is missing.** Check the actual execution environment and try an already available compatible tool first. Distinguish a missing package from missing access, an unattached integration or a failed service. If installation is needed, offer to install it automatically. Name the trusted source, target, privileges and persistent effects. Reuse an existing authorization that covers them or wait for agreement. Respect offline and read-only requests. Verify the capability in the consuming process before resuming. Keep the session mode and project scope unchanged.
+
 The remaining sections describe the additional Safe Mode workflow. Domain skills and reviewers should honor the selected mode.
 
 ## Classify the next action

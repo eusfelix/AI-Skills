@@ -9,6 +9,10 @@ Identify the requested deliverable first. A review produces findings. An impleme
 
 For a matching case, see [Prove rollback across a mixed-version release](references/advanced.md).
 
+**A retry can duplicate a committed write.** Build a regression test that commits the first operation and loses its response. Retry with the same operation identity, then race two concurrent attempts. Assert one durable business effect and a consistent result. Reusing the identity with different input must produce a defined conflict. Cover a worker crash between persistence and delivery with a controlled fake, and verify pending work remains recoverable.
+
+Match the repository's version files, lockfile and package manager before setup. Prefer an isolated project environment and review installation hooks first. If software is missing, offer to install it automatically from a trusted source. With approval, verify it in the same environment after setup.
+
 ## Choose the next check
 
 Start with the relevant row. Read further references only as the work requires.

@@ -161,12 +161,19 @@ def ownership_labels(workspace: Path, run_id: str) -> dict[str, str]:
             WORKSPACE_KEY: hashlib.sha256(os.fsencode(str(workspace))).hexdigest()}
 
 
+def unique_fields(pairs):
+    values = dict(pairs)
+    if len(values) != len(pairs):
+        raise TerminalError("Duplicate JSON field in job or manifest.")
+    return values
+
+
 def load_job(workspace: Path, filename: str | Path) -> dict[str, Any]:
     path = contained_path(workspace, filename, must_exist=True)
     if not path.is_file() or path.stat().st_size > MAX_JOB_BYTES:
         raise TerminalError("Job must be a regular JSON file no larger than 1 MiB.")
     try:
-        job = json.loads(path.read_text(encoding="utf-8-sig"))
+        job = json.loads(path.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_fields)
     except (ValueError, UnicodeError):
         raise TerminalError("Job is not valid UTF-8 JSON.") from None
     if not isinstance(job, dict) or set(job) - {"commands", "timeout_seconds", "inputs", "exports"}:
@@ -181,7 +188,8 @@ def load_job(workspace: Path, filename: str | Path) -> dict[str, Any]:
         raise TerminalError("timeout_seconds must be a finite number from 1 to 3600.")
     normalized: dict[str, Any] = {"commands": commands, "timeout_seconds": float(timeout),
                                   "inputs": [], "exports": []}
-    seen: set[str] = set()
+    input_paths: set[str] = set()
+    export_paths: set[Path] = set()
     for section in ("inputs", "exports"):
         entries = job.get(section, [])
         if not isinstance(entries, list) or len(entries) > 100:
@@ -194,6 +202,9 @@ def load_job(workspace: Path, filename: str | Path) -> dict[str, Any]:
                 if not source.is_file() or source.stat().st_size > MAX_FILE_BYTES:
                     raise TerminalError("Inputs must be regular files no larger than 50 MiB each.")
                 destination = container_path(entry["destination"])
+                if destination in input_paths:
+                    raise TerminalError("Two inputs have the same container destination.")
+                input_paths.add(destination)
                 normalized[section].append({"source": str(source), "destination": destination})
             else:
                 source = container_path(entry["source"])
@@ -201,9 +212,9 @@ def load_job(workspace: Path, filename: str | Path) -> dict[str, Any]:
                 state_root = workspace / "work" / "openterminal"
                 if destination.is_relative_to(state_root):
                     raise TerminalError("Exports cannot overwrite OpenTerminal state directories.")
-                if destination.exists() or str(destination) in seen:
+                if destination.exists() or destination in export_paths:
                     raise TerminalError("Export destination already exists or is duplicated.")
-                seen.add(str(destination))
+                export_paths.add(destination)
                 normalized[section].append({"source": source, "destination": str(destination)})
     return normalized
 
@@ -854,7 +865,7 @@ def cleanup_run(workspace: str | Path, run_id: str, *, remove: bool = False,
     if path.stat().st_size > 20 * 1024 * 1024:
         raise TerminalError("Manifest exceeds the recovery limit.")
     try:
-        manifest = json.loads(path.read_text(encoding="utf-8"))
+        manifest = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_fields)
     except (ValueError, UnicodeError):
         raise TerminalError("Invalid run manifest.") from None
     labels = ownership_labels(root, run_id)

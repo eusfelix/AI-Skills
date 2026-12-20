@@ -9,6 +9,10 @@ Identify the object the user wants changed. Use `docker-compose` for the effecti
 
 For a matching case, see [Prove which image is actually running](references/advanced.md).
 
+**A bind mount hides an image fix.** Compare the intended image path with the running container's mount destinations, including ancestor directories. Check the bind source on the daemon host and its permissions. A correct image file can be obscured by an older host directory. Compare one non-sensitive file marker in each view before rebuilding. Preserve the mounted data when testing a corrected mapping.
+
+Check the client, selected daemon and daemon reachability separately. A stopped service or inaccessible socket does not establish a missing installation. If software is missing, offer to install it automatically from a trusted source. With approval, verify it in the same environment after setup.
+
 ## Establish where the action runs
 
 1. On Windows, Linux or macOS check `docker context show`, the invocation's explicit endpoint or context overrides and `docker version`. Distinguish a missing CLI, an inaccessible socket and an unavailable daemon. Do not switch global context, grant socket access or restart the daemon as a discovery step.

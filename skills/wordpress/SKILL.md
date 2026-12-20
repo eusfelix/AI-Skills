@@ -7,6 +7,10 @@ description: "Administer, audit, repair and upgrade WordPress and WooCommerce. D
 
 Start with the exact installation, user-visible symptom, last known good state and last change. A dashboard, a filesystem tree and a database can belong to three different sites. Match the domain, document root, site URL, table prefix and multisite blog before touching state. Use aliases for sensitive identifiers.
 
+**A rollback can rewind customer activity.** Separate code, schema, uploads, scheduled actions and orders written after the restore point. On a private copy test whether the previous plugin works against the current schema. If it does, prefer the narrow reversible correction. Otherwise plan a compatible forward fix or a reconciled restore. Check order counts, newest IDs and pending actions with outbound mail and payments disabled in the copy.
+
+Use an available administrative view for inspection when WP-CLI is absent. The offline patch checker requires Python 3.10+ on the controller only. If software is missing, offer to install it automatically from a trusted source. With approval, verify it in the same environment after setup.
+
 ## Pick the shortest useful path
 
 | Request or first observation | Next step |

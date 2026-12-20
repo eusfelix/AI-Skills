@@ -9,6 +9,10 @@ Use a sandbox provider or offline fixtures on any OS. Preserve raw payload bytes
 
 For a matching case, see [Reconcile split payments, reversals and late events](references/advanced.md).
 
+**A refund arrives before its capture.** Group finalized movements by stable provider operation ID within one account, currency and invoice. Hold unmatched reversals until their parent capture is proven. Compare each refund with all earlier refunds on that capture. For sanitized fixtures, [reconcile minor units offline](references/ledger.md). A balanced total alone cannot establish entitlement or authorize a refund.
+
+The optional ledger reconciliation helper runs locally with Python 3.10+ and the standard library. If needed and unavailable, offer automatic setup with consent, then verify the helper locally. In read-only mode use the manual checks and disclose any limits.
+
 Identify environment, tenant, currency, billing period and the authoritative system for invoice, settlement and entitlement. Use redacted identifiers. Start from the requested symptom and preserve source records.
 
 1. Trace invoice → attempt → provider transaction → captured or settled amount → internal ledger → provisioning action. Record event time and processing time separately. One invoice can have multiple attempts, partial payments, refunds and chargebacks.

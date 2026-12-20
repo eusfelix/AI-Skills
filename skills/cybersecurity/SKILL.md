@@ -9,6 +9,8 @@ Identify the affected OS independently of the workstation. Use authorized Window
 
 For a matching case, see [Distinguish a false positive from an unresolved account incident](references/advanced.md).
 
+**Distinguish policy delivery from protection.** For a defensive rollout reconcile eligible assets against enrolled, online, policy-received and effective-state counts using stable IDs. Separate exceptions from devices with stale telemetry. Validate one authorized benign control per distinct platform using the approved verification method. Escalate inconsistent results without weakening the control or collecting raw credentials.
+
 ## Triage before containment
 
 Start a short timeline in a common time zone. Keep original timestamps, clock skew and source. Identify the affected identity or asset, the relevant interval and whether harm is ongoing. Preserve scoped evidence with access controls. Prioritize authorized containment when delay increases harm.

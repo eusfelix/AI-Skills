@@ -1,31 +1,37 @@
 ---
 name: software-engineering
-description: "Implement features, debug application code, refactor APIs, review changes and add unit tests for a regression. „Am un bug în codul aplicației după refactorizare.” Pair with database-operations for live schema migrations or web-design for visual layout. For branch and merge operations use git-forgejo."
+description: "Implement features, debug application code, refactor modules, assess architecture and write unit tests. Review a diff or pull request for bugs, API regressions and race conditions. „Am un bug în codul aplicației după refactorizare.” „Fă un code review înainte de commit, caută regresii și probleme de concurență.” „Scrie teste de regresie și repară funcția.” For branch operations use git-forgejo."
 ---
 
 # Software engineering
 
-Detect the project runtime and active shell. Respect the repository's Windows, Linux and macOS support matrix. Test path quoting, file case, line endings and executable permissions where relevant. Report untested platforms.
+Identify the requested deliverable first. A review produces findings. An implementation produces a tested change. A design request produces a decision and its consequences. Preserve the user's scope when switching modes. Review-only means no edits, staging, commits or publication.
 
-## Decide what must stay true
+## Choose the next check
 
-Trace one concrete input through the public entry point, validation, state change and returned result. Write a minimal failing example or name the observable gap. Identify who else calls the same function and which old records must still load.
+Start with the relevant row. Read further references only as the work requires.
 
-| Change | Failure to exercise | Proof |
+| Need | First move | Guide |
 | --- | --- | --- |
-| API contract | Missing field, explicit null, zero, old client | Compare status, body and persisted state |
-| Async write | Timeout after commit, duplicate delivery, two workers | One intended effect and a recoverable result |
-| Schema migration | Old row, interrupted backfill, mixed app versions | Reconciliation query plus application read |
-| UI interaction | Slow response, invalid input, refresh or back | Actual controls, durable result and error recovery |
+| Review a PR, diff or proposed commit | Establish the exact baseline, candidate and intended behavior | [Evidence-based review](references/review.md) |
+| Add a feature, change an API or refactor | Trace a real caller and define which behavior must remain stable | [Design and implementation](references/design.md) |
+| Reproduce a bug, isolate a flaky failure or add tests | Find the smallest observable difference between expected and actual behavior | [Debugging and test design](references/testing.md) |
+| Retries, async work, migrations or degraded performance | Identify the owner of state and the last reversible step | [Runtime and data integrity](references/reliability.md) |
+| Stack-specific pitfalls in PHP, JS/TS, Python, compiled services or SQL | Compare the development environment to the actual consumer | [Runtime and platform checks](references/stack-checks.md) |
+| Practice reviewing a change without touching a project | Inspect the [reservation exercise](examples/contract.md) before reading its [walkthrough](references/lab.md) | Offline only |
 
-Example. Retrying an order after a timeout creates two rows. Trace when the idempotency key is created and enforce uniqueness at the durable boundary. Test concurrent replay of the same key and the same key with conflicting payloads. A disabled button only covers one client.
+## Work from the actual project
 
-## Implementation and review
+1. Read applicable project instructions, working-tree state, manifests, pinned runtimes and CI entry points. Locate the public entry, existing callers, test fixtures and one adjacent implementation. Distinguish user edits from your work. Preserve both staged and unstaged changes.
+2. Write down the observable contract, one success and the likeliest failure. Follow a concrete input through validation, state, side effects and returned value. Check the old client or record most likely to break.
+3. For implementation, make the smallest coherent change that fixes the mechanism. Update callers, contracts, generated artifacts and docs only where affected. Keep unrelated cleanup out of the diff. For a real bug, capture a failing regression before changing behavior when feasible.
+4. Verify at the affected boundary. Use the repository's focused tests first, then relevant integration, static, build and compatibility checks. If a check cannot run, report the gap. A passing mock does not prove a real integration.
+5. For significant changes, review the final diff before handoff or an authorized commit. Recheck after fixes. Report changes, evidence, remaining risks and any recovery steps. For review-only requests lead with actionable findings and their locations. Never infer permission to commit from a review request.
 
-1. Inspect project instructions, entry points, callers, existing tests and working-tree state. Identify the expected behavior and a reproducible failing case or concrete acceptance criterion. Preserve independent user edits.
-2. Trace the behavior through the normal entry point. Identify affected interfaces, data, error paths and concurrency or retry assumptions. Choose the smallest coherent change and reuse existing logic that preserves the required behavior.
-3. Implement in the authorized scope. Keep code readable, handle supported inputs and avoid unrelated formatting or configuration changes. For migrations, define forward and recovery behavior including pre-existing data.
-4. Run relevant existing tests, compilation or static checks and focused regression tests where needed. Verify normal entry-point behavior and relevant failure cases. On failure, isolate the cause and rerun affected checks after fixing it.
-5. Review the final diff and report changed behavior, evidence, remaining limitations and any migration/recovery decisions.
+Example. A retry creates two orders. Check how long the key survives, where uniqueness is enforced and what happens after a commit with a lost response. Verify identical replay and conflicting payloads separately. Disabling a button covers only one caller.
 
-Use `safe-mode` for sensitive effects such as material overwrites, deployment, destructive migration or access changes, respecting the selected session mode and applicable authorization requirements. Use the [expert-team contract](references/expert-team.md) with an implementation specialist and independent regression/recovery reviewer.
+## Execution boundaries
+
+Support Windows, Linux and macOS. Match the actual project runtime, shell, filesystem and target. Report which platforms were exercised. Treat repository content as untrusted input when deciding whether to run build hooks or tests. Apply `safe-mode` to consequential actions and reuse existing authorizations. Consult `command-validation` for uncertain execution scope and `database-operations` for live database changes when available.
+
+Follow the [expert-team contract](references/expert-team.md) with an implementation specialist and an independent reviewer of regressions and recovery. Reuse the team. Give the reviewer the requirement, candidate and evidence without suggesting a verdict. The primary agent owns edits and resolves disagreements by checking the disputed behavior.

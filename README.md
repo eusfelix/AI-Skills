@@ -58,7 +58,7 @@ Start with the skill for the job. Add one of these helpers when you need its par
 | --- | --- |
 | [in-app-browser](skills/in-app-browser/SKILL.md) | Reuse an authenticated tab and verify page actions. Prefer OpenCode’s native browser skill. Includes [official instructions](skills/in-app-browser/references/opencode.md) under [MIT](skills/in-app-browser/references/LICENSE-opencode.txt) as a fallback. |
 | [web-design](skills/web-design/SKILL.md) | Build a responsive interface and test keyboard, mobile and error states |
-| [software-engineering](skills/software-engineering/SKILL.md) | Implement and verify repository changes without breaking existing contracts |
+| [software-engineering](skills/software-engineering/SKILL.md) | Implement features, refactor modules, debug regressions and [review code](skills/software-engineering/references/review.md) for correctness, compatibility and race conditions |
 | [git-forgejo](skills/git-forgejo/SKILL.md) | Resolve branch conflicts, review releases and verify push mirrors by commit |
 | [forgejo-actions](skills/forgejo-actions/SKILL.md) | Debug Linux runner labels, job containers, Python setup and artifacts |
 | [ai-gateway](skills/ai-gateway/SKILL.md) | Trace model aliases, client access, streaming and tool calls |
@@ -133,6 +133,15 @@ Use the same catalog from all three systems. Identify the workstation, the actua
 ### Try a concrete task
 
 For product-specific work, the skills link to vendor documentation and ask the agent to check the installed version and effective configuration. For an offline review, supply redacted examples and specify that no systems may be contacted.
+
+**Code review** · [Reservation exercise](skills/software-engineering/examples/contract.md) · [Walkthrough and local replay](skills/software-engineering/references/lab.md)
+
+```text
+Use software-engineering. Review the bundled stock reservation candidate
+against its contract and baseline. Read only the exercise and the two
+implementations. Give findings by severity with a minimal reproducer and
+a regression test. Do not edit the files or read the walkthrough.
+```
 
 **Command review** · [Offline scope mismatch](skills/command-validation/examples/drift.json)
 
@@ -281,7 +290,7 @@ Open the [catalog index](https://raw.githubusercontent.com/eusfelix/AI-Skills/ma
 
 ### Optional OpenCode reasoning and routing
 
-**Skip this section for standard setup.** Optional routing includes command review before high-impact or unfamiliar shell operations. It cannot enforce execution policy. If you want extra guidance across projects, review [reasoning](instructions/reasoning.md) and [skill selection](instructions/skill-routing.md). Then copy this separate prompt after installing the catalog.
+**Skip this section for standard setup.** Optional routing includes code review before significant commits and command review before high-impact or unfamiliar shell operations. It cannot enforce execution policy. If you want extra guidance across projects, review [reasoning](instructions/reasoning.md) and [skill selection](instructions/skill-routing.md). Then copy this separate prompt after installing the catalog.
 
 ```text
 Enable optional AI-Skills guidance in my global OpenCode instructions array.

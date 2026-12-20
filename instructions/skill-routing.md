@@ -1,11 +1,12 @@
 # Load skills by intent
 
-Match the requested outcome to available skill descriptions. Honor explicit requests. For in-app browsing prefer OpenCode’s native browser skill when available. Load the domain specialist when applicable. Skip extra helpers for routine work.
+Honor explicit requests. Match intent to the specialist. Prefer OpenCode’s native browser skill when available. Skip extra helpers for routine work.
 
-For matching tasks call the `skill` tool by exact ID without waiting for explicit requests. Load one helper at a time and reuse it.
+Call `skill` by exact ID on a match. Load progressively and reuse.
 
 | When this step needs help | Load |
 | --- | --- |
+| Implement features, refactor module architecture, fix API bugs or add unit tests. Review a diff or pull request when asked and before significant commits. „Bug în codul aplicației”, „teste de regresie”, „code review înainte de commit”. | `software-engineering` |
 | Built-in browser interaction, open tab, forms or screenshots when the native browser skill is absent. „Folosește browserul intern.” | `in-app-browser` |
 | Review a shell command on request, before consequential execution or when remote target, privileges, quoting or flags are uncertain. „Verifică această comandă înainte să o rulez.” | `command-validation` |
 | Conflicting requirements, interacting constraints or a hidden assumption. „Se contrazic cerințele?” | `structured-reasoning` |
@@ -17,4 +18,4 @@ For matching tasks call the `skill` tool by exact ID without waiting for explici
 | Explaining a recurring incident or writing a postmortem after recovery. „Cum prevenim repetarea incidentului?” | `root-cause-analysis` |
 | Preparing a handoff or resuming a long conversation. „Rezumă conversația pentru predare, păstrează deciziile și restricțiile.” | `context-management` |
 
-Load `safe-mode` for consequential actions or direct mode requests. Do not recurse into routing. If a skill is unavailable or denied, respect that limit, continue permitted work and disclose any material gap. If asked only which skills to use, recommend them without executing the underlying task.
+Load `safe-mode` for consequential actions or direct mode requests. Avoid recursive routing. Respect unavailable or denied tools, continue permitted work and disclose material gaps. Recommendations alone never authorize execution.

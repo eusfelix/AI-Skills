@@ -437,10 +437,21 @@
     },
     {
       "name": "software-engineering",
-      "version": "1f7d502b6be495033d1830a2719727b5355e6cebbeca4d6ee170be4cf472b87d",
+      "version": "e751d0d70c134aa9294be161655ad0b4d89bc3159ed065704397babc253aa43e",
       "files": [
         "SKILL.md",
-        "references/expert-team.md"
+        "examples/baseline.py",
+        "examples/candidate.py",
+        "examples/contract.md",
+        "examples/corrected.py",
+        "examples/replay.py",
+        "references/design.md",
+        "references/expert-team.md",
+        "references/lab.md",
+        "references/reliability.md",
+        "references/review.md",
+        "references/stack-checks.md",
+        "references/testing.md"
       ]
     },
     {

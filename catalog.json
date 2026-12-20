@@ -642,12 +642,23 @@
     },
     {
       "id": "software-engineering",
-      "description": "Implement features, debug application code, refactor APIs, review changes and add unit tests for a regression. „Am un bug în codul aplicației după refactorizare.” Pair with database-operations for live schema migrations or web-design for visual layout. For branch and merge operations use git-forgejo.",
-      "version": "1f7d502b6be495033d1830a2719727b5355e6cebbeca4d6ee170be4cf472b87d",
+      "description": "Implement features, debug application code, refactor modules, assess architecture and write unit tests. Review a diff or pull request for bugs, API regressions and race conditions. „Am un bug în codul aplicației după refactorizare.” „Fă un code review înainte de commit, caută regresii și probleme de concurență.” „Scrie teste de regresie și repară funcția.” For branch operations use git-forgejo.",
+      "version": "e751d0d70c134aa9294be161655ad0b4d89bc3159ed065704397babc253aa43e",
       "path": "skills/software-engineering/SKILL.md",
       "files": [
         "skills/software-engineering/SKILL.md",
-        "skills/software-engineering/references/expert-team.md"
+        "skills/software-engineering/examples/baseline.py",
+        "skills/software-engineering/examples/candidate.py",
+        "skills/software-engineering/examples/contract.md",
+        "skills/software-engineering/examples/corrected.py",
+        "skills/software-engineering/examples/replay.py",
+        "skills/software-engineering/references/design.md",
+        "skills/software-engineering/references/expert-team.md",
+        "skills/software-engineering/references/lab.md",
+        "skills/software-engineering/references/reliability.md",
+        "skills/software-engineering/references/review.md",
+        "skills/software-engineering/references/stack-checks.md",
+        "skills/software-engineering/references/testing.md"
       ],
       "dependencies": [
         "safe-mode"

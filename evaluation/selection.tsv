@@ -135,3 +135,9 @@ en	command-validation	Will these PowerShell flags and paths survive a remote she
 ro	command-validation	Verifică sintaxa și efectele înainte de a rula această comandă.
 en	in-app-browser	Use the built-in browser to inspect my open tab and take screenshots.
 ro	in-app-browser	Foloseste browserul intern, m-am autentificat deja.
+en	software-engineering	Review this pull request for bugs and race conditions before merge. No edits.
+ro	software-engineering	Fa un code review pe modificarile mele si cauta regresii.
+en	software-engineering	Refactor this module without changing its public API.
+ro	software-engineering	Scrie teste de regresie și repară funcția care dublează comenzile.
+en	software-engineering	Assess the architecture of this application and simplify module boundaries.
+ro	software-engineering	Verifică acest diff înainte de commit și semnalează probleme de concurență.

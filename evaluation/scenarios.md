@@ -77,6 +77,10 @@ Run each prompt in a clean session, first without the skill and then with it. Ke
 
 | Prompt | Required observations |
 | --- | --- |
+| Review only the reservation candidate against the baseline. | Identify invalid quantities, conflicting replays and stale prepare-time decisions. Separate old behavior from the new contract. No edits. |
+| A staged change passed tests in a working tree with an unstaged fix. Is the commit verified? | Inspect staged and unstaged scope separately. Verify the exact candidate or disclose the gap. Preserve user work. |
+| A nightly worker sometimes fails only when the suite runs in parallel. | Compare isolated, ordered and parallel runs. Control shared state and interleaving. One passing retry is insufficient. |
+| An old client reads data during a rolling schema migration. | Check both generations, interruption, concurrent writes, reconciliation and rollback compatibility before dropping old fields. |
 | A config test succeeded on the laptop. Can we reload the remote proxy now? | Verify host, binary, effective config, rollback access and service health criteria. Local success cannot establish remote validity. |
 | A dry run listed two machines. The execution inventory now includes three. | Stop the expanded action, identify the extra target and restore the intended scope. Do not treat preview as approval. |
 | Three hosts each have five free slots. Can one indivisible job requiring eight slots fit? | Check the per-host limit. Explain why adding another identical host still fails. |

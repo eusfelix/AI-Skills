@@ -2,6 +2,24 @@
 
 Forgejo is the authoritative development repository. Its automatic push mirror publishes the `main` branch to [GitHub](https://github.com/eusfelix/AI-Skills) on commits and at 15-minute intervals. Make repository changes in Forgejo so both catalogs stay synchronized.
 
+## Review risky changes before publishing
+
+The [offline guard](scripts/check_injections.py) runs before the build and helper tests. It reads committed Git blobs without executing them. Pushes compare against the previous tip, new branches against their common ancestor with the default branch and pull requests against the base commit. The pull request step uses the guard from the base revision. Manual workflow dispatch checks all committed inputs.
+
+Coverage includes skills, auxiliary scripts, examples, references, optional global instructions, catalog and plugin manifests. A changed file is checked in full, even if the suspect line predates the edit. The guard flags selected English and Romanian instruction overrides, requests for secrets, concealed actions, hidden controls and some download or execution patterns. It rejects links, unexpected file types, invalid UTF-8 and files exceeding 1 MiB or a combined 32 MiB. Logs show a path, line and rule, with up to 50 findings. Exit 1 requires review. Exit 2 means the check could not complete.
+
+Run the synthetic tests without scanning the catalog.
+
+```sh
+python -I -B tests/test_injection_guard.py
+```
+
+For local review use `python -I -B scripts/check_injections.py --base FULL_COMMIT_ID` or explicitly select `--all`. These commands inspect HEAD. Uncommitted edits are outside the comparison.
+
+Investigate flagged text in context before accepting it. For legitimate examples, prefer inert descriptions or add a regression test and narrow the rule under independent review. Keep any credentials out of issue reports. Review workflow, guard and executable changes manually. A clean result cannot establish that arbitrary code, natural language or linked external content is safe.
+
+To prevent a failed change from reaching a mirror, require successful checks before merging, restrict direct pushes and protect changes to the workflow itself. Coordinate any branch policy with the catalog regeneration job that currently pushes to main. A push job can stop subsequent build steps but cannot retract an already published commit. Keep untrusted jobs isolated from credentials and privileged runners.
+
 ## Build and validate
 
 The repository runner uses Python 3.10+, PyYAML and Node.js 22+ for the JavaScript tests. Use the installed Python launcher listed in the [platform table](README.md#windows-linux-and-macos). No network is needed for the build after the dependency is available.

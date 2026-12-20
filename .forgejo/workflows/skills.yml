@@ -11,14 +11,48 @@ jobs:
       image: node:22-bookworm
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Prepare system Python inside job container
         run: |
-          if ! python3 -c 'import yaml; import sys; assert sys.version_info >= (3, 10)' 2>/dev/null; then
+          if ! python3 -I -c 'import yaml; import sys; assert sys.version_info >= (3, 10)' 2>/dev/null; then
             apt-get update -qq
             apt-get install -y --no-install-recommends python3 python3-yaml
           fi
           python3 --version
-          python3 -c 'import yaml; import sys; assert sys.version_info >= (3, 10)'
+          python3 -I -c 'import yaml; import sys; assert sys.version_info >= (3, 10)'
+      - name: Review catalog changes for injection indicators
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          guard=scripts/check_injections.py
+          case "$EVENT" in
+            pull_request)
+              base="$PR_BASE"
+              [[ "$base" =~ ^[0-9a-f]{40}$|^[0-9a-f]{64}$ ]]
+              guard="$(mktemp)"
+              trap 'rm -f -- "$guard"' EXIT
+              git show "${base}:scripts/check_injections.py" > "$guard"
+              test -s "$guard"
+              ;;
+            push)
+              base="$BEFORE"
+              if [[ "$base" =~ ^0{40}$|^0{64}$ ]]; then
+                base="$(git merge-base HEAD "refs/remotes/origin/$DEFAULT_BRANCH")"
+              fi
+              ;;
+            workflow_dispatch)
+              python3 -I -B "$guard" --all
+              exit 0
+              ;;
+            *) exit 2 ;;
+          esac
+          python3 -I -B "$guard" --base "$base"
       - name: Build distribution packages
         run: python3 scripts/catalog.py build
       - name: Verify generated catalogs

@@ -12,3 +12,8 @@ __pycache__/
 *.log
 local-routers.md
 /work/
+
+# Defense in depth for misplaced local memory files
+.ai-skills-memory/
+memory.sqlite3
+memory.sqlite3-*

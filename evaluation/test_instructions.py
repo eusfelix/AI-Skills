@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://raw.githubusercontent.com/eusfelix/AI-Skills/main/"
 FILES = ("instructions/reasoning.md", "instructions/skill-routing.md")
 HELPERS = {
-    "error-recovery", "tool-use-discipline",
+    "project-memory", "error-recovery", "tool-use-discipline",
     "software-engineering", "in-app-browser", "command-validation", "structured-reasoning", "decision-making", "task-planning", "skill-orchestrator",
     "anti-hallucination", "self-verification", "root-cause-analysis", "context-management",
 }

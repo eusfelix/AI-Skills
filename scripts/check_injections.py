@@ -117,6 +117,13 @@ def scan(base):
             print(f"Review {json.dumps(path, ensure_ascii=True)}:{line} [{rule}]")
         issues += 1
 
+    # Reject accidental copies even outside the catalog paths. Inspect names only.
+    for filename in git("ls-tree", "-r", "--name-only", "-z", "HEAD").split(b"\0"):
+        parts = filename.lower().split(b"/")
+        if (b".ai-skills-memory" in parts or parts[-1] == b"memory.sqlite3"
+                or parts[-1].startswith(b"memory.sqlite3-")):
+            report(filename.decode("utf-8", "replace"), 1, "private-memory-file")
+
     for path, entry in sorted(new.items()):
         if old.get(path) == entry:
             continue

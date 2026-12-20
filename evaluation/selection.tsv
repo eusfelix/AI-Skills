@@ -151,3 +151,9 @@ en	tool-use-discipline	The tool reports success but pagination may hide missing 
 ro	tool-use-discipline	Cum aleg un instrument când rezultatul primit e incomplet?
 en	error-recovery+tool-use-discipline	Choose between tools to check incomplete output and reconcile a partial batch before retry.
 ro	error-recovery+tool-use-discipline	Rezultatul e trunchiat și operațiunea a dat timeout. Ce instrument aleg ca să pot relua fără să dublez?
+en	project-memory	Remember the project decisions for this folder across sessions.
+ro	project-memory	Ține minte pentru proiectul acesta ce am decis în acest folder.
+en	project-memory	Recall persistent project memory for a subfolder.
+ro	project-memory	Ce am decis în acest folder în sesiunile anterioare?
+en	project-memory	Forget the saved decision in project memory.
+ro	project-memory	Uită regula salvată pentru acest folder din proiect.

@@ -128,6 +128,13 @@ class SyntheticRepoTests(unittest.TestCase):
         self.assertIn("unsupported-file-type", log)
         self.assertIn("checked 2 files", log)
 
+    def test_block_copied_private_memory_outside_catalog(self):
+        self.add("backup/.ai-skills-memory/sample/notes.txt", b"fixture")
+        self.add("work/Memory.sqlite3-wal", b"fixture")
+        self.commit()
+        log = self.check("--base", self.base, status=1)
+        self.assertEqual(log.count("private-memory-file"), 2)
+
     def test_bad_base_stops_the_job(self):
         self.check("--base", "a" * 40, status=2)
         self.check("--base", "", status=2)

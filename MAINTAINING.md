@@ -20,6 +20,10 @@ Investigate flagged text in context before accepting it. For legitimate examples
 
 To prevent a failed change from reaching a mirror, require successful checks before merging, restrict direct pushes and protect changes to the workflow itself. Coordinate any branch policy with the catalog regeneration job that currently pushes to main. A push job can stop subsequent build steps but cannot retract an already published commit. Keep untrusted jobs isolated from credentials and privileged runners.
 
+## Keep project memory out of the catalog
+
+Run `python -I -B tests/test_project_memory.py` with synthetic homes and temporary repositories. Keep the helper independent of installed client code and Git shell commands. Never bundle a user's database. The guard checks tracked filenames throughout this repository for misplaced memory stores. Local builds also reject private memory filenames and SQLite headers inside skills.
+
 ## Build and validate
 
 The repository runner uses Python 3.10+, PyYAML and Node.js 22+ for the JavaScript tests. Use the installed Python launcher listed in the [platform table](README.md#windows-linux-and-macos). No network is needed for the build after the dependency is available.
@@ -55,7 +59,7 @@ The catalog version for each skill is derived from its content, including suppor
 
 OpenCode loads [reasoning](instructions/reasoning.md) and [routing](instructions/skill-routing.md) directly from their public URLs when configured. They stay outside the versioned skill folders. Changes to these files alone do not bump plugin versions. Keep them short because they apply across projects.
 
-The runner checks their combined 450-word budget, the thirteen skill routes, all referenced skill IDs in both indexes, and the separation of the [catalog prompt](README.md#opencode-setup-on-a-new-machine) and [optional instructions](README.md#optional-opencode-reasoning-and-routing) in both prompts and JSON examples. Reserve inline code in both instruction files for exact skill IDs and the `skill` tool. Keep one Markdown row per helper. When adding a route, update the expected set in [the tests](evaluation/test_instructions.py) and include bilingual cases in [selection.tsv](evaluation/selection.tsv).
+The runner checks their combined 450-word budget, the fourteen skill routes, all referenced skill IDs in both indexes, and the separation of the [catalog prompt](README.md#opencode-setup-on-a-new-machine) and [optional instructions](README.md#optional-opencode-reasoning-and-routing) in both prompts and JSON examples. Reserve inline code in both instruction files for exact skill IDs and the `skill` tool. Keep one Markdown row per helper. When adding a route, update the expected set in [the tests](evaluation/test_instructions.py) and include bilingual cases in [selection.tsv](evaluation/selection.tsv).
 
 The routing test ranks the actual trigger phrases against the helper, combination and unrelated prompts. It includes a deliberate swapped-route check. This offline suite cannot verify HTTP availability, model decisions or the installed client's active context. Use the README smoke test to observe an actual skill call separately.
 

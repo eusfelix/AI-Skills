@@ -564,6 +564,23 @@
       ]
     },
     {
+      "id": "project-memory",
+      "description": "Remember, recall, correct or forget persistent project memory across sessions and agents. Save decisions, lessons and preferences by folder outside Git. „Ține minte pentru proiectul ăsta”, „ce am decis în acest folder?”, „uită regula salvată”. Use for resuming with opted-in local memory. For a one-time handoff use context-management.",
+      "version": "cba224f1c906247d7f468a9ede26ee80435859ece11c1c84146accd2780b7bec",
+      "path": "skills/project-memory/SKILL.md",
+      "files": [
+        "skills/project-memory/SKILL.md",
+        "skills/project-memory/references/commands.md",
+        "skills/project-memory/references/expert-team.md",
+        "skills/project-memory/references/hierarchy.md",
+        "skills/project-memory/references/privacy.md",
+        "skills/project-memory/scripts/memory.py"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
       "id": "proxmox",
       "description": "Manage Proxmox VE (PVE) clusters and Proxmox Backup Server (PBS). Check node migration, VM/LXC, quorum, HA, disks, IOPS, ZFS, Ceph, LVM-thin, datastore sizing, sync, retention and restore speed. „Merge greu restaurarea din PBS” or „pot opri un nod?” Pair with backup-recovery for application consistency. For faults inside a guest use its OS skill.",
       "version": "d14b866d3a9cbe53a9680efbf22171a25ce934b67de29e9f5d0ab15b127fc185",

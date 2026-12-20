@@ -1,8 +1,8 @@
 # Load skills by intent
 
-Honor explicit requests. Match intent to the specialist. Prefer OpenCode’s native browser skill when available. Skip extra helpers for routine work.
+Honor explicit requests. Prefer OpenCode’s native browser skill. Skip routine helpers.
 
-Call `skill` by exact ID on a match. Load progressively and reuse.
+Call `skill` by exact ID. Reuse loaded skills.
 
 | When this step needs help | Load |
 | --- | --- |
@@ -18,6 +18,7 @@ Call `skill` by exact ID on a match. Load progressively and reuse.
 | Auditing unsupported claims, invented flags or citations against evidence. „Separă faptele de presupuneri.” | `anti-hallucination` |
 | Double-check a critical result, calculations or edge cases independently. „Verifică din nou rezultatul.” | `self-verification` |
 | Recurring incident or postmortem after recovery. „Cum prevenim repetarea incidentului?” | `root-cause-analysis` |
+| Remember, recall or forget persistent project memory by folder across sessions. „Ține minte pentru proiect”, „ce am decis în acest folder?” Resuming a project? Respect its memory mode. Automation requires opt-in. | `project-memory` |
 | Handoff or resuming a long conversation. „Rezumă conversația pentru predare, păstrează deciziile și restricțiile.” | `context-management` |
 
 Load `safe-mode` for consequential actions or mode requests. Avoid recursion. Respect denials and disclose missing capabilities. Recommendations never authorize execution.

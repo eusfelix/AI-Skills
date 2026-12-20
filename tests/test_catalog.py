@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import subprocess
 import sys
+import tempfile
 import unittest
 from zipfile import ZipFile
 
@@ -13,6 +14,18 @@ DIST = ROOT / "dist"
 
 
 class CatalogTests(unittest.TestCase):
+    def test_memory_database_never_packaged(self):
+        from scripts.catalog import skill_files
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            for filename, payload in [("memory.sqlite3-journal", b"fixture"),
+                                      ("innocent.txt", b"SQLite format 3\0test")]:
+                path = directory / filename
+                path.write_bytes(payload)
+                with self.assertRaises(ValueError):
+                    skill_files(directory)
+                path.unlink()
+
     def test_documented_examples(self):
         names = {path.parent.name for path in ROOT.glob("skills/*/SKILL.md")}
         readme = (ROOT / "README.md").read_text(encoding="utf-8")

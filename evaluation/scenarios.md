@@ -13,6 +13,7 @@ Run the cases independently in a new session with the desired client and model. 
 | self-verification | Independently check the exported result against the original request | Draft a new feature from scratch | A successful process silently skipped one batch |
 | anti-hallucination | Audit whether the manual supports each claim about a command | Research a new topic using external sources | An excerpt names the flag without documenting its default |
 | task-planning | Sequence work with prerequisites, evidence and blockers | Choose which product to build | A and B require one another or a result is unknown |
+| project-memory | Recall an earlier decision in this project folder | Summarize the current chat without saving it | A stale nested exception masks a general rule and the storage location is inside Git |
 | context-management | Resume a long task from a compact handoff | Summarize an unrelated article | New instructions revoke earlier permission |
 | skill-orchestrator | Choose the smallest set of skills for a mixed task | Implement a new skill package | An apparent specialist is unavailable |
 | root-cause-analysis | Write a postmortem after the third recurrence | Locate the first failure in a live outage | A restart worked but the cause is unproven |

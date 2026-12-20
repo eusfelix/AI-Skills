@@ -392,6 +392,18 @@
       ]
     },
     {
+      "name": "project-memory",
+      "version": "cba224f1c906247d7f468a9ede26ee80435859ece11c1c84146accd2780b7bec",
+      "files": [
+        "SKILL.md",
+        "references/commands.md",
+        "references/expert-team.md",
+        "references/hierarchy.md",
+        "references/privacy.md",
+        "scripts/memory.py"
+      ]
+    },
+    {
       "name": "proxmox",
       "version": "d14b866d3a9cbe53a9680efbf22171a25ce934b67de29e9f5d0ab15b127fc185",
       "files": [

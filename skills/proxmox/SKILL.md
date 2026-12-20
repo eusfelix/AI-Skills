@@ -9,6 +9,8 @@ From Windows, Linux or macOS use the authorized web UI, verified HTTPS API or SS
 
 For a matching case, see [Prove evacuation feasibility and a PBS recovery path](references/advanced.md).
 
+For a blocked target assignment, [search eligible destinations offline](references/drain.md#find-a-candidate).
+
 ## Start with the requested scope
 
 - For a plan or document-only task, use supplied facts, clearly labeled assumptions and synthetic examples. Do not log in, inspect infrastructure or run performance tests without live scope.

@@ -32,12 +32,15 @@
     },
     {
       "name": "backup-recovery",
-      "version": "2b9b72fabc9261c29d4b56a3695b0c1957f972733a307899648e19f68f92ada2",
+      "version": "5633c2df081f77570ad68fb9a1ef242f6796ec506547bedd7cfaa63924e880fe",
       "files": [
         "SKILL.md",
+        "examples/restore.json",
         "references/advanced.md",
         "references/drill.md",
-        "references/expert-team.md"
+        "references/expert-team.md",
+        "references/timing.md",
+        "scripts/check_restore.py"
       ]
     },
     {
@@ -405,7 +408,7 @@
     },
     {
       "name": "proxmox",
-      "version": "d14b866d3a9cbe53a9680efbf22171a25ce934b67de29e9f5d0ab15b127fc185",
+      "version": "e09bc30a5f3ef47bc4fbf0739740b0f131e7d5363468615218ff1f582f453af0",
       "files": [
         "SKILL.md",
         "examples/drain.json",
@@ -466,12 +469,15 @@
     },
     {
       "name": "server-management",
-      "version": "ee89b49c00da7e5fa8a89db77c1b36318093117637f5d7e06ab3827fa0b45ad7",
+      "version": "7c03c4b44f4d5a53733103d1e93d8216eb280aa0e7f4fe2b451810fe28ce830f",
       "files": [
         "SKILL.md",
+        "examples/maintenance.json",
         "references/advanced.md",
         "references/expert-team.md",
-        "references/rollout.md"
+        "references/resilience.md",
+        "references/rollout.md",
+        "scripts/check_maintenance.py"
       ]
     },
     {

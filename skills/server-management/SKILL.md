@@ -9,6 +9,8 @@ Separate the controller from each managed OS. Use SSH, an approved Windows manag
 
 For a matching case, see [Size a maintenance wave against simultaneous failures](references/advanced.md).
 
+For a proposed maintenance set, [simulate another host or zone loss offline](references/resilience.md).
+
 Start with a service and its consumers. Bound the work to named environments and hosts. Build a minimal inventory from existing records and scoped observations.
 
 | Target | Role and owner | Version and drift | Dependencies | Current health | Recovery path |

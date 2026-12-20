@@ -1,0 +1,54 @@
+{
+  "rpo_min": 15,
+  "rto_min": 60,
+  "elapsed_min": 8,
+  "windows": {
+    "database": [
+      [
+        2,
+        9
+      ],
+      [
+        18,
+        45
+      ]
+    ],
+    "uploads": [
+      [
+        12,
+        30
+      ]
+    ],
+    "queue": [
+      [
+        5,
+        40
+      ]
+    ]
+  },
+  "tasks": {
+    "provision": {
+      "min": 10,
+      "after": []
+    },
+    "database": {
+      "min": 35,
+      "after": [
+        "provision"
+      ]
+    },
+    "uploads": {
+      "min": 23,
+      "after": [
+        "provision"
+      ]
+    },
+    "verify": {
+      "min": 12,
+      "after": [
+        "database",
+        "uploads"
+      ]
+    }
+  }
+}

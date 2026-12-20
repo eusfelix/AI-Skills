@@ -11,7 +11,7 @@ def require(condition, message):
 
 
 def number(n, label, minimum=0):
-    require(type(n) is int and n >= minimum, f"Invalid {label}")
+    require(type(n) is int and minimum <= n <= 10**12, f"Invalid {label}")
     return n
 
 
@@ -85,13 +85,76 @@ def check(plan):
     }
 
 
+def suggest(plan, limit=50000):
+    """Find one feasible RAM placement, allowing replacement of every target."""
+    baseline = check(plan)
+    guests = plan["moves"]
+    hosts = {n["name"]: n["free_mib"] - n["reserve_mib"]
+             for n in plan["nodes"] if n["name"] != plan["drain"]}
+    require(len(guests) <= 128 and len(hosts) <= 64, "Search supports 128 guests and 64 targets")
+    for guest in guests:
+        require(len(set(guest["eligible"])) == len(guest["eligible"]), "Duplicate eligible node")
+    reasons = []
+    if baseline["vote_margin"] < 0:
+        reasons.append("Insufficient votes during outage")
+    if min(hosts.values()) < 0:
+        reasons.append("A destination is already below reserve")
+    if sum(g["need_mib"] for g in guests) > sum(hosts.values()):
+        reasons.append("Total RAM demand exceeds available RAM")
+    for g in guests:
+        if not any(hosts[h] >= g["need_mib"] for h in g["eligible"]):
+            reasons.append(f"Guest {g['id']} cannot fit any eligible node")
+    order = sorted(guests, key=lambda g: (len(g["eligible"]), -g["need_mib"], g["id"]))
+    selected, failed = {}, set()
+    steps = 0
+
+    def search(i):
+        nonlocal steps
+        if steps >= limit:
+            raise TimeoutError
+        steps += 1
+        if i == len(order):
+            return True
+        state = (i, tuple(hosts.values()))
+        if state in failed:
+            return False
+        guest = order[i]
+        need = guest["need_mib"]
+        for host in sorted(guest["eligible"], key=lambda h: (hosts[h], h)):
+            if hosts[host] < need:
+                continue
+            hosts[host] -= need
+            selected[guest["id"]] = host
+            if search(i + 1):
+                return True
+            hosts[host] += need
+        failed.add(state)
+        return False
+
+    try:
+        found = not reasons and search(0)
+    except TimeoutError:
+        return {"result": "UNKNOWN", "blockers": ["Search limit reached"], "steps": steps}
+    if not found:
+        return {"result": "BLOCKED", "steps": steps,
+                "blockers": reasons or ["No joint placement satisfies RAM and eligibility"]}
+    proposal = [dict(g, target=selected[g["id"]]) for g in guests]
+    report = check(dict(plan, moves=proposal))
+    require(not report["blockers"], "Candidate failed independent arithmetic check")
+    return dict(report, proposed_moves=proposal, steps=steps, original_blockers=baseline["blockers"])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
+    parser.add_argument("--suggest", action="store_true", help="Replace targets in a validated input plan")
     args = parser.parse_args()
     try:
-        data = json.loads(args.plan.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_keys)
-        result = check(data)
+        with args.plan.open("rb") as stream:
+            raw = stream.read(262145)
+        require(len(raw) <= 262144, "Input exceeds 256 KiB")
+        data = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique_keys)
+        result = suggest(data) if args.suggest else check(data)
     except (OSError, ValueError, RecursionError) as exc:
         parser.error(str(exc))
     print(json.dumps(result, indent=2))

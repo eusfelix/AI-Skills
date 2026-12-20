@@ -151,6 +151,14 @@ Or say “Enable memory for this project.” At the first project task each sess
 
 **Existing SQLite-only memory?** Follow the [migration preview and rebuild guide](skills/project-memory/references/commands.md#import-a-previous-sqlite-only-project). Import is explicit. The original database remains a private recovery copy even after a note is forgotten in the new vault.
 
+### Can we take a node offline?
+
+Try these offline exercises with synthetic data. Each runs with Python 3.10+ and the standard library.
+
+- [Proxmox placement](skills/proxmox/references/drain.md#find-a-candidate) looks for an eligible destination for every guest, respecting reserved RAM.
+- [Fleet maintenance](skills/server-management/references/resilience.md) tests the proposed wave against a second failure, including a whole zone.
+- [Recovery timing](skills/backup-recovery/references/timing.md) finds a common recovery point across gaps and checks whether even ideal parallel work misses the deadline.
+
 ### Try a concrete task
 
 For product-specific work, the skills link to vendor documentation and ask the agent to check the installed version and effective configuration. For an offline review, supply redacted examples and specify that no systems may be contacted.

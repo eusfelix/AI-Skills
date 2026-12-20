@@ -32,3 +32,11 @@ Use release-supported HA maintenance controls when applicable and observe comple
 After service returns, verify the running kernel, corosync, storage, replication, scheduled jobs and application health. Inspect maintenance state explicitly after reboot. Restore the approved HA policy and observe any automatic failback before moving on. Re-evaluate the remaining failure budget.
 
 [HA manager](https://github.com/proxmox/pve-docs/blob/master/ha-manager.adoc) · [PVE Ceph](https://github.com/proxmox/pve-docs/blob/master/pveceph.adoc) · [VM migration](https://github.com/proxmox/pve-docs/blob/master/qm.adoc)
+
+## Find a candidate
+
+From the skill folder run `python -B scripts/check_drain.py examples/drain.json --suggest`. This replaces all proposed targets in memory only. Supply a valid starting plan with a known alternative target for each guest, even when the current allocation is blocked. Every candidate must independently satisfy the eligible list and fit within free MiB after reserves. Remove ineligible targets before the search. An empty eligible list blocks the guest.
+
+The solver tries constrained guests first and backtracks if a local choice strands others. With 12 and 8 GiB available, consider guests of 6, 5, 4, 4 and 1 GiB. Putting 6 on the smaller node first can strand the second 4. A working split is 6+5+1 and 4+4. The proposed placement is rechecked with the original validator.
+
+Read original_blockers separately from blockers. ARITHMETIC_ONLY describes one candidate. BLOCKED reports a modeled contradiction. UNKNOWN means the 50,000-step budget ran out. Search accepts up to 128 guests and 64 destinations. Stop for unsupported inputs. Return the mapping, remaining RAM and vote margin. Validate CPU contention, shared bandwidth, anti-affinity, local storage, migration order and recovery independently. No move is executed.

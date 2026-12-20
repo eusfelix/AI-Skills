@@ -1,0 +1,35 @@
+{
+  "nodes": {
+    "a": {
+      "zone": "east",
+      "votes": 1,
+      "capacity": 25
+    },
+    "b": {
+      "zone": "east",
+      "votes": 1,
+      "capacity": 25
+    },
+    "c": {
+      "zone": "west",
+      "votes": 1,
+      "capacity": 25
+    },
+    "d": {
+      "zone": "west",
+      "votes": 1,
+      "capacity": 25
+    },
+    "e": {
+      "zone": "north",
+      "votes": 1,
+      "capacity": 25
+    }
+  },
+  "maintenance": [
+    "e"
+  ],
+  "offline": [],
+  "demand": 85,
+  "quorum": 3
+}

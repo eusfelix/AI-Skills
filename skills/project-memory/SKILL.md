@@ -38,6 +38,10 @@ Read [retention and categories](references/retention.md) before the first save o
 
 For conflicting facts, inspect the withheld metadata, verify evidence and preserve history. Give mutually exclusive claims a common --subject. For repeated facts, link related keys or create a reviewed synthesis from exact revisions. Leave originals intact. Existing notes work in place. For a requested reorganization follow the [preview and verification procedure](references/privacy.md).
 
+## Preserve text at the file boundary
+
+Write Romanian notes with diacritics (ă, â, î, ș, ț), including titles, source labels and tags. Preserve literal identifiers, code, paths and quotations. Only technical keys use restricted ASCII. For put and confirm include the [input encoding check](references/commands.md#preserve-diacritics) in the same JSON object. Use ASCII-escaped JSON over uncertain text pipes. Verify the saved revision against the intended text. Never guess lost characters or silently rewrite old notes.
+
 ## Save a useful correction
 
 Use one topic per stable key at the folder where it holds. For complex notes use Markdown headings, lists and fenced examples. Put the decision and its limits first. Keep each note within 8,000 characters. Include a short evidence label, relevant tags, expiry and optionally a verified full commit ID. Example: key `test.engine`, kind `decision`, body “Payments integration tests need a real transaction boundary”, source “approved design review”, tags “payments”, “tests”. For an incident record the symptom, distinguishing check and verified resolution. For a checkpoint record the last verified outcome and next unresolved check.

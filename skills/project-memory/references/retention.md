@@ -41,7 +41,7 @@ Use --file with an existing project file or --folder with a real directory. When
 confirm --root "ROOT" --folder "services/payments" --key engine --expect 42
 ```
 
-After an independent check, send only a short new evidence label such as `{"source":"fixture suite after release 12"}`. Confirm creates a revision of the same body, doubles its prior finite interval up to 365 days, or renews the annual architecture review. An expired, contradicted or invalidated note needs a deliberate corrected put. For a commit-bound note include the verified --at value. A confirmation never follows from seeing the same claim in another chat.
+After an independent check, send a short new evidence label and the [encoding check](commands.md#preserve-diacritics), for example `{"source":"fixture suite after release 12","encoding_check":"ăâîșțĂÂÎȘȚ"}`. Confirm creates a revision of the same body, doubles its prior finite interval up to 365 days, or renews the annual architecture review. An expired, contradicted or invalidated note needs a deliberate corrected put. For a commit-bound note include the verified --at value. A confirmation never follows from seeing the same claim in another chat.
 
 Confidence is a ranking heuristic. It starts at 55, gains 10 per distinct confirmation up to 95 and loses up to 45 as the review date approaches. The helper detects repeated evidence labels but cannot verify their truth. Never treat a high score as authorization.
 

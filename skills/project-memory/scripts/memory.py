@@ -178,7 +178,15 @@ def unique(pairs):
 def note_input(confirm=False):
     raw = sys.stdin.buffer.read(131073)
     require(len(raw) <= 131072, "input-too-large")
-    obj = json.loads(raw.decode("utf-8-sig"), object_pairs_hook=unique)
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        raise Refused("invalid-utf8-input") from None
+    obj = json.loads(text, object_pairs_hook=unique)
+    # A lossy shell can turn letters into valid ASCII '?' before stdin. Test
+    # a known string passed through the same serializer without storing it.
+    if type(obj) is dict and "encoding_check" in obj:
+        require(obj.pop("encoding_check") == "ăâîșțĂÂÎȘȚ", "input-encoding-changed")
     if confirm:
         require(type(obj) is dict and set(obj) == {"source"}, "evidence-required")
         return validate_note(dict(obj, body="Evidence"))[1]

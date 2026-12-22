@@ -24,12 +24,28 @@ python -I -B "<skill_dir>/scripts/memory.py" put --root "ROOT" --folder "service
 Supply one UTF-8 JSON object directly to the process's standard input, then close input. Use an agent interface that supports private input. Avoid shell history, file redirection, command logging and intermediate files. This is synthetic input.
 
 ```json
-{"body":"Payment tests require a transaction boundary.","source":"reviewed test design","tags":["payments","tests"]}
+{"body":"Testele de plăți necesită o tranzacție.","source":"verificare tehnică","tags":["plăți","teste"],"encoding_check":"ăâîșțĂÂÎȘȚ"}
 ```
 
 Keys begin with a lowercase ASCII letter, then lowercase letters, digits, dot, underscore or hyphen, up to 64 characters. Choose a kind from the [retention table](retention.md). Body accepts up to 8,000 Unicode code points after newline normalization. The UTF-8 JSON input limit is 128 KiB. Use escaped newlines and tabs in JSON for Markdown. Keep source (120 characters) and tags (up to eight of 32 characters) single-line. Write in the user's language. New notes require expected revision 0. For a correction supply the exact current revision for that key at the same scope. A narrower folder may create its own version with expected revision 0.
 
 The default lifetime follows the kind. Use --hours for volatile state or --days for a finite override. Supply `--at FULL_COMMIT_ID` on write and lookup when the claim depends on one exact revision. The caller must independently verify this ID. The helper never invokes Git.
+
+## Preserve diacritics
+
+Markdown stores actual UTF-8 characters. Use standard Romanian diacritics for original prose. Keep exact strings in code and quotations. Use a short ASCII key such as `plati.regula` and keep the readable title, tags and body in Romanian. Accent-insensitive search uses a separate comparison form.
+
+For put and confirm, include `"encoding_check":"ăâîșțĂÂÎȘȚ"` before serializing **all fields together**. The helper validates and discards this transport marker. Older clients without it still work but cannot detect a lossy conversion to question marks.
+
+- Prefer direct private stdin bytes encoded as UTF-8. Decode the helper's stdout as UTF-8 too.
+- For a text pipe with unknown encoding, including legacy Windows PowerShell, serialize the entire object with an ASCII-safe JSON writer such as Python's `json.dumps(payload, ensure_ascii=True).encode("ascii")` **before** the pipe. Use a single serialization pass. A second escape pass would store literal backslashes. No shell profile changes or intermediate files are necessary.
+- Synthetic example of the wire format, equivalent to the input above:
+
+```json
+{"body":"Testele de pl\u0103\u021bi necesit\u0103 o tranzac\u021bie.","source":"verificare tehnic\u0103","tags":["pl\u0103\u021bi","teste"],"encoding_check":"\u0103\u00e2\u00ee\u0219\u021b\u0102\u00c2\u00ce\u0218\u021a"}
+```
+
+On `input-encoding-changed` or `invalid-utf8-input`, the helper refuses the write. Retry only from the original trusted text through a working channel. The check cannot detect damage that occurred before serialization. Verify the exact scope, key, revision and text by private readback, using full detail when needed. Respect the current authorization and context budget. If the file contains the right letters but the display differs, fix the reader. For an already damaged note, preserve history and use a revision-checked correction only when the original is known and correction is authorized.
 
 ## Retrieve progressively
 

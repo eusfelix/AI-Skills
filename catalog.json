@@ -608,7 +608,7 @@
     {
       "id": "project-memory",
       "description": "Enable or disable memory for this project. „Activează memoria pentru acest proiect.” Remember, recall, correct or forget persistent project memory across sessions and agents. Organize notes by category and module outside Git. Pin, expire, verify or consolidate project notes. „Ține minte pentru proiectul ăsta”, „ce am decis în acest folder?”, „uită regula salvată”. Use for resuming with opted-in local memory. For a one-time handoff use context-management.",
-      "version": "341f1065209b3d5f0381f91bbda5d6e7932a7f20721d30907da7d006315ecf48",
+      "version": "125f38bbe626d22c7d8934e8d969a975aeeeb1d2e30d0d777a4dfb99c723411d",
       "path": "skills/project-memory/SKILL.md",
       "files": [
         "skills/project-memory/SKILL.md",

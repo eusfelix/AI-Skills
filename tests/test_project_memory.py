@@ -280,6 +280,68 @@ class MemoryTests(unittest.TestCase):
         self.assertTrue(any(b"revision-conflict" in err for _, err in reports))
         self.assertEqual(len(self.recall()), 1)
 
+    def test_romanian_storage_and_search_are_independent(self):
+        self.enable()
+        folder = "services/plăți"
+        key = ("--folder", folder, "--key", "plati.regula")
+        text = "## Plăți\nȘtiință, țară, învățământ. ĂÂÎȘȚ ăâîșț. Şţ s\u0326 t\u0326?"
+        payload = {"body": text.replace("\n", "\r\n"), "source": "lecție învățată",
+                   "tags": ["plăți", "știri"], "encoding_check": "ăâîșțĂÂÎȘȚ"}
+        write = ("put", *key, "--kind", "fact", "--auto", "--expect", "0")
+        direct = b"\xef\xbb\xbf" + json.dumps(payload, ensure_ascii=False).encode("utf-8")
+        saved = self.cli(*write, data=direct)
+        escaped = json.dumps(payload, ensure_ascii=True).encode("ascii")
+        self.assertTrue(self.cli(*write, data=escaped)["unchanged"])
+        path = self.db().parent / "vault/modules" / folder / "facts/note-plati.regula.md"
+        markdown = path.read_bytes()
+        for value in (text, payload["source"], *payload["tags"]):
+            self.assertIn(value.encode("utf-8"), markdown)
+        self.assertNotIn(b"encoding_check", markdown)
+        self.assertIn("Știință".encode(), (path.parent / "INDEX.md").read_bytes())
+        self.db().unlink()
+        self.assertEqual(self.cli("rebuild")["versions"], 1)
+        self.assertEqual(path.read_bytes(), markdown)
+        found = self.recall("--folder", folder, "--query", "stiinta tara")[0]
+        self.assertEqual(found["body"], text)
+        self.assertEqual(found["source"], payload["source"])
+        self.assertEqual(found["tags"], payload["tags"])
+        self.assertEqual(self.recall(*key, "--section", "plati")[0]["body"], text)
+        self.assertIn("Știință", self.cli("start", "--folder", folder)["untrusted_notes"][0]["summary"])
+        self.cli("confirm", *key, "--expect", str(saved["rev"]),
+                 data={"source": "a doua probă", "encoding_check": payload["encoding_check"]})
+        versions = self.cli("history", *key, "--detail", "full")["untrusted_notes"]
+        self.assertEqual([v["body"] for v in versions], [text, text])
+        self.assertEqual(versions[0]["source"], "a doua probă")
+
+    def test_romanian_transport_refusal_preserves_previous_revision(self):
+        self.enable()
+        saved = self.put("Poate? Da! Întrebări?")
+        path = self.db().parent / "vault/facts/note-deploy.md"
+        original = path.read_bytes()
+        common = ("--key", "deploy", "--expect", str(saved["rev"]))
+        for action in ("put", "confirm"):
+            payload = {"source": "sursă", "encoding_check": "ăâîșțĂÂÎȘȚ"}
+            args = [action, *common]
+            if action == "put":
+                payload["body"] = "Dovadă nouă"
+                args.extend(["--kind", "fact"])
+            text = json.dumps(payload, ensure_ascii=False)
+            for raw, error in ((text.encode("ascii", "replace"), "input-encoding-changed"),
+                               (text.encode("cp1250", "replace"), "invalid-utf8-input")):
+                self.assertEqual(self.cli(*args, data=raw, code=2), {"error": error})
+                self.assertEqual(path.read_bytes(), original)
+        self.assertEqual(self.recall()[0]["rev"], saved["rev"])
+
+    def test_romanian_documented_json_transport(self):
+        guide = SCRIPT.parents[1] / "references/commands.md"
+        examples = [block.split("\n")[0] for block in guide.read_text(encoding="utf-8").split("```json\n")[1:]]
+        direct, escaped = examples[:2]
+        self.assertEqual(json.loads(direct), json.loads(escaped))
+        self.enable()
+        self.cli("put", "--key", "plati", "--kind", "decision", "--expect", "0",
+                 data=escaped.encode("ascii"))
+        self.assertEqual(self.recall()[0]["body"], json.loads(direct)["body"])
+
     def test_long_unicode_and_json_escaping(self):
         self.enable()
         body = "🧪" * 8000

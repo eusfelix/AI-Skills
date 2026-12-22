@@ -587,6 +587,25 @@
       ]
     },
     {
+      "id": "pikvm",
+      "description": "Operate a PiKVM (Pi KVM) hardware console in the integrated or external browser. Inspect POST, BIOS/UEFI, black video, WebRTC, HDMI, mouse, keyboard HID, ATX power, Switch ports and virtual ISO drives over KVM-over-IP. „Deschide consola PiKVM în browserul intern”, „nu văd imaginea prin HDMI”, „montează ISO în browserul extern”. For ordinary page interaction use in-app-browser.",
+      "version": "03588f827796de9baae3c6e55daa81513a9ee4d781e526648ee22e801ebcfcc7",
+      "path": "skills/pikvm/SKILL.md",
+      "files": [
+        "skills/pikvm/SKILL.md",
+        "skills/pikvm/references/browser.md",
+        "skills/pikvm/references/expert-team.md",
+        "skills/pikvm/references/input.md",
+        "skills/pikvm/references/lab.md",
+        "skills/pikvm/references/power-media.md",
+        "skills/pikvm/references/video.md",
+        "skills/pikvm/scripts/map_point.py"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
       "id": "project-memory",
       "description": "Enable or disable memory for this project. „Activează memoria pentru acest proiect.” Remember, recall, correct or forget persistent project memory across sessions and agents. Organize notes by category and module outside Git. Pin, expire, verify or consolidate project notes. „Ține minte pentru proiectul ăsta”, „ce am decis în acest folder?”, „uită regula salvată”. Use for resuming with opted-in local memory. For a one-time handoff use context-management.",
       "version": "341f1065209b3d5f0381f91bbda5d6e7932a7f20721d30907da7d006315ecf48",

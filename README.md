@@ -72,6 +72,7 @@ Start with the skill for the job. Add one of these helpers when you need its par
 | Skill | When to use |
 | --- | --- |
 | [ansible](skills/ansible/SKILL.md) | Configure Linux groups with inventories, handlers and staged playbooks |
+| [pikvm](skills/pikvm/SKILL.md) | Use [internal or external browsers](skills/pikvm/references/browser.md) for BIOS/UEFI, video and keyboard diagnostics, [Switch, ATX and ISO mounting](skills/pikvm/references/power-media.md). [Practice offline](skills/pikvm/references/lab.md) |
 | [server-management](skills/server-management/SKILL.md) | Plan maintenance windows, capacity and rolling updates across hosts |
 | [linux-sysadmin](skills/linux-sysadmin/SKILL.md) | Check a service, packages and disk space on one Linux machine |
 | [linux](skills/linux/SKILL.md) | Investigate boot failures, kernel behavior, cgroups, I/O and storage recovery |
@@ -182,7 +183,7 @@ before any rollback that might affect new orders. Do not connect or write.
 
 For product-specific work, the skills link to vendor documentation and ask the agent to check the installed version and effective configuration. For an offline review, supply redacted examples and specify that no systems may be contacted.
 
-**Compare smaller models** · Try the [blind Romanian trials](evaluation/scenarios.md#blind-romanian-trials) with 108 synthetic tasks, two per skill. Export prompts separately from the answer key and compare the same model with optional routing on and off.
+**Compare smaller models** · Try the [blind Romanian trials](evaluation/scenarios.md#blind-romanian-trials) with 112 synthetic tasks, at least two per skill. Export prompts separately from the answer key and compare the same model with optional routing on and off.
 
 **Worked examples** · [Plan a Proxmox evacuation](skills/proxmox/references/advanced.md) · [Spot a misleading benchmark](skills/performance-engineering/references/advanced.md) · [Test a mixed-version rollback](skills/software-engineering/references/advanced.md)
 

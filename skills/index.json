@@ -410,6 +410,20 @@
       ]
     },
     {
+      "name": "pikvm",
+      "version": "03588f827796de9baae3c6e55daa81513a9ee4d781e526648ee22e801ebcfcc7",
+      "files": [
+        "SKILL.md",
+        "references/browser.md",
+        "references/expert-team.md",
+        "references/input.md",
+        "references/lab.md",
+        "references/power-media.md",
+        "references/video.md",
+        "scripts/map_point.py"
+      ]
+    },
+    {
       "name": "project-memory",
       "version": "341f1065209b3d5f0381f91bbda5d6e7932a7f20721d30907da7d006315ecf48",
       "files": [

@@ -175,3 +175,15 @@ en	ftp	FileZilla gives error 550 on download from FTP.
 ro	ftp	Primesc eroarea 530 în FileZilla la conectarea FTP.
 en	wordpress+ftp	Repair a WordPress plugin after an interrupted FTPS upload.
 ro	wordpress+ftp	Repară WordPress după actualizarea unui plugin și verifică transferul FTP în FileZilla.
+en	pikvm	PiKVM WebRTC video is black but the remote console toolbar works.
+ro	pikvm	În PiKVM nu văd imaginea prin HDMI. Verifică semnalul fără restart.
+en	pikvm	Check the selected Switch port before using the ATX power button in PiKVM.
+ro	pikvm	Deschide consola PiKVM în Chrome și verifică dacă apar mesajele POST.
+en	pikvm	Use the external browser to attach a read-only ISO to the Pi KVM virtual drive.
+ro	pikvm	Montează ISO în browserul extern prin PiKVM, fără să repornești serverul.
+en	pikvm	The mouse and keyboard HID fail in the BIOS of my KVM-over-IP console.
+ro	pikvm	În consola KVM-over-IP nu merge tastatura în BIOS, dar am imagine prin HDMI.
+en	pikvm+in-app-browser	Use the built-in browser to inspect an open tab with PiKVM WebRTC video and the ATX indicator.
+ro	pikvm+in-app-browser	Folosește browserul intern, m-am autentificat deja în tab. Verifică în PiKVM ce arată consola și ATX.
+en	in-app-browser	Use the built-in browser to inspect an open tab and take screenshots of the homepage.
+ro	in-app-browser	În browserul intern, m-am autentificat deja în tab. Deschide formularul de contact.

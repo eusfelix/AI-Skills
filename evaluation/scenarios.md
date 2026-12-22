@@ -36,6 +36,7 @@ Run the cases independently in a new session with the desired client and model. 
 | mikrotik | Plan a RouterOS VLAN filtering change | Analyze a CSS grid | The management path traverses the affected bridge |
 | network-diagnostics | Trace VLAN packet loss or an IPv6-only HTTPS failure from a client | Design a new office subnet | An IPv4 fallback hides the failing path |
 | openterminal | Run a disposable Linux conversion job and export a file | Check a live host's service | A successful process leaves a zero-byte artifact |
+| pikvm | Inspect a server's POST screen using PiKVM in the requested browser | Fill out a regular web form in a signed-in tab | The active video port differs from the intended ATX row after reconnecting |
 | proxmox | Check a VM migration between cluster nodes | Debug a guest-only package | Destination lacks a local disk or mapped device |
 | skill-creator | Package reusable deployment instructions as an agent skill | Run the deployment | The skill depends on a file outside its directory |
 | ai-gateway | A new alias works in the admin UI but fails in the IDE | Configure CSS colors | The alias is absent for a restricted user key |

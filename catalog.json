@@ -356,7 +356,7 @@
     {
       "id": "home-assistant",
       "description": "Use when a Home Assistant automation fails, a light works manually, a Zigbee sensor goes offline or energy totals look wrong. Trace triggers, YAML, Jinja, helpers, dashboards, MQTT, ESPHome, Z-Wave, Matter and Thread. Plan upgrades and recovery. „În HA lumina nu se aprinde când intru.” For high availability of VM clusters use proxmox.",
-      "version": "8cb9a1bd1842d7289da789fb94f66c631e7d7327cff433f23129ec05e4aaad09",
+      "version": "b760c564ccc489406d5b9195d510e130b127e65e3c9d797f93a26b43b49c750e",
       "path": "skills/home-assistant/SKILL.md",
       "files": [
         "skills/home-assistant/SKILL.md",
@@ -694,6 +694,24 @@
         "skills/safe-mode/references/expert-team.md"
       ],
       "dependencies": []
+    },
+    {
+      "id": "secrets-vault",
+      "description": "Use a stored API token or full connection details by name in scripts and scheduled jobs. One private entry holds the URL or host, port, user, password and token, outside the project. “Activate the vault”, “save this password”, “use my Home Assistant token”. „Activează seiful”, „folosește tokenul”, „salvează o parolă în seif”, „ce tokeni am salvați?” Import from .env, replace, remove, scan for leaks. For project notes use project-memory.",
+      "version": "804096bd611cae5930caee5caeef0ab0f72376c69807aa0f3c72c882b05067a4",
+      "path": "skills/secrets-vault/SKILL.md",
+      "files": [
+        "skills/secrets-vault/SKILL.md",
+        "skills/secrets-vault/examples/ha_state.py",
+        "skills/secrets-vault/references/expert-team.md",
+        "skills/secrets-vault/references/home-assistant.md",
+        "skills/secrets-vault/references/scheduled.md",
+        "skills/secrets-vault/references/storage.md",
+        "skills/secrets-vault/scripts/vault.py"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
     },
     {
       "id": "self-verification",

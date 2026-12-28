@@ -243,7 +243,7 @@
     },
     {
       "name": "home-assistant",
-      "version": "8cb9a1bd1842d7289da789fb94f66c631e7d7327cff433f23129ec05e4aaad09",
+      "version": "b760c564ccc489406d5b9195d510e130b127e65e3c9d797f93a26b43b49c750e",
       "files": [
         "SKILL.md",
         "examples/demand_lab.yaml",
@@ -488,6 +488,19 @@
         "references/advanced.md",
         "references/approval-decisions.md",
         "references/expert-team.md"
+      ]
+    },
+    {
+      "name": "secrets-vault",
+      "version": "804096bd611cae5930caee5caeef0ab0f72376c69807aa0f3c72c882b05067a4",
+      "files": [
+        "SKILL.md",
+        "examples/ha_state.py",
+        "references/expert-team.md",
+        "references/home-assistant.md",
+        "references/scheduled.md",
+        "references/storage.md",
+        "scripts/vault.py"
       ]
     },
     {

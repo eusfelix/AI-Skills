@@ -15,5 +15,6 @@ local-routers.md
 
 # Defense in depth for misplaced local memory files
 .ai-skills-memory/
+.ai-skills-secrets/
 memory.sqlite3
 memory.sqlite3-*

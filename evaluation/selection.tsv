@@ -187,3 +187,11 @@ en	pikvm+in-app-browser	Use the built-in browser to inspect an open tab with PiK
 ro	pikvm+in-app-browser	Folosește browserul intern, m-am autentificat deja în tab. Verifică în PiKVM ce arată consola și ATX.
 en	in-app-browser	Use the built-in browser to inspect an open tab and take screenshots of the homepage.
 ro	in-app-browser	În browserul intern, m-am autentificat deja în tab. Deschide formularul de contact.
+en	secrets-vault	Save an API token in a private vault and use it in a scheduled job.
+ro	secrets-vault	Vreau să salvez o parolă în seif și să o folosească scriptul.
+ro	secrets-vault	Folosește tokenul salvat de la Home Assistant.
+en	secrets-vault	List the stored credentials without showing the password.
+ro	secrets-vault	Activează seiful pentru tokeni și parole.
+en	secrets-vault	Import credentials from a .env file into the vault and scan for leaks.
+en	secrets-vault	Activate the vault for tokens and passwords.
+ro	secrets-vault	Salvează în seif hostul, portul, utilizatorul și parola de la server.

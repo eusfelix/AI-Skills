@@ -50,6 +50,7 @@ Start with the skill for the job. Add one of these helpers when you need its par
 | [anti-hallucination](skills/anti-hallucination/SKILL.md) | Identify unsupported claims, invented flags or missing evidence in a draft |
 | [task-planning](skills/task-planning/SKILL.md) | Order dependent steps and [check a plan offline](skills/task-planning/references/checker.md) |
 | [project-memory](skills/project-memory/SKILL.md) | [Remember project decisions by folder](#private-project-memory) across agents and sessions, outside Git |
+| [secrets-vault](skills/secrets-vault/SKILL.md) | Use tokens, passwords and full connection details [by name, outside the project](#private-secrets-vault), including in scheduled jobs |
 | [context-management](skills/context-management/SKILL.md) | Resume interrupted work with a compact handoff and current constraints |
 | [skill-orchestrator](skills/skill-orchestrator/SKILL.md) | Choose a primary skill and only the companions needed for a mixed request |
 | [root-cause-analysis](skills/root-cause-analysis/SKILL.md) | Explain recurring incidents and test prevention measures after recovery |
@@ -160,6 +161,20 @@ Or say “Enable memory for this project.” At the first project task each sess
 
 **Existing SQLite-only memory?** Follow the [migration preview and rebuild guide](skills/project-memory/references/commands.md#import-a-previous-sqlite-only-project). Import is explicit. The original database remains a private recovery copy even after a note is forgotten in the new vault.
 
+### Private secrets vault
+
+[Secrets vault](skills/secrets-vault/SKILL.md) lets an agent use a connection by name, in a conversation or a scheduled job. One entry holds the URL or host, port, user, password and token. The agent sees the address and never the password or token. No windows, no master password and nothing to configure. Say:
+
+```text
+Activează seiful. Vreau să citești un senzor din Home Assistant.
+```
+
+Or say “Activate the vault. I want you to read a Home Assistant sensor.” The prompts follow your language, Romanian or English.
+
+If something is missing, the agent gives you one command to paste into your own terminal. It asks only for the missing fields. Secrets are hidden, so the agent never sees it. It can also import a chosen entry from `.env`, or save a value you decide to give it in the conversation. That last route leaves the value in the conversation history and with the model provider.
+
+Values live under `~/.ai-skills-secrets`. They are encrypted for your account on Windows and with the host key for root on Linux with systemd 250+. **On macOS and for other Linux users they are unencrypted, with owner-only permissions.** Requires Python 3.9+. This prevents accidental exposure. It cannot stop a hostile program running under your account. See [scheduled jobs](skills/secrets-vault/references/scheduled.md) and [limits](skills/secrets-vault/references/storage.md).
+
 ### Can we take a node offline?
 
 Try these offline exercises with synthetic data. Each runs with Python 3.10+ and the standard library.
@@ -183,7 +198,7 @@ before any rollback that might affect new orders. Do not connect or write.
 
 For product-specific work, the skills link to vendor documentation and ask the agent to check the installed version and effective configuration. For an offline review, supply redacted examples and specify that no systems may be contacted.
 
-**Compare smaller models** · Try the [blind Romanian trials](evaluation/scenarios.md#blind-romanian-trials) with 112 synthetic tasks, at least two per skill. Export prompts separately from the answer key and compare the same model with optional routing on and off.
+**Compare smaller models** · Try the [blind Romanian trials](evaluation/scenarios.md#blind-romanian-trials) with 114 synthetic tasks, at least two per skill. Export prompts separately from the answer key and compare the same model with optional routing on and off.
 
 **Worked examples** · [Plan a Proxmox evacuation](skills/proxmox/references/advanced.md) · [Spot a misleading benchmark](skills/performance-engineering/references/advanced.md) · [Test a mixed-version rollback](skills/software-engineering/references/advanced.md)
 
@@ -351,7 +366,7 @@ Open the [catalog index](https://raw.githubusercontent.com/eusfelix/AI-Skills/ma
 
 ### Optional OpenCode reasoning and routing
 
-**Skip this section for standard setup.** Optional routing includes explicit memory requests and opt-in recall. It covers uncertain tool results, recovery after interrupted operations, code review before significant commits and command review before high-impact or unfamiliar shell operations. It cannot enforce execution policy. If you want extra guidance across projects, review [reasoning](instructions/reasoning.md) and [skill selection](instructions/skill-routing.md). Then copy this separate prompt after installing the catalog.
+**Skip this section for standard setup.** Optional routing includes explicit memory requests, opt-in recall and stored credentials. It covers uncertain tool results, recovery after interrupted operations, code review before significant commits and command review before high-impact or unfamiliar shell operations. It cannot enforce execution policy. If you want extra guidance across projects, review [reasoning](instructions/reasoning.md) and [skill selection](instructions/skill-routing.md). Then copy this separate prompt after installing the catalog.
 
 ```text
 Enable optional AI-Skills guidance in my global OpenCode instructions array.

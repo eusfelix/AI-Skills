@@ -19,6 +19,7 @@ Call `skill` by exact ID. Reuse loaded skills.
 | Double-check a critical result, calculations or edge cases independently. „Verifică din nou rezultatul.” | `self-verification` |
 | Recurring incident or postmortem after recovery. „Cum prevenim repetarea incidentului?” | `root-cause-analysis` |
 | At first project task each session run start. If enabled recall by folder and save verified progress. Enable, disable or forget persistent memory. „Activează memoria”, „dezactivează memoria”, „ține minte”, „uită regula salvată”, „ce am decis?” | `project-memory` |
+| Save, import, list or use stored credentials, tokens and passwords from a private vault. „Activează seiful”, „folosește tokenul salvat”, „salvează parola de la server în seif” | `secrets-vault` |
 | Handoff or resuming a long conversation. „Rezumă conversația pentru predare, păstrează deciziile și restricțiile.” | `context-management` |
 
 Load `safe-mode` for consequential actions or mode requests. Avoid recursion. Respect denials and disclose missing capabilities. Recommendations never authorize execution.

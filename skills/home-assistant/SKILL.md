@@ -27,7 +27,7 @@ For a matching case, see [Test restart, stale sensors and manual overrides](refe
 
 ## Protect people and property
 
-Use `safe-mode` and the [expert-team contract](references/expert-team.md). Assign an automation/integration specialist and an independent reviewer for physical hazards, privacy and recovery. A design request gives no access to a home. Do not trigger actions, change states, publish messages, pair devices or restart services to collect evidence without appropriate authorization. Even a virtual state change can start other automations.
+For API access use the token stored in `secrets-vault`. Use `safe-mode` and the [expert-team contract](references/expert-team.md). Assign an automation/integration specialist and an independent reviewer for physical hazards, privacy and recovery. A design request gives no access to a home. Do not trigger actions, change states, publish messages, pair devices or restart services to collect evidence without appropriate authorization. Even a virtual state change can start other automations.
 
 Keep locks, gates, alarms, smoke/CO protection, heat, water, vehicles and high loads under local safety controls. Preserve physical interlocks and emergency/manual operation. If the safe fallback is unknown, stop at simulation and identify the missing decision. Turning everything off can itself be unsafe. Keep household routines, addresses, camera media, device keys and signed URLs private.
 

@@ -136,7 +136,7 @@ class VaultTests(unittest.TestCase):
     def test_missing_damaged_and_removed(self):
         reply = json.loads(self.python("print('ran')", "DEMO_TOKEN", code=125))
         self.assertEqual(reply["error"], "not-found:DEMO_TOKEN")
-        self.assertTrue(reply["user_add_command"].endswith("vault.py add DEMO_TOKEN"), reply)
+        self.assertRegex(reply["user_add_command"], r"""vault\.py["']? add DEMO_TOKEN$""")
         self.assertEqual(json.loads(self.cli("list"))["secrets"], [])
         vault.save("DEMO_TOKEN", {"value": VALUE})
         self.assertIn(b"already-exists", self.cli("save", "DEMO_TOKEN", code=2))

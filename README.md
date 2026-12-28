@@ -163,7 +163,7 @@ Or say “Enable memory for this project.” At the first project task each sess
 
 ### Private secrets vault
 
-[Secrets vault](skills/secrets-vault/SKILL.md) lets an agent use a connection by name, in a conversation or a scheduled job. One entry holds the URL or host, port, user, password and token. The agent sees the address and never the password or token. No windows, no master password and nothing to configure. Say:
+[Secrets vault](skills/secrets-vault/SKILL.md) keeps tokens, passwords and full connection details outside your projects. The agent uses them by name, in a conversation or a scheduled job, instead of having them in code, `.env` files or prompts. One entry holds what a connection needs: URL or host, port, user, password, token. No windows, no master password and nothing to configure. Say:
 
 ```text
 Activează seiful. Vreau să citești un senzor din Home Assistant.
@@ -171,11 +171,28 @@ Activează seiful. Vreau să citești un senzor din Home Assistant.
 
 Or say “Activate the vault. I want you to read a Home Assistant sensor.” The prompts follow your language, Romanian or English.
 
-If something is missing, the agent gives you one command to paste into your own terminal. It asks only for the missing fields. Secrets are hidden, so the agent never sees it. It can also import a chosen entry from `.env`, or save a value you decide to give it in the conversation. That last route leaves the value in the conversation history and with the model provider.
+**How it works**
+
+1. **Prepare.** The agent creates the vault in `~/.ai-skills-secrets`, picks a name such as `HOMEASSISTANT` and fills in what it already knows, like the address.
+2. **Add the secret.** You paste one command from the agent into your own terminal. It asks only for the missing fields and hides secrets while you type.
+3. **Store.** The entry is saved outside the project, under your account.
+4. **Use.** The agent asks the vault to run a program with that name. Only that program receives the values, as environment variables such as `HOMEASSISTANT_TOKEN`. If it prints a secret, the vault masks it before the agent sees the output.
+
+**Ways to add a secret**
+
+| Way | What happens | Does the agent see it? |
+| --- | --- | --- |
+| Command in your terminal, recommended | You type it into a hidden prompt | No |
+| Import from `.env` | The vault copies the keys you choose. The `.env` file stays unchanged | No |
+| Tell the agent in the conversation | The agent hands it to the vault, usually through `inbox` | Yes. It stays in the conversation history and with the model provider |
+
+**The `inbox` folder.** `~/.ai-skills-secrets/inbox` is a brief stop for values you give the agent in the conversation. It writes them to a file such as `HOMEASSISTANT.txt`, and the vault stores them and deletes that file. This keeps the secret out of commands and terminal history. The folder is normally empty, and the terminal command never uses it. **A leftover `.txt` means the save did not finish and the secret is there in plain text.** Ask the agent to finish saving it, or delete the file.
 
 **Global or per project.** The agent guesses where an entry belongs, tells you and asks. Your Home Assistant is usually global. A customer's server or database stays with its project. Say “fă-l global” or “make it only for this project” and it moves, without typing the secret again. This prevents mix-ups and is no barrier against a hostile program.
 
-Values live under `~/.ai-skills-secrets`. They are encrypted for your account on Windows and with the host key for root on Linux with systemd 250+. **On macOS and for other Linux users they are unencrypted, with owner-only permissions.** Requires Python 3.9+. This prevents accidental exposure. It cannot stop a hostile program running under your account. See [scheduled jobs](skills/secrets-vault/references/scheduled.md) and [limits](skills/secrets-vault/references/storage.md).
+**Scheduled jobs.** The job contains only the entry's name, so you can replace a token without editing the job. It must run under the account that saved the secret. If the secret is missing, the job fails at once instead of waiting for an answer. See [scheduled jobs](skills/secrets-vault/references/scheduled.md).
+
+**Protection.** Secrets are encrypted for your account on Windows and with the host key for root on Linux with systemd 250+. **On macOS and for other Linux users they are unencrypted, with owner-only permissions.** Addresses and user names stay readable, also for the agent. The vault prevents accidental exposure. It cannot stop a hostile program running under your account, and masking misses a secret that a program has transformed. Requires Python 3.9+. See [storage and limits](skills/secrets-vault/references/storage.md).
 
 ### Can we take a node offline?
 

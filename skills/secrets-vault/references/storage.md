@@ -1,6 +1,6 @@
 # Storage and limits
 
-Each entry is one file under `.ai-skills-secrets` in the user's home directory, for example `secret-HOMEASSISTANT.json`. The vault is shared by all projects of that OS account. It is separate from project memory, which stores readable text and must never hold credentials.
+Each entry is one file under `.ai-skills-secrets` in the user's home directory, for example `secret-HOMEASSISTANT.json`. Global entries are used by all projects of that OS account. Entries tied to a project are in `projects/ID`, where the ID is derived from the folder path, with the path kept in `project.json`. Entries saved before project support are global. It is separate from project memory, which stores readable text and must never hold credentials.
 
 | System | Protection at rest |
 | --- | --- |
@@ -14,6 +14,8 @@ Start reports the method in use. A master password or a locked macOS Keychain wo
 
 - An encrypted vault normally cannot be read by another account or computer. A forced password reset on Windows can also make it unreadable. Keep the ability to issue a new token. The vault is not a backup. Exclude it from synchronization, Time Machine and unencrypted backups.
 - The helper refuses a home directory inside a Git repository, linked storage and, on Linux and macOS, permissions open to others. Do not weaken a check to continue.
+- The project limit is a guard against mistakes. It relies on the current folder or the `--project` argument, which any program can choose. Encryption is the same for all entries.
+- After a project folder is renamed, its entries no longer match. Find the old ID with `list --all`, then run `move NAME --project ID --to-project "NEW ROOT"`.
 - Names are stored in uppercase with underscores, so `my-router` becomes `MY_ROUTER`. Names that alter process startup, such as PATH, are refused. Secret fields have 4 to 4096 printable characters on one line. For a private key store the path to its file and, if needed, its passphrase.
 - Deleting an inbox file does not erase it from snapshots or the physical disk.
 - Output masking covers the exact value, Base64, URL and JSON forms and the Base64 of a stored user and password pair. It misses fragments, hashes and other transformations.

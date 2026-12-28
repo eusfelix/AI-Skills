@@ -173,6 +173,8 @@ Or say “Activate the vault. I want you to read a Home Assistant sensor.” The
 
 If something is missing, the agent gives you one command to paste into your own terminal. It asks only for the missing fields. Secrets are hidden, so the agent never sees it. It can also import a chosen entry from `.env`, or save a value you decide to give it in the conversation. That last route leaves the value in the conversation history and with the model provider.
 
+**Global or per project.** The agent guesses where an entry belongs, tells you and asks. Your Home Assistant is usually global. A customer's server or database stays with its project. Say “fă-l global” or “make it only for this project” and it moves, without typing the secret again. This prevents mix-ups and is no barrier against a hostile program.
+
 Values live under `~/.ai-skills-secrets`. They are encrypted for your account on Windows and with the host key for root on Linux with systemd 250+. **On macOS and for other Linux users they are unencrypted, with owner-only permissions.** Requires Python 3.9+. This prevents accidental exposure. It cannot stop a hostile program running under your account. See [scheduled jobs](skills/secrets-vault/references/scheduled.md) and [limits](skills/secrets-vault/references/storage.md).
 
 ### Can we take a node offline?
@@ -198,7 +200,7 @@ before any rollback that might affect new orders. Do not connect or write.
 
 For product-specific work, the skills link to vendor documentation and ask the agent to check the installed version and effective configuration. For an offline review, supply redacted examples and specify that no systems may be contacted.
 
-**Compare smaller models** · Try the [blind Romanian trials](evaluation/scenarios.md#blind-romanian-trials) with 114 synthetic tasks, at least two per skill. Export prompts separately from the answer key and compare the same model with optional routing on and off.
+**Compare smaller models** · Try the [blind Romanian trials](evaluation/scenarios.md#blind-romanian-trials) with 115 synthetic tasks, at least two per skill. Export prompts separately from the answer key and compare the same model with optional routing on and off.
 
 **Worked examples** · [Plan a Proxmox evacuation](skills/proxmox/references/advanced.md) · [Spot a misleading benchmark](skills/performance-engineering/references/advanced.md) · [Test a mixed-version rollback](skills/software-engineering/references/advanced.md)
 

@@ -38,15 +38,15 @@ class VaultTests(unittest.TestCase):
         self.addCleanup(patch.stop)
         self.folder = self.home / ".ai-skills-secrets"
 
-    def cli(self, *args, code=0, data=b""):
+    def cli(self, *args, code=0, data=b"", cwd=None):
         done = subprocess.run([sys.executable, "-I", "-B", str(SCRIPT), *args], env=self.env,
-                              input=data, capture_output=True, timeout=30)
+                              input=data, capture_output=True, timeout=30, cwd=cwd or self.home)
         self.assertEqual(done.returncode, code, done.stderr)
         self.assertNotIn(VALUE.encode(), done.stdout + done.stderr)
         return done.stdout + done.stderr
 
-    def python(self, source, *names, code=0):
-        return self.cli("run", *names, "--", sys.executable, "-c", source, code=code)
+    def python(self, source, *names, code=0, cwd=None):
+        return self.cli("run", *names, "--", sys.executable, "-c", source, code=code, cwd=cwd)
 
     def test_child_receives_value_and_output_is_masked(self):
         vault.save("DEMO_TOKEN", {"value": VALUE})
@@ -136,10 +136,10 @@ class VaultTests(unittest.TestCase):
     def test_missing_damaged_and_removed(self):
         reply = json.loads(self.python("print('ran')", "DEMO_TOKEN", code=125))
         self.assertEqual(reply["error"], "not-found:DEMO_TOKEN")
-        self.assertRegex(reply["user_add_command"], r"""vault\.py["']? add DEMO_TOKEN$""")
+        self.assertIn("prepare", reply["next"])
         self.assertEqual(json.loads(self.cli("list"))["secrets"], [])
         vault.save("DEMO_TOKEN", {"value": VALUE})
-        self.assertIn(b"already-exists", self.cli("save", "DEMO_TOKEN", code=2))
+        self.assertIn(b"already-exists", self.cli("save", "DEMO_TOKEN", "--global", code=2))
         path = self.folder / "secret-DEMO_TOKEN.json"
         record = json.loads(path.read_text())
         # A blob moved under another name must not be accepted.
@@ -170,7 +170,7 @@ class VaultTests(unittest.TestCase):
         waiting = Path(first["inbox"]) / "DEMO_TOKEN.txt"
         waiting.write_bytes(b"\xef\xbb\xbf" + VALUE.encode() + b"\r\n")
         self.assertEqual(json.loads(self.cli("list"))["unsaved_inbox_files"], ["DEMO_TOKEN"])
-        self.assertTrue(json.loads(self.cli("save", "DEMO_TOKEN"))["saved"]["usable"])
+        self.assertTrue(json.loads(self.cli("save", "DEMO_TOKEN", "--global"))["saved"]["usable"])
         self.assertFalse(waiting.exists())
         self.assertEqual(vault.load("DEMO_TOKEN")[0]["value"], VALUE)
         self.assertEqual([r["name"] for r in json.loads(self.cli("start"))["secrets"]], ["DEMO_TOKEN"])
@@ -183,11 +183,13 @@ class VaultTests(unittest.TestCase):
     def test_entry_holds_every_connection_field(self):
         password = "synthetic pass:word"
         self.assertIn(b"secret-value-in-command",
-                      self.cli("prepare", "nas", "--type", "server", "--set", "password=x", code=2))
-        plan = json.loads(self.cli("prepare", "nas", "--type", "server", "--set", "host=192.0.2.7",
+                      self.cli("prepare", "nas", "--global", "--type", "server", "--set", "password=x", code=2))
+        plan = json.loads(self.cli("prepare", "nas", "--global", "--type", "server", "--set", "host=192.0.2.7",
                                    "--set", "port=8443"))
         self.assertEqual((plan["prepared"], plan["hidden"]), ("NAS", ["password"]))
-        self.assertEqual(json.loads(self.cli("list"))["waiting_for_user"], ["NAS"])
+        waiting, = json.loads(self.cli("list"))["waiting_for_user"]
+        self.assertEqual(waiting["name"], "NAS")
+        self.assertRegex(waiting["user_add_command"], r"""vault\.py["']? add NAS$""")
         self.cli("save", "nas", "--stdin", code=2, data=b"user=admin\n")
         self.cli("save", "nas", "--stdin", data=f"user=admin\r\npassword={password}\r\n".encode())
         text = self.cli("list")
@@ -214,13 +216,77 @@ class VaultTests(unittest.TestCase):
             self.python("print(1)", item, code=125)
         self.python("print(1)", "NAS", "NAS.host", code=125)
 
+    def projects(self):
+        folders = [self.home / "work" / name for name in ("client one", "client two")]
+        for folder in folders:
+            (folder / "sub").mkdir(parents=True)
+        return folders
+
+    def test_project_entries_stay_apart_and_jobs_name_their_project(self):
+        first, second = self.projects()
+        self.assertIn(b"choose-global-or-project", self.cli("prepare", "db", "--type", "login", code=2))
+        for folder, password in ((first, "synthetic-one"), (second, "synthetic-two")):
+            self.cli("prepare", "db", "--project", str(folder), "--type", "login", "--set", "user=app")
+            self.cli("save", "db", "--stdin", data=f"password={password}".encode(), cwd=folder)
+        show = "import os; print(os.environ['DB_PASSWORD'][::-1])"
+        self.assertEqual(self.python(show, "db", cwd=first / "sub").strip(), b"eno-citehtnys")
+        self.assertEqual(self.python(show, "db", cwd=second).strip(), b"owt-citehtnys")
+        # Outside a project nothing is guessed, and a job works from any folder.
+        self.assertIn(b"belongs-to-another-project:DB", self.python(show, "db", code=125))
+        output = self.cli("run", "--project", str(second), "db", "--", sys.executable, "-c", show)
+        self.assertEqual(output.strip(), b"owt-citehtnys")
+        listing = json.loads(self.cli("list", cwd=first))
+        self.assertEqual([Path(r["project"]) for r in listing["secrets"]], [first])
+        self.assertEqual(listing["entries_in_other_projects"], 1)
+        self.assertEqual(len(json.loads(self.cli("list", "--all"))["secrets"]), 2)
+        # The nearest entry wins over a global one of the same name.
+        vault.save("DB", {"user": "app", "password": "synthetic-all"})
+        self.assertEqual(self.python(show, "db", cwd=first).strip(), b"eno-citehtnys")
+        self.assertEqual(self.python(show, "db").strip(), b"lla-citehtnys")
+        (first / "leak.txt").write_text("synthetic-two")
+        found, = json.loads(self.cli("scan", "--root", str(first), code=1))["found"]
+        self.assertEqual((found["name"], Path(found["project"])), ("DB.password", second))
+
+    def test_move_keeps_the_secret(self):
+        first, second = self.projects()
+        vault.save("SERVER", {"host": "192.0.2.1", "password": VALUE})
+        row = json.loads(self.cli("move", "server", "--to-project", str(first)))
+        self.assertEqual((row["scope"], Path(row["project"])), ("project", first))
+        self.assertIn(b"belongs-to-another-project", self.python("print(1)", "server", code=125, cwd=second))
+        self.python("import os; assert os.environ['SERVER_PASSWORD']", "server", cwd=first)
+        self.assertIn(b"already-there", self.cli("move", "server", "--to-project", str(first), cwd=first, code=2))
+        # A renamed project folder can be repaired through its old ID.
+        renamed = first.with_name("renamed")
+        first.rename(renamed)
+        self.cli("move", "server", "--project", row["project_id"], "--to-project", str(renamed))
+        self.python("print(1)", "server", cwd=renamed)
+        self.cli("move", "server", "--to-global", cwd=renamed)
+        self.assertEqual(vault.load("SERVER")[0]["password"], VALUE)
+        # Never overwrite an entry with the same name.
+        vault.save("SERVER", {"password": "synthetic-other"}, vault.open_project(str(second)))
+        self.assertIn(b"already-exists", self.cli("move", "server", "--to-global", cwd=second, code=2))
+        # An entry the user has not filled in yet can move too and gets a new command.
+        self.cli("prepare", "ftp", "--global", "--type", "server")
+        row = json.loads(self.cli("move", "ftp", "--to-project", str(second)))
+        self.assertTrue(row["user_add_command"].endswith(f" add FTP --project {row['project_id']}"), row)
+        for bad in (str(self.home), str(self.home.parent), str(self.folder), str(self.home / "missing")):
+            self.cli("prepare", "bad", "--project", bad, code=2)
+
+    def test_entries_from_the_first_release_stay_global(self):
+        vault.save("DEMO_TOKEN", {"value": VALUE})
+        record = json.loads((self.folder / "secret-DEMO_TOKEN.json").read_text())
+        self.assertEqual(record["version"], 1)
+        self.assertNotIn("project", record)
+        row, = json.loads(self.cli("list"))["secrets"]
+        self.assertEqual(row["scope"], "global")
+
     def test_presets_custom_and_unknown_fields(self):
         for kind, text in vault.TYPES.items():
             self.assertTrue(vault.parse_plan(text), kind)
         for bad in ("", "a++b", "token=x", "value+user", "user+user", "Host", "a:other"):
             with self.subTest(fields=bad), self.assertRaises(vault.Refused):
                 vault.parse_plan(bad)
-        plan = json.loads(self.cli("prepare", "HOOK", "--fields", "region=eu+webhook_url+extra:optional"))
+        plan = json.loads(self.cli("prepare", "HOOK", "--global", "--fields", "region=eu+webhook_url+extra:optional"))
         self.assertEqual(plan["hidden"], ["webhook_url", "extra"])
         self.cli("save", "HOOK", "--stdin", data=b"webhook_url=https://example.test/x?key=synthetic")
         self.assertEqual(vault.load("HOOK")[0],
@@ -240,10 +306,10 @@ class VaultTests(unittest.TestCase):
         self.assertEqual(listing["available"], ["API_KEY", "BASE_URL", "EMPTY"])
         self.assertEqual(json.loads(self.cli("list"))["secrets"], [])
         # A failing entry must prevent a partial import.
-        self.cli("import", "--file", str(source), "API_KEY", "EMPTY", code=2)
+        self.cli("import", "--global", "--file", str(source), "API_KEY", "EMPTY", code=2)
         self.assertEqual(json.loads(self.cli("list"))["secrets"], [])
-        self.cli("import", "--file", str(source), "API_KEY:DEMO_KEY", "BASE_URL")
-        self.cli("import", "--file", str(source), "API_KEY:SHOP.token", "BASE_URL:SHOP.url")
+        self.cli("import", "--global", "--file", str(source), "API_KEY:DEMO_KEY", "BASE_URL")
+        self.cli("import", "--global", "--file", str(source), "API_KEY:SHOP.token", "BASE_URL:SHOP.url")
         self.assertEqual(vault.load("SHOP")[0], {"token": VALUE, "url": "http://192.0.2.1/part"})
         self.assertEqual(vault.load("DEMO_KEY")[0]["value"], VALUE)
         self.assertEqual(vault.load("BASE_URL")[0]["value"], "http://192.0.2.1/part")
@@ -257,7 +323,7 @@ class VaultTests(unittest.TestCase):
         self.assertTrue(json.loads(self.cli("scan", "--root", str(project)))["clean"])
         (project / "note.md").write_bytes(b"x " + base64.b64encode(VALUE.encode()))
         result = json.loads(self.cli("scan", "--root", str(project), code=1))
-        self.assertEqual(result["found"], [{"file": "note.md", "name": "DEMO_TOKEN"}])
+        self.assertEqual(result["found"], [{"file": "note.md", "name": "DEMO_TOKEN", "scope": "global"}])
 
     def test_token_expiry_warns_but_does_not_block(self):
         def jwt(expiry):
@@ -359,7 +425,7 @@ class VaultTests(unittest.TestCase):
 
         hidden = "(nu se vede când scrii): ".encode()
         self.cli("start", "--lang", "ro")
-        self.cli("prepare", "homeassistant", "--type", "home-assistant")
+        self.cli("prepare", "homeassistant", "--global", "--type", "home-assistant")
         code, seen = terminal(["homeassistant"], ("Adresa (URL): ".encode(), "192.0.2.1"),
                               ("Adresa (URL): ".encode(), "http://192.0.2.1:8123"), (hidden, "x"),
                               (hidden, "synthetic-token-1"))
@@ -377,6 +443,13 @@ class VaultTests(unittest.TestCase):
         self.assertEqual(code, 0, seen)
         self.assertNotIn(b"synthetic-token", seen)
         self.assertEqual(vault.load("HOMEASSISTANT")[0], {**saved, "url": "http://192.0.2.2:8123"})
+        project = self.home / "client"
+        project.mkdir()
+        scope = json.loads(self.cli("prepare", "panel", "--project", str(project)))["project_id"]
+        code, seen = terminal(["PANEL", "--project", scope], (hidden, "synthetic-panel"))
+        self.assertEqual(code, 0, seen)
+        self.assertIn("PANEL: doar pentru proiectul".encode(), seen)
+        self.assertEqual(vault.load("PANEL", scope)[0], {"value": "synthetic-panel"})
         self.cli("start", "--lang", "en")
         number = str(list(vault.TYPES).index("ssh-key") + 1)
         code, seen = terminal([], (b"HOMEASSISTANT): ", "my server"), (b"Number: ", "99"), (b"Number: ", number),

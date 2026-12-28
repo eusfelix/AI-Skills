@@ -5,7 +5,7 @@
 3. Prepare the entry, with the address if the user mentioned it, and give the user the returned command.
 
 ```text
-python -I -B "VAULT" prepare homeassistant --type home-assistant --set url=http://homeassistant.local:8123
+python -I -B "VAULT" prepare homeassistant --global --type home-assistant --set url=http://homeassistant.local:8123
 ```
 
    Plain HTTP exposes the token to the local network. Prefer HTTPS, and never use HTTP over the internet.

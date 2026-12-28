@@ -8,6 +8,7 @@ the standard library module of the same name.
 import argparse
 import base64
 import getpass
+import hashlib
 import json
 import locale
 import os
@@ -29,6 +30,7 @@ NAME = re.compile(r"[A-Z][A-Z0-9_]{1,63}")
 RESERVED = re.compile(r"(?:LD_|DYLD_|PYTHON|BASH_).*|PATH|PATHEXT|HOME|USERPROFILE|ENV|IFS|SHELL|"
                       r"COMSPEC|SYSTEMROOT|WINDIR|TEMP|TMP|TMPDIR|NODE_OPTIONS|PERL5OPT|RUBYOPT")
 FIELD = re.compile(r"[a-z][a-z0-9_]{0,31}")
+PROJECT_ID = re.compile(r"[0-9a-f]{12}")
 # Fields an agent may see. Any other field, including an unknown one, is secret.
 VISIBLE = frozenset(("url", "host", "port", "user", "database", "path", "key_file", "email",
                      "domain", "region", "bucket", "account", "client_id", "tenant", "topic"))
@@ -61,6 +63,8 @@ TEXT = {
         "hidden": "hidden",
         "optional": "optional, Enter skips it",
         "keep": "Enter keeps the current one",
+        "global": "{}: available in all your projects.",
+        "project": "{}: only for the project {}.",
         "replace": "{} already exists. Change it? [y/N]: ",
         "saved": "Saved {}. You can return to the agent.",
         "retry": "Not accepted. ",
@@ -87,6 +91,8 @@ TEXT = {
         "hidden": "nu se vede când scrii",
         "optional": "opțional, Enter sare peste",
         "keep": "Enter păstrează valoarea actuală",
+        "global": "{}: disponibil în toate proiectele tale.",
+        "project": "{}: doar pentru proiectul {}.",
         "replace": "{} există deja. Îl modific? [d/N]: ",
         "saved": "Am salvat {}. Te poți întoarce la agent.",
         "retry": "Nu e bun. ",
@@ -164,10 +170,108 @@ def canonical(name):
     return name
 
 
-def location(name, create=False, kind="secret"):
+def project_id(path):
+    """Identify a project by its resolved folder. An ID also accepts a folder that has moved."""
+    if PROJECT_ID.fullmatch(path) and info(store() / "projects" / path / "project.json"):
+        return path
+    folder = Path(path).expanduser().resolve()
+    require(folder.is_dir(), "project-folder-not-found")
+    home = Path.home().resolve()
+    require(folder != home and folder not in home.parents and not folder.is_relative_to(store()),
+            "choose-a-project-folder")
+    return identify(folder)
+
+
+def identify(folder):
+    return hashlib.sha256(os.path.normcase(str(folder)).encode("utf-8", "surrogatepass")).hexdigest()[:12]
+
+
+def project_path(scope):
+    try:
+        path = json.loads(read_text(store() / "projects" / scope / "project.json"))["path"]
+        require(type(path) is str, "damaged-project")
+        return path
+    except (ValueError, KeyError, TypeError):
+        raise Refused("damaged-project") from None
+
+
+def place(scope, create=None):
+    """Return the folder of a scope. None means global, for every project of this account."""
+    base = store(create is not None)
+    if scope is None:
+        return base
+    folder = base / "projects" / scope
+    if create:
+        for path in (folder.parent, folder):
+            path.mkdir(mode=0o700, exist_ok=True)
+        if info(folder / "project.json") is None:
+            replace_file(folder / "project.json", json.dumps({"path": create}).encode("ascii"))
+    for path in (folder.parent, folder):
+        entry = info(path)
+        require(entry is None or plain(entry) and stat.S_ISDIR(entry.st_mode), "unsafe-storage-directory")
+        require(WINDOWS or entry is None or entry.st_uid == os.getuid() and not entry.st_mode & 0o077,
+                "private-directory-required")
+    return folder
+
+
+def location(name, scope=None, kind="secret"):
     require(name == canonical(name), "invalid-name")
     # The prefix also keeps names such as CON away from Windows device files.
-    return store(create) / f"{kind}-{name}.json"
+    return place(scope) / f"{kind}-{name}.json"
+
+
+def scopes(project=None):
+    """List where to look, nearest first. A scheduled job names its project explicitly."""
+    if project:
+        return [project_id(project), None]
+    try:
+        current = Path.cwd().resolve()
+    except OSError:
+        return [None]
+    known = (identify(folder) for folder in (current, *current.parents))
+    return [scope for scope in known if info(place(scope) / "project.json")] + [None]
+
+
+def all_scopes():
+    folders = (store() / "projects").glob("*/project.json")
+    return [None] + sorted(path.parent.name for path in folders if PROJECT_ID.fullmatch(path.parent.name))
+
+
+def find(name, project=None, kinds=("secret",)):
+    """Return the scope that holds a name. An entry of another project is never used silently."""
+    for scope in scopes(project):
+        if any(info(location(name, scope, kind)) is not None for kind in kinds):
+            return scope
+    for scope in all_scopes():
+        if any(info(location(name, scope, kind)) is not None for kind in kinds):
+            raise Refused(f"belongs-to-another-project:{name}")
+    raise Missing(name)
+
+
+def open_project(path):
+    """Return the scope of a project folder and register it on first use."""
+    scope = project_id(path)
+    if scope != path:
+        place(scope, create=str(Path(path).expanduser().resolve()))
+    return scope
+
+
+def target_scope(args, name):
+    """Use the requested place, else that of the existing or prepared entry."""
+    if args.project:
+        return open_project(args.project)
+    if args.everywhere:
+        return None
+    try:
+        return find(name, None, ("pending", "secret"))
+    except Missing:
+        raise Refused("choose-global-or-project") from None
+
+
+def scope_row(scope):
+    if scope is None:
+        return {"scope": "global"}
+    return {"scope": "project", "project": project_path(scope), "project_id": scope}
 
 
 def dpapi(data, name, protect):
@@ -264,10 +368,11 @@ def token_expiry(value):
         return None
 
 
-def save(name, fields):
+def save(name, fields, scope=None):
     """Encrypt the secret fields together. Keep the others readable for the agent."""
     require(fields and len(fields) <= MAX_FIELDS, "invalid-fields")
-    path = location(name, create=True)
+    store(create=True)
+    path = location(name, scope)
     secret = {field: value for field, value in fields.items() if field not in VISIBLE}
     scheme, data = protect(name, json.dumps(secret).encode("ascii"))
     expiries = [expiry for expiry in map(token_expiry, secret.values()) if expiry]
@@ -276,13 +381,13 @@ def save(name, fields):
               "visible": {field: value for field, value in fields.items() if field in VISIBLE},
               "data": base64.b64encode(data).decode("ascii")}
     replace_file(path, json.dumps(record).encode("ascii"))
-    require(load(name)[0] == fields, "verification-failed")
-    location(name, kind="pending").unlink(missing_ok=True)
-    note("save", [name])
+    require(load(name, scope)[0] == fields, "verification-failed")
+    location(name, scope, "pending").unlink(missing_ok=True)
+    note("save", [name], **log_scope(scope))
 
 
-def load(name):
-    path = location(name)
+def load(name, scope=None):
+    path = location(name, scope)
     entry = info(path)
     if entry is None:
         raise Missing(name)
@@ -317,12 +422,13 @@ def secrets_in(name, fields):
     return masks
 
 
-def select(item):
+def select(item, project=None):
     """Resolve NAME[.FIELD][:VARIABLE] to variables for a child process."""
     source, _, target = item.partition(":")
     name, _, field = source.partition(".")
     name = canonical(name)
-    fields, record = load(name)
+    scope = find(name, project)
+    fields, record = load(name, scope)
     prefix = target or name
     if field:
         require(field in fields, f"unknown-field:{name}")
@@ -330,22 +436,27 @@ def select(item):
     else:
         variables = {prefix if f == "value" else f"{prefix}_{f.upper()}": v for f, v in fields.items()}
     require(all(NAME.fullmatch(v) and not RESERVED.fullmatch(v) for v in variables), "invalid-variable")
-    return name, variables, secrets_in(name, fields), record
+    return name, variables, secrets_in(name, fields), record, scope
 
 
-def add_command(name):
-    """Build the line a user can paste into their own terminal."""
+def add_command(name, scope=None):
+    """Build the line a user can paste into their own terminal, from any folder."""
     stable = store() / "vault.py"
     script = stable if info(stable) else Path(__file__).resolve()
+    ending = f" add {name}" + (f" --project {scope}" if scope else "")
     if WINDOWS:
         def show(text):
             return f'"{text}"' if re.search(r"[^\w\\:.~-]", text) else text
         # A quoted program needs different syntax in cmd and PowerShell, so prefer the launcher.
         python = "py -3" if shutil.which("py") else "python" if shutil.which("python") else show(sys.executable)
-        return f"{python} {show(str(script))} add {name}"
+        return f"{python} {show(str(script))}{ending}"
     if script == stable:
-        return f"python3 ~/.ai-skills-secrets/vault.py add {name}"
-    return f"python3 {shlex.quote(str(script))} add {name}"
+        return f"python3 ~/.ai-skills-secrets/vault.py{ending}"
+    return f"python3 {shlex.quote(str(script))}{ending}"
+
+
+def log_scope(scope):
+    return {"project": scope} if scope else {}
 
 
 def note(action, names, **details):
@@ -399,17 +510,17 @@ def parse_plan(text):
     return plan
 
 
-def find_plan(name):
+def find_plan(name, scope):
     """Use what the agent prepared, otherwise the fields of the existing entry."""
-    path = location(name, kind="pending")
+    path = location(name, scope, "pending")
     if info(path) is not None:
         try:
             plan = json.loads(read_text(path))
             return [{"field": s["field"], "default": s["default"], "optional": s["optional"]} for s in plan]
         except (ValueError, KeyError, TypeError):
             raise Refused(f"damaged-plan:{name}") from None
-    if info(location(name)) is not None:
-        return [{"field": field, "default": None, "optional": False} for field in load(name)[0]]
+    if info(location(name, scope)) is not None:
+        return [{"field": field, "default": None, "optional": False} for field in load(name, scope)[0]]
     return None
 
 
@@ -426,26 +537,49 @@ def visible_settings(items):
 def prepare(args):
     """Describe the needed fields so that the user is asked only for what is missing."""
     name, settings = canonical(args.name), visible_settings(args.set)
+    scope = target_scope(args, name)
     if args.type or args.fields:
         plan = parse_plan(args.fields or TYPES[args.type])
     else:
-        plan = find_plan(name) or parse_plan(TYPES["token"])
+        plan = find_plan(name, scope) or parse_plan(TYPES["token"])
     require(settings.keys() <= {step["field"] for step in plan}, "unknown-field")
     for step in plan:
         step["default"] = settings.get(step["field"], step["default"])
-    replace_file(location(name, create=True, kind="pending"), json.dumps(plan).encode("ascii"))
-    return {"prepared": name, "fields": [step["field"] for step in plan],
+    store(create=True)
+    replace_file(location(name, scope, "pending"), json.dumps(plan).encode("ascii"))
+    return {"prepared": name, **scope_row(scope), "fields": [step["field"] for step in plan],
             "hidden": [step["field"] for step in plan if step["field"] not in VISIBLE],
-            "user_add_command": add_command(name), "inbox_file": str(store() / "inbox" / f"{name}.txt")}
+            "user_add_command": add_command(name, scope), "inbox_file": str(store() / "inbox" / f"{name}.txt")}
 
 
 def update(args):
     """Change visible fields without asking for the secret again."""
     name = canonical(args.name)
-    fields, settings = load(name)[0], visible_settings(args.set)
+    scope = find(name, args.project)
+    fields, settings = load(name, scope)[0], visible_settings(args.set)
     require(settings and settings.keys() <= fields.keys(), f"unknown-field:{name}")
-    save(name, {**fields, **settings})
-    return {"updated": describe(name)}
+    save(name, {**fields, **settings}, scope)
+    return {"updated": describe(name, scope)}
+
+
+def move(args):
+    """Move an entry, or one still being prepared, without entering its secret again."""
+    name = canonical(args.name)
+    kinds = ("secret", "pending")
+    source = find(name, args.project, kinds)
+    target = None if args.to_global else open_project(args.to_project)
+    require(source != target, "already-there")
+    require(all(info(location(name, target, kind)) is None for kind in kinds), f"already-exists:{name}")
+    if info(location(name, source)) is not None:
+        load(name, source)  # Refuse to move something that could not be used afterwards.
+    for kind in kinds:
+        if info(location(name, source, kind)) is not None:
+            os.replace(location(name, source, kind), location(name, target, kind))
+    note("move", [name], **log_scope(target))
+    result = {"moved": name, **scope_row(target)}
+    if info(location(name, target, "pending")) is not None:
+        result["user_add_command"] = add_command(name, target)
+    return result
 
 
 def language():
@@ -498,17 +632,19 @@ def add(args):
     require(sys.stdin.isatty() and sys.stdout.isatty(), "interactive-terminal-required")
     text = TEXT[language()]
     name = canonical(args.name) if args.name else ask(text, text["name"], canonical)
+    scope = project_id(args.project) if args.project else None
+    print(text["project"].format(name, project_path(scope)) if scope else text["global"].format(name))
     current = {}
-    if info(location(name)) is not None:
+    if info(location(name, scope)) is not None:
         answer = input(text["replace"].format(name)).strip().lower()
         require(answer in ("y", "yes", "d", "da"), "kept-existing")
         try:
-            current = load(name)[0]
+            current = load(name, scope)[0]
         except Refused:
             pass  # An unreadable entry can still be replaced in full.
-    plan = parse_plan(TYPES[args.type]) if args.type else find_plan(name) if current else None
-    if plan is None and info(location(name, kind="pending")) is not None:
-        plan = find_plan(name)
+    plan = parse_plan(TYPES[args.type]) if args.type else find_plan(name, scope) if current else None
+    if plan is None and info(location(name, scope, "pending")) is not None:
+        plan = find_plan(name, scope)
     if plan is None and not args.name:
         kinds = list(TYPES)
         print(text["type"])
@@ -525,7 +661,7 @@ def add(args):
         value = ask_field(text, step, current.get(step["field"]))
         if value:
             fields[step["field"]] = value
-    save(name, fields)
+    save(name, fields, scope)
     print(text["saved"].format(name))
 
 
@@ -539,13 +675,13 @@ def read_text(path, limit=1024**2):
         raise Refused("file-is-not-utf8") from None
 
 
-def check_new(name, replace):
-    require(info(location(name)) is None or replace, f"already-exists:{name} use --replace")
+def check_new(name, scope, replace):
+    require(info(location(name, scope)) is None or replace, f"already-exists:{name} use --replace")
 
 
-def describe(name, record=None):
-    record = record or load(name)[1]
-    row = {"name": name, "usable": True, "visible": record["visible"],
+def describe(name, scope=None, record=None):
+    record = record or load(name, scope)[1]
+    row = {"name": name, **scope_row(scope), "usable": True, "visible": record["visible"],
            "hidden": [field for field in record["order"] if field not in VISIBLE],
            "protection": record["scheme"], "saved": time.strftime("%Y-%m-%d", time.localtime(record["saved"]))}
     if record["expires"]:
@@ -574,12 +710,13 @@ def start(args):
     return {"ready": True, "scheduler_python": str(scheduler), "language": language(),
             "vault": str(stable), "inbox": str(folder / "inbox"), "python": sys.executable,
             "protection": scheme, "encrypted": scheme != "file",
-            "user_add_command": add_command("NAME"), **list_secrets(None)}
+            **list_secrets(args)}
 
 
 def save_secret(args):
     name = canonical(args.name)
-    check_new(name, args.replace)
+    scope = target_scope(args, name)
+    check_new(name, scope, args.replace)
     inbox = store(create=True) / "inbox" / f"{name}.txt"
     if args.stdin:
         raw = sys.stdin.buffer.read(65537)
@@ -590,7 +727,7 @@ def save_secret(args):
             raise Refused("input-is-not-utf8") from None
     else:
         content = read_text(inbox, 65536)
-    plan = find_plan(name) or parse_plan(TYPES["token"])
+    plan = find_plan(name, scope) or parse_plan(TYPES["token"])
     if [step["field"] for step in plan] == ["value"]:
         fields = {"value": check("value", content)}
     else:
@@ -606,10 +743,10 @@ def save_secret(args):
             require(value or step["optional"], f"missing-field:{step['field']}")
             if value:
                 fields[step["field"]] = check(step["field"], value)
-    save(name, fields)
+    save(name, fields, scope)
     if not args.stdin:
         inbox.unlink()
-    return {"saved": describe(name)}
+    return {"saved": describe(name, scope)}
 
 
 def import_file(args):
@@ -630,42 +767,55 @@ def import_file(args):
         name, field = canonical(name), field or "value"
         require(key in entries, "key-not-in-file")
         require(FIELD.fullmatch(field) and field not in chosen.get(name, {}), "invalid-fields")
-        check_new(name, args.replace)
         chosen.setdefault(name, {})[field] = check(field, entries[key])
     require(all("value" not in f or len(f) == 1 for f in chosen.values()), "invalid-fields")
+    places = {name: target_scope(args, name) for name in chosen}
+    for name, scope in places.items():
+        check_new(name, scope, args.replace)
     for name, fields in chosen.items():
-        save(name, fields)
-    return {"imported": [describe(name) for name in chosen], "source": "unchanged"}
+        save(name, fields, places[name])
+    return {"imported": [describe(name, scope) for name, scope in places.items()], "source": "unchanged"}
 
 
-def list_secrets(_args):
-    folder = store()
-    rows = []
-    for path in sorted(folder.glob("secret-*.json")) if info(folder) else []:
-        name = path.name[len("secret-"):-len(".json")]
-        try:
-            rows.append(describe(name))
-        except (Refused, OSError) as error:
-            rows.append({"name": name, "usable": False,
-                         "error": str(error) if isinstance(error, Refused) else "storage-failure"})
+def names_in(scope, kind="secret"):
+    folder = place(scope)
+    return sorted(path.stem.replace(f"{kind}-", "", 1) for path in folder.glob(f"{kind}-*.json"))
+
+
+def list_secrets(args):
+    """Show entries usable from here. Entries of other projects are only counted."""
+    everything = getattr(args, "all", False)
+    near = all_scopes() if everything else scopes(args.project)
+    rows, waiting = [], []
+    for scope in near:
+        for name in names_in(scope):
+            try:
+                rows.append(describe(name, scope))
+            except (Refused, OSError) as error:
+                rows.append({"name": name, **scope_row(scope), "usable": False,
+                             "error": str(error) if isinstance(error, Refused) else "storage-failure"})
+        waiting += [{"name": name, **scope_row(scope), "user_add_command": add_command(name, scope)}
+                    for name in names_in(scope, "pending")]
     result = {"secrets": rows}
-    waiting = {"waiting_for_user": folder.glob("pending-*.json"),
-               "unsaved_inbox_files": (folder / "inbox").glob("*.txt")}
-    for label, paths in waiting.items():
-        names = sorted(path.stem.replace("pending-", "", 1) for path in paths)
-        if names:
-            result[label] = names
+    if waiting:
+        result["waiting_for_user"] = waiting
+    hidden = sum(len(names_in(scope)) for scope in all_scopes() if scope not in near)
+    if hidden:
+        result["entries_in_other_projects"] = hidden
+    inbox = sorted(path.stem for path in (store() / "inbox").glob("*.txt"))
+    if inbox:
+        result["unsaved_inbox_files"] = inbox
     return result
 
 
 def remove(args):
     name = canonical(args.name)
-    paths = [location(name, kind=kind) for kind in ("secret", "pending")]
-    require(any(info(path) is not None for path in paths), f"not-found:{name}")
-    for path in paths:
-        path.unlink(missing_ok=True)
-    note("remove", [name])
-    return {"removed": name}
+    scope = find(name, args.project, ("secret", "pending"))
+    row = scope_row(scope)
+    for kind in ("secret", "pending"):
+        location(name, scope, kind).unlink(missing_ok=True)
+    note("remove", [name], **log_scope(scope))
+    return {"removed": name, **row}
 
 
 def scan(args):
@@ -674,14 +824,16 @@ def scan(args):
     require(root.is_dir(), "folder-not-found")
     folder = store()
     require(folder != root and folder not in root.parents, "choose-a-project-folder")
-    values, skipped = {}, []
-    for path in folder.glob("secret-*.json"):
-        name = path.name[len("secret-"):-len(".json")]
-        try:
-            values.update(secrets_in(name, load(name)[0]))
-        except Refused:
-            skipped.append(name)
-    finder = Redactor(values) if values else None
+    finders, skipped = [], []
+    for scope in all_scopes():
+        values = {}
+        for name in names_in(scope):
+            try:
+                values.update(secrets_in(name, load(name, scope)[0]))
+            except Refused:
+                skipped.append(name)
+        if values:
+            finders.append((scope_row(scope), Redactor(values)))
     found, checked, unread = [], 0, 0
     for parent, folders, files in os.walk(root):
         folders[:] = [f for f in folders if f != ".git" and Path(parent, f) != folder]
@@ -697,8 +849,10 @@ def scan(args):
                 unread += 1
                 continue
             checked += 1
-            names = {finder.patterns[m].decode()[1:-1] for m in finder.regex.findall(content)} if finder else ()
-            found += [{"file": path.relative_to(root).as_posix(), "name": name} for name in sorted(names)]
+            for row, finder in finders:
+                names = {finder.patterns[match].decode()[1:-1] for match in finder.regex.findall(content)}
+                file = path.relative_to(root).as_posix()
+                found += [{"file": file, "name": name, **row} for name in sorted(names)]
     return {"clean": not (found or skipped), "found": found[:100], "found_count": len(found),
             "files_checked": checked, "files_skipped": unread, "secrets_skipped": skipped}
 
@@ -773,16 +927,17 @@ def report(message, output=None):
         print(line, file=sys.stderr, flush=True)
 
 
-def run(items, command, output=None):
+def run(items, command, output=None, project=None):
     require(items and command, "usage: run NAME[.FIELD][:VARIABLE] ... -- program [arguments]")
-    names, variables, masks = [], {}, {}
+    names, variables, masks, used = [], {}, {}, set()
     for item in items:
-        name, exposed, hidden, record = select(item)
+        name, exposed, hidden, record, scope = select(item, project)
         require(not variables.keys() & exposed.keys(), "duplicate-variable")
         names.append(name)
+        used.add(scope)
         variables.update(exposed)
         masks.update(hidden)
-        warning = describe(name, record).get("warning")
+        warning = describe(name, scope, record).get("warning")
         if warning:
             report({"warning": f"{warning}:{name}"}, output)
     program = shutil.which(command[0])
@@ -793,6 +948,8 @@ def run(items, command, output=None):
                              creationflags=subprocess.CREATE_NO_WINDOW if WINDOWS and sys.stdout is None else 0)
     targets = [output or getattr(stream, "buffer", None) for stream in (sys.stdout, sys.stderr)]
     details = {"program": os.path.basename(program), "pid": child.pid}
+    if used != {None}:
+        details["projects"] = sorted(scope for scope in used if scope)
     note("run", names, **details)
     threads = [threading.Thread(target=relay, args=(source, target, Redactor(masks)))
                for source, target in zip((child.stdout, child.stderr), targets)]
@@ -813,22 +970,27 @@ def run(items, command, output=None):
 
 def main(argv):
     if argv[:1] == ["run"]:
-        items, output = [], None
+        items, output, project = [], None, None
         try:
-            usage = "usage: run [--output FILE] NAME[.FIELD][:VARIABLE] ... -- program [arguments]"
+            usage = ("usage: run [--project FOLDER] [--output FILE] NAME[.FIELD][:VARIABLE] ... "
+                     "-- program [arguments]")
             require("--" in argv, usage)
             split = argv.index("--")
             items, command = argv[1:split], argv[split + 1:]
-            if items[:1] == ["--output"]:
-                require(len(items) > 2, usage)
-                output = open(items[1], "ab")
-                items = items[2:]
-            return run(items, command, output)
+            options = {}
+            while items and items[0].startswith("--"):
+                require(items[0] in ("--output", "--project") and items[0] not in options and len(items) > 2,
+                        usage)
+                options[items[0]], items = items[1], items[2:]
+            project = options.get("--project")
+            if "--output" in options:
+                output = open(options["--output"], "ab")
+            return run(items, command, output, project)
         except (Refused, OSError) as error:
             reply = {"error": str(error) if isinstance(error, Refused) else "cannot-start-or-read"}
             note("refused", [i for i in items if re.fullmatch(r"[A-Za-z0-9_.:-]{1,160}", i)], **reply)
             if isinstance(error, Missing):
-                reply["user_add_command"] = add_command(error.name)
+                reply["next"] = "run prepare for this name and give the user the command it returns"
             report(reply, output)
             return RUN_FAILED
         finally:
@@ -836,10 +998,12 @@ def main(argv):
                 output.close()
 
     parser = argparse.ArgumentParser(
-        description=__doc__, epilog="run [--output FILE] NAME[.FIELD][:VARIABLE] ... -- program [arguments]  "
+        description=__doc__, epilog="run [--project FOLDER] [--output FILE] NAME[.FIELD][:VARIABLE] ... "
+        "-- program [arguments]  "
         "starts a program with the named secrets in its environment")
     commands = parser.add_subparsers(dest="command", required=True)
     entry = commands.add_parser("start", help="prepare the vault and show what is available")
+    entry.add_argument("--project", help="project folder, by default found from the current one")
     entry.add_argument("--lang", choices=sorted(TEXT), help="language the user sees in add")
     entry = commands.add_parser("save", help="store inbox/NAME.txt and delete that file")
     entry.add_argument("name")
@@ -865,8 +1029,21 @@ def main(argv):
     commands.add_parser("remove", help="delete one secret").add_argument("name")
     commands.add_parser("scan", help="find stored values in project files").add_argument("--root", required=True)
     commands.add_parser("log", help="show recent use").add_argument("--limit", type=int, default=20)
+    entry = commands.add_parser("move", help="make an entry global or tie it to a project")
+    entry.add_argument("name")
+    entry.add_argument("--project", help="where it is now, if not visible from the current folder")
+    target = entry.add_mutually_exclusive_group(required=True)
+    target.add_argument("--to-global", action="store_true")
+    target.add_argument("--to-project", metavar="FOLDER")
+    for name in ("prepare", "save", "import"):
+        target = commands.choices[name].add_mutually_exclusive_group()
+        target.add_argument("--global", dest="everywhere", action="store_true", help="usable in all projects")
+        target.add_argument("--project", metavar="FOLDER", help="usable only in this project")
+    for name in ("add", "update", "remove", "list"):
+        commands.choices[name].add_argument("--project", metavar="FOLDER")
+    commands.choices["list"].add_argument("--all", action="store_true", help="include other projects")
     args = parser.parse_args(argv)
-    action = {"start": start, "add": add, "prepare": prepare, "update": update, "save": save_secret,
+    action = {"start": start, "add": add, "prepare": prepare, "update": update, "move": move, "save": save_secret,
               "import": import_file, "list": list_secrets, "remove": remove,
               "scan": scan, "log": show_log}[args.command]
     code = 0

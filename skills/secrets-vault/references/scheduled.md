@@ -2,6 +2,8 @@
 
 Create the job for the user, within the authorization they gave. Use absolute paths for Python, the script and the working directory. Use the stable helper path returned by start, because a client's skill cache can move. Keep the job's script in the project or another lasting folder.
 
+An entry tied to a project needs `--project` with the project folder right after `run`, as in `run --project "C:\Projects\shop" --output "C:\Jobs\shop.log" database -- ...`. Global entries need nothing extra. No case asks a question or waits.
+
 First run the exact command manually. Then trigger the scheduled job once and check its exit code and result. A successful manual run does not prove that the scheduler uses the same account.
 
 ## Windows Task Scheduler
@@ -34,6 +36,7 @@ The file given to `--output` grows. Rotate or trim it. For a systemd service set
 | Exit or message | Check |
 | --- | --- |
 | 125 `not-found` | The secret was never added, or the job runs under another account |
+| 125 `belongs-to-another-project` | Add `--project`, or the entry was moved after the job was created |
 | 125 `cannot-decrypt-for-this-account` | Windows account, logon type or a password reset |
 | 125 `program-not-found` | Use the full path to the program |
 | Warning `expires-soon` or `expired` | The job still runs. Ask the user for a new token |

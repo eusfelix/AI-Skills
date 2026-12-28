@@ -698,7 +698,7 @@
     {
       "id": "secrets-vault",
       "description": "Use a stored API token or full connection details by name in scripts and scheduled jobs. One private entry holds the URL or host, port, user, password and token, outside the project. “Activate the vault”, “save this password”, “use my Home Assistant token”. „Activează seiful”, „folosește tokenul”, „salvează o parolă în seif”, „ce tokeni am salvați?” Import from .env, replace, remove, scan for leaks. For project notes use project-memory.",
-      "version": "804096bd611cae5930caee5caeef0ab0f72376c69807aa0f3c72c882b05067a4",
+      "version": "809c36b676d30e2356a2e94e3b20bdae58bad2dab5f0471584221504a400ac1d",
       "path": "skills/secrets-vault/SKILL.md",
       "files": [
         "skills/secrets-vault/SKILL.md",

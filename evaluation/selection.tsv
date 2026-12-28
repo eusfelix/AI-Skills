@@ -195,3 +195,5 @@ ro	secrets-vault	Activează seiful pentru tokeni și parole.
 en	secrets-vault	Import credentials from a .env file into the vault and scan for leaks.
 en	secrets-vault	Activate the vault for tokens and passwords.
 ro	secrets-vault	Salvează în seif hostul, portul, utilizatorul și parola de la server.
+ro	secrets-vault	Mută parola din seif, o vreau globală, nu doar pentru proiectul ăsta.
+en	secrets-vault	Make the stored token available only for this project in the vault.

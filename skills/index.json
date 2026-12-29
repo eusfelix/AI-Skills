@@ -598,6 +598,20 @@
       ]
     },
     {
+      "name": "tiandy-nvr",
+      "version": "f29287c7634be869fc86da98391eda85ad8ba1a533cd27e68555d7f5f94abc51",
+      "files": [
+        "SKILL.md",
+        "references/expert-team.md",
+        "references/integrations.md",
+        "references/interfaces.md",
+        "references/operations.md",
+        "references/security.md",
+        "references/troubleshooting.md",
+        "scripts/tiandy.py"
+      ]
+    },
+    {
       "name": "tool-use-discipline",
       "version": "7b6dfcbf0b2f4907daccc2f45923372a96ff585a62ac02eacbc46750044d269c",
       "files": [

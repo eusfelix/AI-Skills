@@ -185,6 +185,13 @@ en	pikvm	The mouse and keyboard HID fail in the BIOS of my KVM-over-IP console.
 ro	pikvm	În consola KVM-over-IP nu merge tastatura în BIOS, dar am imagine prin HDMI.
 en	pikvm+in-app-browser	Use the built-in browser to inspect an open tab with PiKVM WebRTC video and the ATX indicator.
 ro	pikvm+in-app-browser	Folosește browserul intern, m-am autentificat deja în tab. Verifică în PiKVM ce arată consola și ATX.
+en	tiandy-nvr	Grab a snapshot from camera 3 on the NVR.
+ro	tiandy-nvr	Ia o poză de la camera 2 de pe NVR.
+en	tiandy-nvr	The Tiandy recorder shows one channel offline and recordings are missing.
+ro	tiandy-nvr	Vezi dacă e cineva la poartă acum.
+en	tiandy-nvr	Which RTSP address gives the sub stream of my Tiandy cameras?
+ro	tiandy-nvr	Camera de la intrare nu mai înregistrează de ieri.
+ro	tiandy-nvr	Vreau fluxul RTSP de pe NVR în Frigate.
 en	in-app-browser	Use the built-in browser to inspect an open tab and take screenshots of the homepage.
 ro	in-app-browser	În browserul intern, m-am autentificat deja în tab. Deschide formularul de contact.
 en	secrets-vault	Save an API token in a private vault and use it in a scheduled job.

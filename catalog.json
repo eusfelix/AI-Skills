@@ -843,6 +843,25 @@
       ]
     },
     {
+      "id": "tiandy-nvr",
+      "description": "Work with a Tiandy NVR and its cameras. Save a camera snapshot, check RTSP main and sub streams, ONVIF profiles, clock and ports, diagnose an offline channel or missing recordings, find and export footage, connect Frigate or Home Assistant. „Fă o poză de la camera 3 de pe NVR”, „vezi dacă e cineva la poartă”, „camera nu mai înregistrează”. Pictures clean themselves up. For stored logins add secrets-vault.",
+      "version": "f29287c7634be869fc86da98391eda85ad8ba1a533cd27e68555d7f5f94abc51",
+      "path": "skills/tiandy-nvr/SKILL.md",
+      "files": [
+        "skills/tiandy-nvr/SKILL.md",
+        "skills/tiandy-nvr/references/expert-team.md",
+        "skills/tiandy-nvr/references/integrations.md",
+        "skills/tiandy-nvr/references/interfaces.md",
+        "skills/tiandy-nvr/references/operations.md",
+        "skills/tiandy-nvr/references/security.md",
+        "skills/tiandy-nvr/references/troubleshooting.md",
+        "skills/tiandy-nvr/scripts/tiandy.py"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
       "id": "tool-use-discipline",
       "description": "Choose between available tools when capabilities or result quality are unclear. Check tool schemas, incomplete output, pagination, missing fields and misleading success responses. „Ce instrument folosesc? Rezultatul e trunchiat.” For a failed operation or retry use error-recovery.",
       "version": "7b6dfcbf0b2f4907daccc2f45923372a96ff585a62ac02eacbc46750044d269c",

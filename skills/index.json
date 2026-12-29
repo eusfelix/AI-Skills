@@ -2,23 +2,25 @@
   "skills": [
     {
       "name": "ai-gateway",
-      "version": "355e0405610be2d63ecc47d63e816a288c12ec6496bbeaa4096d2ee94756c9dd",
+      "version": "926dc920a6aecae63e40e50c5448cd0634ef08d44a219db60a2e5879af650077",
       "files": [
         "SKILL.md",
         "references/advanced.md",
-        "references/expert-team.md"
+        "references/expert-team.md",
+        "references/saved-access.md"
       ]
     },
     {
       "name": "ansible",
-      "version": "2d6903d3727e0d4934e5c87fbc4ad6fc6dad2ef574491ce119abe44514e41669",
+      "version": "08daf8ea93b1b61b274187b7b2ee0d4fc8e02494f428038e8ce452c227ad47f3",
       "files": [
         "SKILL.md",
         "examples/inventory.yml",
         "examples/site.yml",
         "references/advanced.md",
         "references/expert-team.md",
-        "references/operations.md"
+        "references/operations.md",
+        "references/saved-access.md"
       ]
     },
     {
@@ -32,25 +34,27 @@
     },
     {
       "name": "backup-recovery",
-      "version": "caeb452f0027cd4ebd6b1e503d73bec403bbd0004c3bb20f2bf0c8b80301e5ff",
+      "version": "e800d0760eb0b68e0a83ca8e0a4a157700b144b214768c7b8de6507b80d0b2ab",
       "files": [
         "SKILL.md",
         "examples/restore.json",
         "references/advanced.md",
         "references/drill.md",
         "references/expert-team.md",
+        "references/saved-access.md",
         "references/timing.md",
         "scripts/check_restore.py"
       ]
     },
     {
       "name": "billing-automation",
-      "version": "1a67f35e1d130fadc06420dc3cb18eff3a2c69246a5768000ac567f86a192953",
+      "version": "ae280b0904ba4763a46b408925a94e68f77f9ec5603f3b1f5bb7c385b5700251",
       "files": [
         "SKILL.md",
         "references/advanced.md",
         "references/expert-team.md",
         "references/ledger.md",
+        "references/saved-access.md",
         "scripts/reconcile.py"
       ]
     },
@@ -108,12 +112,13 @@
     },
     {
       "name": "cpanel-whm",
-      "version": "f11a07c691a650afd841c4efa0e3c3daa437e32bcbf7336fa3c0898743ab5597",
+      "version": "14b0a43033239d55b09e2fa7020bae14bcbd2406a17b77d092fcf3b66608eb53",
       "files": [
         "SKILL.md",
         "references/accounts.md",
         "references/advanced.md",
         "references/expert-team.md",
+        "references/saved-access.md",
         "references/transfer.md",
         "references/web-mail.md"
       ]
@@ -140,11 +145,12 @@
     },
     {
       "name": "database-operations",
-      "version": "78ce4131ea72164e52b690806fa95ae4fb0b8d1c70ee09ed88cc2040343f861f",
+      "version": "9ef6d1897966bd1096288c7f7903fc8cc7bb2884c6e9c0d28a6dc8310f20ab5f",
       "files": [
         "SKILL.md",
         "references/advanced.md",
-        "references/expert-team.md"
+        "references/expert-team.md",
+        "references/saved-access.md"
       ]
     },
     {
@@ -167,7 +173,7 @@
     },
     {
       "name": "docker",
-      "version": "014bba652917f54ac34863ec6d9246957059138aa52acc78a76c627979c3fa79",
+      "version": "1c4d27a0db9c179f3967a23040b06c51ba8361c91225cc088a1975b377793b1f",
       "files": [
         "SKILL.md",
         "examples/Dockerfile",
@@ -177,12 +183,13 @@
         "references/expert-team.md",
         "references/lab.md",
         "references/runtime.md",
+        "references/saved-access.md",
         "references/storage.md"
       ]
     },
     {
       "name": "docker-compose",
-      "version": "f0bef8c13039ca4078683c4c8b3f7bfba1d0e5390eb74ff33efa00a4c1e36257",
+      "version": "cc788090453a23b5e0c6fd9a8dbda6b88ecbaf85a58b64617f970a6e9c622661",
       "files": [
         "SKILL.md",
         "examples/compose.yaml",
@@ -192,7 +199,8 @@
         "references/lab.md",
         "references/model.md",
         "references/release.md",
-        "references/runtime.md"
+        "references/runtime.md",
+        "references/saved-access.md"
       ]
     },
     {
@@ -209,18 +217,19 @@
     },
     {
       "name": "forgejo-actions",
-      "version": "6e0ccdbbca3d2dbcdbc3586f05d5222d8068140516f4c952a95d872672e9c121",
+      "version": "6ba0606c79a679ef6c88653229f619a54be7c5ca19e3f63ddd8f6bcae558b041",
       "files": [
         "SKILL.md",
         "references/advanced.md",
         "references/container.md",
         "references/expert-team.md",
-        "references/publish.md"
+        "references/publish.md",
+        "references/saved-access.md"
       ]
     },
     {
       "name": "ftp",
-      "version": "f4b6282b703393fd6b8387cda48c9181e95199f10a6afd1fe3cd6199998c7695",
+      "version": "8787c8ca7d65130fa5767d56b3895f6522576b7663a6b8c3f5358c9c20f34f82",
       "files": [
         "SKILL.md",
         "examples/transfer.json",
@@ -228,28 +237,31 @@
         "references/expert-team.md",
         "references/failures.md",
         "references/planning.md",
+        "references/saved-access.md",
         "scripts/plan_transfer.py"
       ]
     },
     {
       "name": "git-forgejo",
-      "version": "fa0b7f0a444a6565de7a42d48f359be3dd5affb8df8bdbdacf0758bbf5cbaa05",
+      "version": "998f1b45b8e66576ac55525339dae0e0c5af7b52481bf6a28c5eef7a96f80eeb",
       "files": [
         "SKILL.md",
         "references/advanced.md",
         "references/expert-team.md",
-        "references/mirrors.md"
+        "references/mirrors.md",
+        "references/saved-access.md"
       ]
     },
     {
       "name": "hikvision-nvr",
-      "version": "c222ec3aa2ad2e535b8142d3615ea47ee7525438d23f775745dab90f99400727",
+      "version": "e62ab3c62ab8568c95ed46b79221dbc14b5d57fc74c7ca308c732994bc6a14e1",
       "files": [
         "SKILL.md",
         "references/expert-team.md",
         "references/integrations.md",
         "references/interfaces.md",
         "references/operations.md",
+        "references/saved-access.md",
         "references/security.md",
         "references/troubleshooting.md",
         "scripts/hikvision.py"
@@ -257,7 +269,7 @@
     },
     {
       "name": "home-assistant",
-      "version": "6ffa6ff3607fc4ed5e87a03b8aa6759014ee4d1982bcc2b8182ba4925e0c859d",
+      "version": "0ed4352d7795c0e81e927a834d01499281550f48b09518de1d3e8afd0bb22eb5",
       "files": [
         "SKILL.md",
         "examples/demand_lab.yaml",
@@ -267,18 +279,20 @@
         "references/energy.md",
         "references/expert-team.md",
         "references/lab.md",
-        "references/operations.md"
+        "references/operations.md",
+        "references/saved-access.md"
       ]
     },
     {
       "name": "in-app-browser",
-      "version": "12ae878f867309f9fe43a561ee5bb99ac5cba90a6827cb8c522ce27b2b2ab2c4",
+      "version": "36dc85d2e2437e1026902d059b83dd685c0387e067b600d07e370689ebee36cc",
       "files": [
         "SKILL.md",
         "references/LICENSE-opencode.txt",
         "references/advanced.md",
         "references/expert-team.md",
-        "references/opencode.md"
+        "references/opencode.md",
+        "references/saved-access.md"
       ]
     },
     {
@@ -300,23 +314,25 @@
     },
     {
       "name": "linux",
-      "version": "fa273d83d905d0a833dcee01dd5aeda50d6bce3732fd1e5ac309b928927df19e",
+      "version": "f800ad86acc9552bf5b7e463fb19d5449083f084dd71caa6a6ef38fe77f71dbd",
       "files": [
         "SKILL.md",
         "references/access-automation.md",
         "references/advanced.md",
         "references/expert-team.md",
+        "references/saved-access.md",
         "references/services-performance.md",
         "references/storage-updates.md"
       ]
     },
     {
       "name": "linux-sysadmin",
-      "version": "cb363baec9151716f0407cae49c585bc6dd449bc020af0576f5495d44df3a151",
+      "version": "f3672feffa817bbdf5fdb2b24fc328254242721e0dda9d7f377a3beab85e3ae1",
       "files": [
         "SKILL.md",
         "references/advanced.md",
-        "references/expert-team.md"
+        "references/expert-team.md",
+        "references/saved-access.md"
       ]
     },
     {
@@ -334,7 +350,7 @@
     },
     {
       "name": "mail-server-management",
-      "version": "872891e6be35cdcf257bf708be1ad46b74b0897c811af658fd813cae7a9ab258",
+      "version": "ef638f5d508891614d673a206a26dda43cddd3f80d0fd67177f78c6726611a7c",
       "files": [
         "SKILL.md",
         "examples/aggregate.xml",
@@ -345,6 +361,7 @@
         "references/operations.md",
         "references/reports.md",
         "references/reputation.md",
+        "references/saved-access.md",
         "references/transport.md",
         "scripts/dmarc_summary.py"
       ]
@@ -360,12 +377,13 @@
     },
     {
       "name": "mikrotik",
-      "version": "8dcd71fbcc2e9a0fad67bd2aa6188b16c9950691570625df4a2fc9c56df2e1ee",
+      "version": "5bd5b055fcd0b2c1e744759af223493f643b11b0398c3881f350b5da3033e130",
       "files": [
         "SKILL.md",
         "references/advanced.md",
         "references/change-safety.md",
         "references/expert-team.md",
+        "references/saved-access.md",
         "references/version-and-diagnostics.md",
         "scripts/askpass.cmd",
         "scripts/askpass.ps1",
@@ -425,7 +443,7 @@
     },
     {
       "name": "pikvm",
-      "version": "c07b017447363d24281425e52e686fe3ba138bc9fa8efb351a73d78fa3b116d6",
+      "version": "7796a51e0f8f2219fd45f38ebabb34628efad16ef36a8724acc2a81e4a257413",
       "files": [
         "SKILL.md",
         "references/browser.md",
@@ -433,13 +451,14 @@
         "references/input.md",
         "references/lab.md",
         "references/power-media.md",
+        "references/saved-access.md",
         "references/video.md",
         "scripts/map_point.py"
       ]
     },
     {
       "name": "project-memory",
-      "version": "f25264d1edd4124acccc6de471f32453fab6bda15b9c4baa2424f2438e53fbca",
+      "version": "480efc6c9705ac1239c89be7a8312737e4f4222e7bc325aeb6dd94f9b51fde77",
       "files": [
         "SKILL.md",
         "references/commands.md",
@@ -454,7 +473,7 @@
     },
     {
       "name": "proxmox",
-      "version": "e347f318d17a1b72a77e1df6dc1136a10de196d75a776c0e12fe9759c4196035",
+      "version": "212b35ca3e83acdc30bdd4b8e2f5b4d1b9f1ea623a788d0a068fbe84bafe261b",
       "files": [
         "SKILL.md",
         "examples/drain.json",
@@ -471,6 +490,7 @@
         "references/incidents.md",
         "references/pbs.md",
         "references/performance.md",
+        "references/saved-access.md",
         "references/storage.md",
         "scripts/check_drain.py"
       ]
@@ -507,7 +527,7 @@
     },
     {
       "name": "secrets-vault",
-      "version": "bcdb925eb6fb40ef9aff2d30def9a0c7cf0fd433fe97e3169cfe1fc5f2c28a8d",
+      "version": "0a16c0a87d175ae1467f66e2a45055860c45dcae5c68b5eb2728f57ce0763397",
       "files": [
         "SKILL.md",
         "examples/ha_state.py",
@@ -531,7 +551,7 @@
     },
     {
       "name": "server-management",
-      "version": "e9e63f57bf36e6834da9145224b3d0d673f462d179b217d4707f49f4c3c7b27d",
+      "version": "36d82435f1847608aee3e7f683103fbf84c6d542bb01cd8d64544cd8e192f94c",
       "files": [
         "SKILL.md",
         "examples/maintenance.json",
@@ -539,12 +559,13 @@
         "references/expert-team.md",
         "references/resilience.md",
         "references/rollout.md",
+        "references/saved-access.md",
         "scripts/check_maintenance.py"
       ]
     },
     {
       "name": "skill-creator",
-      "version": "d2179fc2fd1675b87cf0c90373143052434e0331d946528bbf491d3c9b1b21f0",
+      "version": "758682c6fb9000951e7e2a129f25ddcfbe7c5c8daa9cc35c652d6ab88ff77b5d",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -553,6 +574,7 @@
         "references/expert-team.md",
         "references/opencode.md",
         "references/paired.md",
+        "references/saved-access.md",
         "scripts/compare_trials.py",
         "scripts/frontmatter.py",
         "scripts/init_skill.py",
@@ -614,13 +636,14 @@
     },
     {
       "name": "tiandy-nvr",
-      "version": "99476c1482e86956c407476b883074c517cd5a8be3eec523225acc62563b2495",
+      "version": "a811e96b343e10c6699583ac1ce20c94490de70779e0ff78bfa8a95739d566e6",
       "files": [
         "SKILL.md",
         "references/expert-team.md",
         "references/integrations.md",
         "references/interfaces.md",
         "references/operations.md",
+        "references/saved-access.md",
         "references/security.md",
         "references/troubleshooting.md",
         "scripts/tiandy.py"
@@ -660,47 +683,51 @@
     },
     {
       "name": "web-hosting",
-      "version": "337acaeceb4a7fbe0db666e18b072887d8f6db093c181e00c81d5b4b194c062d",
+      "version": "0c054c8692b98ffd2a02dbe33b1042cb2a1b02b7365a0b8ae31597eda77923ae",
       "files": [
         "SKILL.md",
         "references/advanced.md",
-        "references/expert-team.md"
+        "references/expert-team.md",
+        "references/saved-access.md"
       ]
     },
     {
       "name": "whmcs",
-      "version": "7475d563bed794bac83ba16245b8773f9dda7c8b2d16223acbeab8642efea8ca",
+      "version": "417e92464ad40da7221a16ecf9fb05de5bb0a606a2e187a57872f8fbfb743437",
       "files": [
         "SKILL.md",
         "references/advanced.md",
         "references/automation.md",
         "references/development.md",
         "references/expert-team.md",
-        "references/provisioning.md"
+        "references/provisioning.md",
+        "references/saved-access.md"
       ]
     },
     {
       "name": "windows-management",
-      "version": "8966c92fa789440340e768c34b212fb86174c9b958f47a1409814939d1ec18ae",
+      "version": "1b7bd9d12e38890c8db0e83fe523dcdaa47efb54347cb4add97456a8c5c2ea66",
       "files": [
         "SKILL.md",
         "references/advanced.md",
         "references/baseline.md",
         "references/expert-team.md",
         "references/identity.md",
+        "references/saved-access.md",
         "references/server.md",
         "references/servicing.md"
       ]
     },
     {
       "name": "wordpress",
-      "version": "fd01c09564f11b676dac4167f09fbb20c0365a2373885d114fa94a8bfe79cc7d",
+      "version": "8437d8aeaadc51d8d4def1264da1ce0bc7dd6db68e9ef19caa7ac09025d92403",
       "files": [
         "SKILL.md",
         "examples/patch.json",
         "references/expert-team.md",
         "references/release.md",
         "references/repair.md",
+        "references/saved-access.md",
         "references/security.md",
         "scripts/check_patch.py"
       ]

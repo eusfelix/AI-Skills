@@ -15,7 +15,7 @@ It uses Python 3.9+, which includes the version Apple ships with its developer t
 
 ## Start without asking the user to configure anything
 
-“Activează seiful”, “activate secrets-vault” or any task that needs a credential means run start yourself. Use `py -3` or `python` on Windows and `python3` elsewhere.
+“Activează seiful”, “activate secrets-vault”, a request to save or use a stored credential, or a yes to your suggestion means run start yourself. If another task needs a credential and `~/.ai-skills-secrets/vault.py` already exists, use it. If it does not exist, suggest the vault once in a friendly sentence and continue without it until the user agrees. In a scheduled or unattended run suggest nothing. Use `py -3` or `python` on Windows and `python3` elsewhere.
 
 ```text
 python -I -B "<skill_dir>/scripts/vault.py" start --lang en

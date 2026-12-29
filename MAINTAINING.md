@@ -85,6 +85,10 @@ Skills must work without installing packages, because every package is a possibl
 
 Skills are written in English and serve users in any language from one source. [tests/test_languages.py](tests/test_languages.py) fails when a skill lacks the shared language paragraph or a Romanian example in its description. Script output stays in English and the agent explains it. The selection fixtures cover the triggers. These checks do not show which language a model will actually use. Confirm that with the [behavioral scenarios](evaluation/scenarios.md).
 
+## Saved access
+
+Skills that log in to a system share one paragraph and one reference, kept in [skill-creator](skills/skill-creator/references/saved-access.md). Edit that file, then copy it to the other skills. [tests/test_saved_access.py](tests/test_saved_access.py) lists those skills and fails when a copy differs or a skill has only half of the pair. Add a new skill to the list when it uses a password, token or key.
+
 ## Maintenance
 
 1. Edit the canonical `SKILL.md` and supporting files for one skill. Keep the description specific and concise, with activation boundaries.

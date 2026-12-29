@@ -5,12 +5,13 @@
     {
       "id": "ai-gateway",
       "description": "Use when an LLM works in one app but the IDE reports model not found, quota errors, slow streaming or missing tool calls. Trace LiteLLM and OpenAI-compatible gateway routes, model aliases and client permissions. „Modelul nu apare în client după ce am adăugat un alias.” For a bug inside the calling app use software-engineering.",
-      "version": "355e0405610be2d63ecc47d63e816a288c12ec6496bbeaa4096d2ee94756c9dd",
+      "version": "926dc920a6aecae63e40e50c5448cd0634ef08d44a219db60a2e5879af650077",
       "path": "skills/ai-gateway/SKILL.md",
       "files": [
         "skills/ai-gateway/SKILL.md",
         "skills/ai-gateway/references/advanced.md",
-        "skills/ai-gateway/references/expert-team.md"
+        "skills/ai-gateway/references/expert-team.md",
+        "skills/ai-gateway/references/saved-access.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -19,7 +20,7 @@
     {
       "id": "ansible",
       "description": "Use Ansible to apply the same configuration to many Linux hosts. Plan inventory groups, playbooks, roles, handlers, idempotent runs and rolling batches. Diagnose unreachable hosts or drift. „Vreau aceeași configurație pe 30 de servere, în loturi.” For maintenance windows and service capacity use server-management.",
-      "version": "2d6903d3727e0d4934e5c87fbc4ad6fc6dad2ef574491ce119abe44514e41669",
+      "version": "08daf8ea93b1b61b274187b7b2ee0d4fc8e02494f428038e8ce452c227ad47f3",
       "path": "skills/ansible/SKILL.md",
       "files": [
         "skills/ansible/SKILL.md",
@@ -27,7 +28,8 @@
         "skills/ansible/examples/site.yml",
         "skills/ansible/references/advanced.md",
         "skills/ansible/references/expert-team.md",
-        "skills/ansible/references/operations.md"
+        "skills/ansible/references/operations.md",
+        "skills/ansible/references/saved-access.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -50,7 +52,7 @@
     {
       "id": "backup-recovery",
       "description": "Use after data loss or corruption, or to prove a backup can restore files, uploads, orders and databases together. Choose a recovery point, test an isolated restore and check RPO/RTO. „Am șters fișiere. Cum fac o restaurare din backup?” Pair with proxmox for PBS datastore and restore procedures.",
-      "version": "caeb452f0027cd4ebd6b1e503d73bec403bbd0004c3bb20f2bf0c8b80301e5ff",
+      "version": "e800d0760eb0b68e0a83ca8e0a4a157700b144b214768c7b8de6507b80d0b2ab",
       "path": "skills/backup-recovery/SKILL.md",
       "files": [
         "skills/backup-recovery/SKILL.md",
@@ -58,6 +60,7 @@
         "skills/backup-recovery/references/advanced.md",
         "skills/backup-recovery/references/drill.md",
         "skills/backup-recovery/references/expert-team.md",
+        "skills/backup-recovery/references/saved-access.md",
         "skills/backup-recovery/references/timing.md",
         "skills/backup-recovery/scripts/check_restore.py"
       ],
@@ -68,13 +71,14 @@
     {
       "id": "billing-automation",
       "description": "Trace duplicate invoices, missing payment callbacks, refunds and subscription renewals across providers. Reconcile events with actual charges and service activation. „Clientul a fost taxat de două ori la reînnoire” or „plata e confirmată, dar serviciul e inactiv”. For the WHMCS module queue or cron use whmcs.",
-      "version": "1a67f35e1d130fadc06420dc3cb18eff3a2c69246a5768000ac567f86a192953",
+      "version": "ae280b0904ba4763a46b408925a94e68f77f9ec5603f3b1f5bb7c385b5700251",
       "path": "skills/billing-automation/SKILL.md",
       "files": [
         "skills/billing-automation/SKILL.md",
         "skills/billing-automation/references/advanced.md",
         "skills/billing-automation/references/expert-team.md",
         "skills/billing-automation/references/ledger.md",
+        "skills/billing-automation/references/saved-access.md",
         "skills/billing-automation/scripts/reconcile.py"
       ],
       "dependencies": [
@@ -161,13 +165,14 @@
     {
       "id": "cpanel-whm",
       "description": "Use for hosting account or reseller administration in cPanel and WHM. Diagnose account transfer failures, limits, AutoSSL, PHP-FPM, DNS zones, mail routing and backups. „Nu se emite certificatul pentru un domeniu.” Pair with mail-server-management for Exim delivery. For orders and billing use whmcs.",
-      "version": "f11a07c691a650afd841c4efa0e3c3daa437e32bcbf7336fa3c0898743ab5597",
+      "version": "14b0a43033239d55b09e2fa7020bae14bcbd2406a17b77d092fcf3b66608eb53",
       "path": "skills/cpanel-whm/SKILL.md",
       "files": [
         "skills/cpanel-whm/SKILL.md",
         "skills/cpanel-whm/references/accounts.md",
         "skills/cpanel-whm/references/advanced.md",
         "skills/cpanel-whm/references/expert-team.md",
+        "skills/cpanel-whm/references/saved-access.md",
         "skills/cpanel-whm/references/transfer.md",
         "skills/cpanel-whm/references/web-mail.md"
       ],
@@ -208,12 +213,13 @@
     {
       "id": "database-operations",
       "description": "Diagnose slow SQL queries, lock contention, replication lag, capacity or failed schema changes on PostgreSQL, MySQL and MariaDB. Plan live migrations and backfills. „Baza de date are interogări lente și blocaje.” For application logic and API bugs use software-engineering.",
-      "version": "78ce4131ea72164e52b690806fa95ae4fb0b8d1c70ee09ed88cc2040343f861f",
+      "version": "9ef6d1897966bd1096288c7f7903fc8cc7bb2884c6e9c0d28a6dc8310f20ab5f",
       "path": "skills/database-operations/SKILL.md",
       "files": [
         "skills/database-operations/SKILL.md",
         "skills/database-operations/references/advanced.md",
-        "skills/database-operations/references/expert-team.md"
+        "skills/database-operations/references/expert-team.md",
+        "skills/database-operations/references/saved-access.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -250,7 +256,7 @@
     {
       "id": "docker",
       "description": "Use for a standalone container that fails to start, an old image after a build or a full Docker disk. Debug Dockerfiles, BuildKit, Buildx, registries, Engine, Desktop, volumes and networks. „Nu mai pornește un container după ce am schimbat imaginea.” For multi-service stacks use docker-compose. For runner setup use forgejo-actions.",
-      "version": "014bba652917f54ac34863ec6d9246957059138aa52acc78a76c627979c3fa79",
+      "version": "1c4d27a0db9c179f3967a23040b06c51ba8361c91225cc088a1975b377793b1f",
       "path": "skills/docker/SKILL.md",
       "files": [
         "skills/docker/SKILL.md",
@@ -261,6 +267,7 @@
         "skills/docker/references/expert-team.md",
         "skills/docker/references/lab.md",
         "skills/docker/references/runtime.md",
+        "skills/docker/references/saved-access.md",
         "skills/docker/references/storage.md"
       ],
       "dependencies": [
@@ -270,7 +277,7 @@
     {
       "id": "docker-compose",
       "description": "Use when services in a Docker Compose stack cannot communicate, restart repeatedly or lose data after an upgrade. Inspect compose.yaml, overrides, profiles, secrets, service DNS, health checks, dependency order and volume identity. „Nu comunică serviciile din Compose între ele.” For image builds use docker.",
-      "version": "f0bef8c13039ca4078683c4c8b3f7bfba1d0e5390eb74ff33efa00a4c1e36257",
+      "version": "cc788090453a23b5e0c6fd9a8dbda6b88ecbaf85a58b64617f970a6e9c622661",
       "path": "skills/docker-compose/SKILL.md",
       "files": [
         "skills/docker-compose/SKILL.md",
@@ -281,7 +288,8 @@
         "skills/docker-compose/references/lab.md",
         "skills/docker-compose/references/model.md",
         "skills/docker-compose/references/release.md",
-        "skills/docker-compose/references/runtime.md"
+        "skills/docker-compose/references/runtime.md",
+        "skills/docker-compose/references/saved-access.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -307,14 +315,15 @@
     {
       "id": "forgejo-actions",
       "description": "Debug Forgejo Actions CI when a job stays pending, a Docker runner cannot find Python during setup or an artifact is missing. Check workflow YAML, labels, toolchains and publication steps. „Runnerul nu găsește Python și jobul rămâne blocat.” For Git history and mirror sync use git-forgejo.",
-      "version": "6e0ccdbbca3d2dbcdbc3586f05d5222d8068140516f4c952a95d872672e9c121",
+      "version": "6ba0606c79a679ef6c88653229f619a54be7c5ca19e3f63ddd8f6bcae558b041",
       "path": "skills/forgejo-actions/SKILL.md",
       "files": [
         "skills/forgejo-actions/SKILL.md",
         "skills/forgejo-actions/references/advanced.md",
         "skills/forgejo-actions/references/container.md",
         "skills/forgejo-actions/references/expert-team.md",
-        "skills/forgejo-actions/references/publish.md"
+        "skills/forgejo-actions/references/publish.md",
+        "skills/forgejo-actions/references/saved-access.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -323,7 +332,7 @@
     {
       "id": "ftp",
       "description": "Transfer, upload, download, resume or synchronize files over FTP and FTPS. Troubleshoot FileZilla, explicit TLS, passive mode, directory listing, 425, 530 and 550 errors. „Nu merge listarea pe FTP”, „încarcă fișierele prin FTPS fără să suprascrii”. Distinguish SSH-based SFTP. For wp-admin and plugin repair use wordpress.",
-      "version": "f4b6282b703393fd6b8387cda48c9181e95199f10a6afd1fe3cd6199998c7695",
+      "version": "8787c8ca7d65130fa5767d56b3895f6522576b7663a6b8c3f5358c9c20f34f82",
       "path": "skills/ftp/SKILL.md",
       "files": [
         "skills/ftp/SKILL.md",
@@ -332,6 +341,7 @@
         "skills/ftp/references/expert-team.md",
         "skills/ftp/references/failures.md",
         "skills/ftp/references/planning.md",
+        "skills/ftp/references/saved-access.md",
         "skills/ftp/scripts/plan_transfer.py"
       ],
       "dependencies": [
@@ -341,13 +351,14 @@
     {
       "id": "git-forgejo",
       "description": "Use for Git commits, branches, merge conflicts, pull requests, releases and Forgejo repository operations. Trace a failed push mirror or diverging history. „De ce nu se sincronizează repository-ul pe GitHub?” For a failing CI job or runner use forgejo-actions.",
-      "version": "fa0b7f0a444a6565de7a42d48f359be3dd5affb8df8bdbdacf0758bbf5cbaa05",
+      "version": "998f1b45b8e66576ac55525339dae0e0c5af7b52481bf6a28c5eef7a96f80eeb",
       "path": "skills/git-forgejo/SKILL.md",
       "files": [
         "skills/git-forgejo/SKILL.md",
         "skills/git-forgejo/references/advanced.md",
         "skills/git-forgejo/references/expert-team.md",
-        "skills/git-forgejo/references/mirrors.md"
+        "skills/git-forgejo/references/mirrors.md",
+        "skills/git-forgejo/references/saved-access.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -356,7 +367,7 @@
     {
       "id": "hikvision-nvr",
       "description": "Work with a Hikvision NVR or DVR (also HiLook) over ISAPI. Check disks, offline cameras, clock and recording gaps, save a snapshot, find and download footage, watch live alarms, verify RTSP, go to a PTZ preset, change a setting or reboot after confirmation. „Descarcă înregistrarea de aseară de la camera 2 Hikvision”, „verifică discurile și camerele de pe Hikvision”. Temporary files clean themselves up. For stored logins add secrets-vault.",
-      "version": "c222ec3aa2ad2e535b8142d3615ea47ee7525438d23f775745dab90f99400727",
+      "version": "e62ab3c62ab8568c95ed46b79221dbc14b5d57fc74c7ca308c732994bc6a14e1",
       "path": "skills/hikvision-nvr/SKILL.md",
       "files": [
         "skills/hikvision-nvr/SKILL.md",
@@ -364,6 +375,7 @@
         "skills/hikvision-nvr/references/integrations.md",
         "skills/hikvision-nvr/references/interfaces.md",
         "skills/hikvision-nvr/references/operations.md",
+        "skills/hikvision-nvr/references/saved-access.md",
         "skills/hikvision-nvr/references/security.md",
         "skills/hikvision-nvr/references/troubleshooting.md",
         "skills/hikvision-nvr/scripts/hikvision.py"
@@ -375,7 +387,7 @@
     {
       "id": "home-assistant",
       "description": "Use when a Home Assistant automation fails, a light works manually, a Zigbee sensor goes offline or energy totals look wrong. Trace triggers, YAML, Jinja, helpers, dashboards, MQTT, ESPHome, Z-Wave, Matter and Thread. Plan upgrades and recovery. „În HA lumina nu se aprinde când intru.” For high availability of VM clusters use proxmox.",
-      "version": "6ffa6ff3607fc4ed5e87a03b8aa6759014ee4d1982bcc2b8182ba4925e0c859d",
+      "version": "0ed4352d7795c0e81e927a834d01499281550f48b09518de1d3e8afd0bb22eb5",
       "path": "skills/home-assistant/SKILL.md",
       "files": [
         "skills/home-assistant/SKILL.md",
@@ -386,7 +398,8 @@
         "skills/home-assistant/references/energy.md",
         "skills/home-assistant/references/expert-team.md",
         "skills/home-assistant/references/lab.md",
-        "skills/home-assistant/references/operations.md"
+        "skills/home-assistant/references/operations.md",
+        "skills/home-assistant/references/saved-access.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -395,14 +408,15 @@
     {
       "id": "in-app-browser",
       "description": "Use the built-in browser to inspect an open tab, navigate a page, click controls, fill forms or take screenshots. „Folosește browserul intern, m-am autentificat deja în tab.” Prefer the native OpenCode browser skill when available. Skip ordinary web research and external browser automation.",
-      "version": "12ae878f867309f9fe43a561ee5bb99ac5cba90a6827cb8c522ce27b2b2ab2c4",
+      "version": "36dc85d2e2437e1026902d059b83dd685c0387e067b600d07e370689ebee36cc",
       "path": "skills/in-app-browser/SKILL.md",
       "files": [
         "skills/in-app-browser/SKILL.md",
         "skills/in-app-browser/references/LICENSE-opencode.txt",
         "skills/in-app-browser/references/advanced.md",
         "skills/in-app-browser/references/expert-team.md",
-        "skills/in-app-browser/references/opencode.md"
+        "skills/in-app-browser/references/opencode.md",
+        "skills/in-app-browser/references/saved-access.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -433,13 +447,14 @@
     {
       "id": "linux",
       "description": "Diagnose Linux kernel panic, failed boot, cgroup memory kills, I/O stalls, disk errors, storage layers and difficult SSH or package recovery. „Serverul Linux nu mai pornește după actualizarea de kernel.” For routine service status, package inventory and free space use linux-sysadmin.",
-      "version": "fa273d83d905d0a833dcee01dd5aeda50d6bce3732fd1e5ac309b928927df19e",
+      "version": "f800ad86acc9552bf5b7e463fb19d5449083f084dd71caa6a6ef38fe77f71dbd",
       "path": "skills/linux/SKILL.md",
       "files": [
         "skills/linux/SKILL.md",
         "skills/linux/references/access-automation.md",
         "skills/linux/references/advanced.md",
         "skills/linux/references/expert-team.md",
+        "skills/linux/references/saved-access.md",
         "skills/linux/references/services-performance.md",
         "skills/linux/references/storage-updates.md"
       ],
@@ -450,12 +465,13 @@
     {
       "id": "linux-sysadmin",
       "description": "Use for everyday work on one Linux host. Check systemd service status and logs, free disk space, installed packages and routine maintenance. „Verifică spațiul liber și serviciile oprite pe server.” For kernel, boot or storage recovery use linux. For repeatable fleet configuration use ansible.",
-      "version": "cb363baec9151716f0407cae49c585bc6dd449bc020af0576f5495d44df3a151",
+      "version": "f3672feffa817bbdf5fdb2b24fc328254242721e0dda9d7f377a3beab85e3ae1",
       "path": "skills/linux-sysadmin/SKILL.md",
       "files": [
         "skills/linux-sysadmin/SKILL.md",
         "skills/linux-sysadmin/references/advanced.md",
-        "skills/linux-sysadmin/references/expert-team.md"
+        "skills/linux-sysadmin/references/expert-team.md",
+        "skills/linux-sysadmin/references/saved-access.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -482,7 +498,7 @@
     {
       "id": "mail-server-management",
       "description": "Use when emails are missing, bouncing, delayed or landing in spam or junk. Trace Exim, Postfix and Dovecot delivery, SMTP queues, IMAP, LMTP, TLS, migrations, Rspamd, SpamAssassin, reputation, blacklists, SPF, DKIM and DMARC. „Nu pleacă mailurile” or „ajung în spam la Gmail”. Pair with cpanel-whm for panel settings. Skip email rewriting.",
-      "version": "872891e6be35cdcf257bf708be1ad46b74b0897c811af658fd813cae7a9ab258",
+      "version": "ef638f5d508891614d673a206a26dda43cddd3f80d0fd67177f78c6726611a7c",
       "path": "skills/mail-server-management/SKILL.md",
       "files": [
         "skills/mail-server-management/SKILL.md",
@@ -494,6 +510,7 @@
         "skills/mail-server-management/references/operations.md",
         "skills/mail-server-management/references/reports.md",
         "skills/mail-server-management/references/reputation.md",
+        "skills/mail-server-management/references/saved-access.md",
         "skills/mail-server-management/references/transport.md",
         "skills/mail-server-management/scripts/dmarc_summary.py"
       ],
@@ -518,13 +535,14 @@
     {
       "id": "mikrotik",
       "description": "Configure or diagnose MikroTik RouterOS when WinBox access breaks, bridge VLAN filtering drops traffic or WAN failover fails. Check NAT, firewall, VPN and queues over SSH or API from Windows, Linux or macOS. „Nu merge comutarea pe conexiunea de rezervă.” For an unknown device along a failing path use network-diagnostics.",
-      "version": "8dcd71fbcc2e9a0fad67bd2aa6188b16c9950691570625df4a2fc9c56df2e1ee",
+      "version": "5bd5b055fcd0b2c1e744759af223493f643b11b0398c3881f350b5da3033e130",
       "path": "skills/mikrotik/SKILL.md",
       "files": [
         "skills/mikrotik/SKILL.md",
         "skills/mikrotik/references/advanced.md",
         "skills/mikrotik/references/change-safety.md",
         "skills/mikrotik/references/expert-team.md",
+        "skills/mikrotik/references/saved-access.md",
         "skills/mikrotik/references/version-and-diagnostics.md",
         "skills/mikrotik/scripts/askpass.cmd",
         "skills/mikrotik/scripts/askpass.ps1",
@@ -608,7 +626,7 @@
     {
       "id": "pikvm",
       "description": "Operate a PiKVM (Pi KVM) hardware console in the integrated or external browser. Inspect POST, BIOS/UEFI, black video, WebRTC, HDMI, mouse, keyboard HID, ATX power, Switch ports and virtual ISO drives over KVM-over-IP. „Deschide consola PiKVM în browserul intern”, „nu văd imaginea prin HDMI”, „montează ISO în browserul extern”. For ordinary page interaction use in-app-browser.",
-      "version": "c07b017447363d24281425e52e686fe3ba138bc9fa8efb351a73d78fa3b116d6",
+      "version": "7796a51e0f8f2219fd45f38ebabb34628efad16ef36a8724acc2a81e4a257413",
       "path": "skills/pikvm/SKILL.md",
       "files": [
         "skills/pikvm/SKILL.md",
@@ -617,6 +635,7 @@
         "skills/pikvm/references/input.md",
         "skills/pikvm/references/lab.md",
         "skills/pikvm/references/power-media.md",
+        "skills/pikvm/references/saved-access.md",
         "skills/pikvm/references/video.md",
         "skills/pikvm/scripts/map_point.py"
       ],
@@ -627,7 +646,7 @@
     {
       "id": "project-memory",
       "description": "Enable or disable memory for this project. „Activează memoria pentru acest proiect.” Remember, recall, correct or forget persistent project memory across sessions and agents. Organize notes by category and module outside Git. Pin, expire, verify or consolidate project notes. „Ține minte pentru proiectul ăsta”, „ce am decis în acest folder?”, „uită regula salvată”. Use for resuming with opted-in local memory. For a one-time handoff use context-management.",
-      "version": "f25264d1edd4124acccc6de471f32453fab6bda15b9c4baa2424f2438e53fbca",
+      "version": "480efc6c9705ac1239c89be7a8312737e4f4222e7bc325aeb6dd94f9b51fde77",
       "path": "skills/project-memory/SKILL.md",
       "files": [
         "skills/project-memory/SKILL.md",
@@ -647,7 +666,7 @@
     {
       "id": "proxmox",
       "description": "Manage Proxmox VE (PVE) clusters and Proxmox Backup Server (PBS). Check node migration, VM/LXC, quorum, HA, disks, IOPS, ZFS, Ceph, LVM-thin, datastore sizing, sync, retention and restore speed. „Merge greu restaurarea din PBS” or „pot opri un nod?” Pair with backup-recovery for application consistency. For faults inside a guest use its OS skill.",
-      "version": "e347f318d17a1b72a77e1df6dc1136a10de196d75a776c0e12fe9759c4196035",
+      "version": "212b35ca3e83acdc30bdd4b8e2f5b4d1b9f1ea623a788d0a068fbe84bafe261b",
       "path": "skills/proxmox/SKILL.md",
       "files": [
         "skills/proxmox/SKILL.md",
@@ -665,6 +684,7 @@
         "skills/proxmox/references/incidents.md",
         "skills/proxmox/references/pbs.md",
         "skills/proxmox/references/performance.md",
+        "skills/proxmox/references/saved-access.md",
         "skills/proxmox/references/storage.md",
         "skills/proxmox/scripts/check_drain.py"
       ],
@@ -718,7 +738,7 @@
     {
       "id": "secrets-vault",
       "description": "Use a stored API token or full connection details by name in scripts and scheduled jobs. One private entry holds the URL or host, port, user, password and token, outside the project. “Activate the vault”, “save this password”, “use my Home Assistant token”. „Activează seiful”, „folosește tokenul”, „salvează o parolă în seif”, „ce tokeni am salvați?”, „loghează-te pe site cu parola din seif”. Browser login, .env import, replace, remove, leak scan. For project notes use project-memory.",
-      "version": "bcdb925eb6fb40ef9aff2d30def9a0c7cf0fd433fe97e3169cfe1fc5f2c28a8d",
+      "version": "0a16c0a87d175ae1467f66e2a45055860c45dcae5c68b5eb2728f57ce0763397",
       "path": "skills/secrets-vault/SKILL.md",
       "files": [
         "skills/secrets-vault/SKILL.md",
@@ -752,7 +772,7 @@
     {
       "id": "server-management",
       "description": "Plan maintenance windows, rolling updates, capacity and availability across hosts. Check service dependencies and how to keep operating during an outage. „Cum facem mentenanță pe rând pe mai multe servere, fără întreruperi?” Pair with ansible for automated rollout or proxmox for VM placement.",
-      "version": "e9e63f57bf36e6834da9145224b3d0d673f462d179b217d4707f49f4c3c7b27d",
+      "version": "36d82435f1847608aee3e7f683103fbf84c6d542bb01cd8d64544cd8e192f94c",
       "path": "skills/server-management/SKILL.md",
       "files": [
         "skills/server-management/SKILL.md",
@@ -761,6 +781,7 @@
         "skills/server-management/references/expert-team.md",
         "skills/server-management/references/resilience.md",
         "skills/server-management/references/rollout.md",
+        "skills/server-management/references/saved-access.md",
         "skills/server-management/scripts/check_maintenance.py"
       ],
       "dependencies": [
@@ -770,7 +791,7 @@
     {
       "id": "skill-creator",
       "description": "Create, improve, evaluate or package portable SKILL.md workflows for OpenCode, Codex and Claude Code. Fix missed triggers, overlapping descriptions, references and helper scripts. „Cum facem un skill nou ca agentul să îl aleagă automat?” „Adaugă teste de selecție.” Skip executing the underlying task when asked only to author a skill.",
-      "version": "d2179fc2fd1675b87cf0c90373143052434e0331d946528bbf491d3c9b1b21f0",
+      "version": "758682c6fb9000951e7e2a129f25ddcfbe7c5c8daa9cc35c652d6ab88ff77b5d",
       "path": "skills/skill-creator/SKILL.md",
       "files": [
         "skills/skill-creator/SKILL.md",
@@ -780,6 +801,7 @@
         "skills/skill-creator/references/expert-team.md",
         "skills/skill-creator/references/opencode.md",
         "skills/skill-creator/references/paired.md",
+        "skills/skill-creator/references/saved-access.md",
         "skills/skill-creator/scripts/compare_trials.py",
         "skills/skill-creator/scripts/frontmatter.py",
         "skills/skill-creator/scripts/init_skill.py",
@@ -865,7 +887,7 @@
     {
       "id": "tiandy-nvr",
       "description": "Work with a Tiandy NVR and its cameras. Save a camera snapshot, monitor health, find gaps and download recordings, listen to camera alarms, move PTZ, check RTSP, ONVIF and clock, diagnose an offline channel, connect Frigate or Home Assistant. „Fă o poză de la camera 3 de pe NVR”, „vezi dacă e cineva la poartă”, „camera nu mai înregistrează”, „descarcă filmarea de aseară”. For stored logins add secrets-vault.",
-      "version": "99476c1482e86956c407476b883074c517cd5a8be3eec523225acc62563b2495",
+      "version": "a811e96b343e10c6699583ac1ce20c94490de70779e0ff78bfa8a95739d566e6",
       "path": "skills/tiandy-nvr/SKILL.md",
       "files": [
         "skills/tiandy-nvr/SKILL.md",
@@ -873,6 +895,7 @@
         "skills/tiandy-nvr/references/integrations.md",
         "skills/tiandy-nvr/references/interfaces.md",
         "skills/tiandy-nvr/references/operations.md",
+        "skills/tiandy-nvr/references/saved-access.md",
         "skills/tiandy-nvr/references/security.md",
         "skills/tiandy-nvr/references/troubleshooting.md",
         "skills/tiandy-nvr/scripts/tiandy.py"
@@ -931,12 +954,13 @@
     {
       "id": "web-hosting",
       "description": "Deploy or repair a hosted site when a domain serves the wrong page, HTTPS fails at the origin or a reverse proxy returns 502 or 504. Check Nginx, Apache, virtual hosts, TLS and PHP-FPM. „Site-ul dă eroare după ce am schimbat proxy-ul.” For visual layout use web-design. For client connectivity use network-diagnostics.",
-      "version": "337acaeceb4a7fbe0db666e18b072887d8f6db093c181e00c81d5b4b194c062d",
+      "version": "0c054c8692b98ffd2a02dbe33b1042cb2a1b02b7365a0b8ae31597eda77923ae",
       "path": "skills/web-hosting/SKILL.md",
       "files": [
         "skills/web-hosting/SKILL.md",
         "skills/web-hosting/references/advanced.md",
-        "skills/web-hosting/references/expert-team.md"
+        "skills/web-hosting/references/expert-team.md",
+        "skills/web-hosting/references/saved-access.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -945,7 +969,7 @@
     {
       "id": "whmcs",
       "description": "Use when a WHMCS order is paid but hosting provisioning fails, the module queue times out or cron misses a renewal. Inspect invoices, payments, domains, upgrades, API hooks and modules. „Factura e plătită dar contul de găzduire nu s-a creat.” Pair with cpanel-whm for the target server or billing-automation for cross-provider reconciliation.",
-      "version": "7475d563bed794bac83ba16245b8773f9dda7c8b2d16223acbeab8642efea8ca",
+      "version": "417e92464ad40da7221a16ecf9fb05de5bb0a606a2e187a57872f8fbfb743437",
       "path": "skills/whmcs/SKILL.md",
       "files": [
         "skills/whmcs/SKILL.md",
@@ -953,7 +977,8 @@
         "skills/whmcs/references/automation.md",
         "skills/whmcs/references/development.md",
         "skills/whmcs/references/expert-team.md",
-        "skills/whmcs/references/provisioning.md"
+        "skills/whmcs/references/provisioning.md",
+        "skills/whmcs/references/saved-access.md"
       ],
       "dependencies": [
         "safe-mode"
@@ -962,7 +987,7 @@
     {
       "id": "windows-management",
       "description": "Manage Windows 10, Windows 11 and Windows Server including Server Core. Diagnose sign-in, RDP, SMB shares, Group Policy (GPO), Active Directory, PowerShell, services, updates, storage and Hyper-V. „Nu mai merge accesul la foldere partajate.” For a connection failing across several platforms use network-diagnostics.",
-      "version": "8966c92fa789440340e768c34b212fb86174c9b958f47a1409814939d1ec18ae",
+      "version": "1b7bd9d12e38890c8db0e83fe523dcdaa47efb54347cb4add97456a8c5c2ea66",
       "path": "skills/windows-management/SKILL.md",
       "files": [
         "skills/windows-management/SKILL.md",
@@ -970,6 +995,7 @@
         "skills/windows-management/references/baseline.md",
         "skills/windows-management/references/expert-team.md",
         "skills/windows-management/references/identity.md",
+        "skills/windows-management/references/saved-access.md",
         "skills/windows-management/references/server.md",
         "skills/windows-management/references/servicing.md"
       ],
@@ -980,7 +1006,7 @@
     {
       "id": "wordpress",
       "description": "Administer, audit, repair and upgrade WordPress and WooCommerce. Diagnose wp-admin lockouts, critical errors, failed updates, plugin conflicts, themes, WP-CLI, multisite, migrations and known vulnerability patches. „Repară eroarea critică după actualizarea unui plugin”, „audit de securitate WordPress”. For proxy or PHP-FPM outages use web-hosting. For FTP transfers pair with ftp.",
-      "version": "fd01c09564f11b676dac4167f09fbb20c0365a2373885d114fa94a8bfe79cc7d",
+      "version": "8437d8aeaadc51d8d4def1264da1ce0bc7dd6db68e9ef19caa7ac09025d92403",
       "path": "skills/wordpress/SKILL.md",
       "files": [
         "skills/wordpress/SKILL.md",
@@ -988,6 +1014,7 @@
         "skills/wordpress/references/expert-team.md",
         "skills/wordpress/references/release.md",
         "skills/wordpress/references/repair.md",
+        "skills/wordpress/references/saved-access.md",
         "skills/wordpress/references/security.md",
         "skills/wordpress/scripts/check_patch.py"
       ],

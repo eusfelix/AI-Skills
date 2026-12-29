@@ -7,6 +7,8 @@ description: "Use when services in a Docker Compose stack cannot communicate, re
 
 **Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
 
+**Saved access.** Before you ask for a password, token, key or connection details, look for a matching entry in `secrets-vault` and for notes about the system in `project-memory`. Read [saved access](references/saved-access.md) before the first connection that needs a login. If the vault or memory is not set up, recommend it once, in a friendly sentence, and carry on without it. In a scheduled or unattended run suggest and ask nothing. Never write a password, token or key into memory.
+
 Use this skill when Compose owns the service or the task is to write a Compose project. For a Dockerfile, daemon or standalone runtime incident use `docker` for that layer. For an isolated local script use `openterminal`.
 
 For a matching case, see [Recover apparently missing data after a project rename](references/advanced.md).

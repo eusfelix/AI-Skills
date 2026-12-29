@@ -173,6 +173,8 @@ Activează seiful. Vreau să citești un senzor din Home Assistant.
 
 Or say “Activate the vault. I want you to read a Home Assistant sensor.” The prompts follow your language, Romanian or English.
 
+**Skills look here first.** Skills that log in to something, such as `mikrotik`, `proxmox`, `wordpress` or `tiandy-nvr`, look for a matching entry before asking for a password. If [project memory](#private-project-memory) is on, they also read what is known about that system. If either is not set up, the agent recommends it once and carries on. Passwords never go into memory.
+
 **How it works**
 
 1. **Prepare.** The agent creates the vault in `~/.ai-skills-secrets`, picks a name such as `HOMEASSISTANT` and fills in what it already knows, like the address.

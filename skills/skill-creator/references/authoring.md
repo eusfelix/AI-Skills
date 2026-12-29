@@ -20,6 +20,7 @@ Write the skill in English. The agent uses it for requests in English, Romanian 
 
 - Include a natural English trigger and a short Romanian example in the description. Test both in the selection fixtures. Other languages rely on the model matching the meaning.
 - Keep the shared **Language** paragraph from the initializer at the top of the body.
+- For a skill that logs in to a system, pass `--access` to the initializer. It adds the shared **Saved access** paragraph and its [reference](saved-access.md), so the agent checks the vault and memory before asking.
 - Give fixed user-facing wording in English, with a Romanian version when the exact phrase matters. Tell the agent to translate it for other languages.
 - Keep helper output and errors in English. The agent explains them in the language of the user.
 

@@ -74,7 +74,7 @@ Start with the skill for the job. Add one of these helpers when you need its par
 | --- | --- |
 | [ansible](skills/ansible/SKILL.md) | Configure Linux groups with inventories, handlers and staged playbooks |
 | [pikvm](skills/pikvm/SKILL.md) | Use [internal or external browsers](skills/pikvm/references/browser.md) for BIOS/UEFI, video and keyboard diagnostics, [Switch, ATX and ISO mounting](skills/pikvm/references/power-media.md). [Practice offline](skills/pikvm/references/lab.md) |
-| [tiandy-nvr](skills/tiandy-nvr/SKILL.md) | Take camera snapshots from a Tiandy recorder, check RTSP and ONVIF, find out [why a camera stopped recording](skills/tiandy-nvr/references/troubleshooting.md), export footage and [connect Frigate or Home Assistant](skills/tiandy-nvr/references/integrations.md). Temporary pictures delete themselves |
+| [tiandy-nvr](skills/tiandy-nvr/SKILL.md) | Take snapshots from a Tiandy recorder, [monitor its health](skills/tiandy-nvr/references/integrations.md), find gaps and download recordings, follow events, move PTZ cameras and find out [why a camera stopped recording](skills/tiandy-nvr/references/troubleshooting.md). Temporary pictures delete themselves |
 | [server-management](skills/server-management/SKILL.md) | Plan maintenance windows, capacity and rolling updates across hosts |
 | [linux-sysadmin](skills/linux-sysadmin/SKILL.md) | Check a service, packages and disk space on one Linux machine |
 | [linux](skills/linux/SKILL.md) | Investigate boot failures, kernel behavior, cgroups, I/O and storage recovery |

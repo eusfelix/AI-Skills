@@ -21,11 +21,14 @@ Names follow the [recorder manual](https://tiandy.com.by/wp-content/uploads/inst
 
 ## Find and export footage
 
+If `onvif` reports `recordings: true`, use `recordings` and `download` as described in the skill. Otherwise use the menus:
+
 1. Get the channel, date and time range. Check the recorder's clock first with `onvif`, or by comparing the time on screen. If it is 7 minutes ahead, the event is 7 minutes later on the recorder. Watch for daylight saving time.
 2. Search a wider range than asked, by channel and event type. No motion mark does not prove that nothing happened.
 3. Export through Backup to a USB drive or backup disk, or with the vendor's desktop client.
 4. **Play the exported file on another device** before saying it is saved. Keep the original and convert a copy. If the player shows no image, the video is probably H.265.
-5. For evidence, note the recorder, channel, recorder time, real time and SHA-256 of the file. Give it only to those entitled to it.
+5. To turn a downloaded `.ts` into MP4 without quality loss, run `ffmpeg -i input.ts -c copy output.mp4`. Keep the original, because its `sha256` is the one reported.
+6. For evidence, note the recorder, channel, recorder time, real time and SHA-256 of the file. Give it only to those entitled to it.
 
 ## Changes and their effects
 

@@ -35,6 +35,25 @@ Open the address **without** a login and let VLC ask for it. A command with the 
 
 Prefer ONVIF, then RTSP with one entry per channel. Connect to the cameras directly if they are reachable, because the recorder is otherwise a single point of failure and limits the number of viewers. The other way round, a Tiandy recorder accepts foreign cameras under Cameras → Channels → Basic Configuration → Customized Adding, as ONVIF or RTSP.
 
+## Monitoring
+
+`health` gives one verdict for a scheduled job. For each channel it takes two pictures a few seconds apart and compares them, checks the main stream and compares the recorder's clock with this computer.
+
+```text
+python -I -B "VAULT" run --project "ROOT" nvr:NVR -- python -I -B "<skill_dir>/scripts/tiandy.py" health --channels 1-8
+```
+
+| Exit | Meaning | What the job should do |
+| --- | --- | --- |
+| 0 | All good | Send the heartbeat |
+| 1 | `problems` lists the channel and the check | Alert after two runs in a row |
+| 3 | Login refused | **Stop the job** and alert, since repeated runs can lock the account |
+| 125 | The vault could not start it | Check the entry and the account that runs the job |
+
+Every 5 to 15 minutes is enough. Send only the heartbeat or the short list of problems to an outside service, never pictures. `same-picture` can be a false alarm on a static or synthetic image, so confirm with the clock drawn on it, or use `--gap 0` to skip the comparison. Health does **not** prove that recording works. Once a day run `recordings` for the last 24 hours where the recorder supports it, and expect gaps with motion-only recording.
+
 ## Scheduled pictures
 
-Schedule the same vault command with absolute paths. Use `--output-dir` for a series that must be kept and decide how long, because nothing deletes that folder. For a check that only looks for a fault, leave it out and the pictures expire on their own. Exit 0 means every channel answered, 1 that some failed and 3 that the login was refused. On 3 stop the job, since repeated runs can lock the account.
+Schedule the vault command with absolute paths. Use `--output-dir` for a series that must be kept and decide how long, because nothing deletes that folder. For a check that only looks for a fault, leave it out and the pictures expire on their own.
+
+Never put `--approved` in a scheduled job unless the user asked for exactly that action to repeat.

@@ -43,8 +43,20 @@ This returns a JPEG. It is documented for [OMNY PRO](https://nag.wiki/pages/view
 
 The helper uses the standard calls for time, device information, profiles and stream address. It signs with the recorder's own time, so a wrong clock does not cause a false rejection. It sends the login only to the configured host, even if the device announces another address. It omits the serial number.
 
-Whether a given recorder exposes ONVIF to other programs, and on which port, is not confirmed. Some firmware needs it enabled or needs a separate ONVIF user. `no-onvif` does not mean the recorder is broken.
+Some firmware needs ONVIF enabled or needs a separate ONVIF user, and the port for access from outside is not confirmed. `no-onvif` does not mean the recorder is broken.
+
+| Helper command | ONVIF service | Notes |
+| --- | --- | --- |
+| `onvif` | Media, and Media2 when offered | Media2 also shows H.265 profiles |
+| `recordings` | [Recording Search](https://www.onvif.org/specs/srv/rsrch/ONVIF-RecordingSearch-Service-Spec-v1706.pdf), Profile G | Gaps come from the recorder's own history of present data |
+| `download` | Replay, Profile G | Plays the interval [over RTSP](https://www.onvif.org/specs/stream/ONVIF-Streaming-Spec.pdf) at full speed, H.264 or H.265 |
+| `events` | Events, pull point | Topics and names differ by firmware |
+| `ptz` | PTZ | Depends on the camera behind the channel |
+| `set-time`, `reboot` | Device | Needs an administrator |
+| `discover` | WS-Discovery | Only inside the same network segment |
+
+**Profile G is not on every model.** The sheet of the [TC-R3220 V3.1](https://smartronx.com/product/tc-r3220-speci-b-k-v3-1/) lists profiles S, T and G. The sheet of the [TC-R3110 V3.0](https://ipvision.by/images/images/TIANDY/TIANDY-TC-R3110/TIANDY-TC-R3110-IB-V3.pdf) lists only S and T, so expect `not-supported` for recordings there. A sheet is a promise. The answer to `onvif` is what counts.
 
 ## Not covered
 
-No reliable public description was found for searching or downloading recordings by address, for alarm events or for PTZ through `/CGI/`. Do not invent such addresses. Use the menus, the vendor's client or its SDK, which must be requested from Tiandy or the distributor.
+Newer sheets mention CGI support, but no reliable public description was found for recordings, alarms or PTZ through `/CGI/`. Do not invent such addresses. Sound in downloads, disk state, users and schedules are also not available through the helper. Use the menus, the vendor's client or its SDK, which must be requested from Tiandy or the distributor.

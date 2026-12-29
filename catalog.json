@@ -844,8 +844,8 @@
     },
     {
       "id": "tiandy-nvr",
-      "description": "Work with a Tiandy NVR and its cameras. Save a camera snapshot, check RTSP main and sub streams, ONVIF profiles, clock and ports, diagnose an offline channel or missing recordings, find and export footage, connect Frigate or Home Assistant. „Fă o poză de la camera 3 de pe NVR”, „vezi dacă e cineva la poartă”, „camera nu mai înregistrează”. Pictures clean themselves up. For stored logins add secrets-vault.",
-      "version": "f29287c7634be869fc86da98391eda85ad8ba1a533cd27e68555d7f5f94abc51",
+      "description": "Work with a Tiandy NVR and its cameras. Save a camera snapshot, monitor health, find gaps and download recordings, listen to camera alarms, move PTZ, check RTSP, ONVIF and clock, diagnose an offline channel, connect Frigate or Home Assistant. „Fă o poză de la camera 3 de pe NVR”, „vezi dacă e cineva la poartă”, „camera nu mai înregistrează”, „descarcă filmarea de aseară”. For stored logins add secrets-vault.",
+      "version": "be9f0247deb4f699cd5ebab308f03b2510aa2bef38734a21b2cb1e0e3120d58e",
       "path": "skills/tiandy-nvr/SKILL.md",
       "files": [
         "skills/tiandy-nvr/SKILL.md",

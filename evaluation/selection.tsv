@@ -192,6 +192,9 @@ ro	tiandy-nvr	Vezi dacă e cineva la poartă acum.
 en	tiandy-nvr	Which RTSP address gives the sub stream of my Tiandy cameras?
 ro	tiandy-nvr	Camera de la intrare nu mai înregistrează de ieri.
 ro	tiandy-nvr	Vreau fluxul RTSP de pe NVR în Frigate.
+en	tiandy-nvr	Download last night's recording from the Tiandy NVR and check for gaps.
+ro	tiandy-nvr	Descarcă filmarea de aseară de la camera din parcare.
+en	tiandy-nvr	Move the PTZ camera to the gate preset on the Tiandy recorder.
 en	in-app-browser	Use the built-in browser to inspect an open tab and take screenshots of the homepage.
 ro	in-app-browser	În browserul intern, m-am autentificat deja în tab. Deschide formularul de contact.
 en	secrets-vault	Save an API token in a private vault and use it in a scheduled job.

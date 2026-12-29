@@ -29,6 +29,6 @@ An open port 23 in `probe` is worth attention, because older firmware was report
 
 ## Privacy
 
-Pictures of people are personal data. Take only the channels that the task needs. Opening a picture sends it to the model provider, so tell the user once if the cameras show private rooms, employees or customers. Do not publish pictures, serial numbers or P2P codes. For recording rules, retention or employee monitoring, point to the applicable law and the responsible person instead of giving a legal verdict.
+Pictures of people are personal data. Take only the channels that the task needs. Opening a picture sends it to the model provider, so tell the user once if the cameras show private rooms, employees or customers. Show pictures in the conversation where they were asked for and do not send them to a messaging service, mail or link on your own. Do not publish pictures, serial numbers or P2P codes. For recording rules, retention or employee monitoring, point to the applicable law and the responsible person instead of giving a legal verdict.
 
 Some buyers have purchasing restrictions. Tiandy was added to the [United States Entity List](https://www.wiley.law/alert-US-Commerce-Department-Adds-Dozens-of-High-Tech-Chinese-Companies-to-Entity-List) in December 2022. Mention it only for a purchase or a tender.

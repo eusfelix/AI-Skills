@@ -1,6 +1,6 @@
 # Troubleshooting
 
-Start with one read-only comparison that splits the problem in half. Is it one channel or all of them? Is live view affected, recording, or only remote access? What changed just before? Read the recorder's log around that time before restarting anything, because a restart can hide the cause.
+Run `health` for the affected channels and one that works. Then make one read-only comparison that splits the problem in half. Is it one channel or all of them? Is live view affected, recording, or only remote access? What changed just before? Read the recorder's log around that time before restarting anything, because a restart can hide the cause.
 
 ## Cannot reach the recorder
 
@@ -32,6 +32,8 @@ Cameras on the recorder's own PoE ports are on a separate network. They are usua
 
 Check in this order.
 
+If the recorder supports it, `recordings` with an interval shows exactly where the gaps begin. Match that moment with the log.
+
 1. **Schedule.** Is recording set for this channel, day and type? With motion-only recording, an empty timeline can be correct.
 2. **Clock.** A recorder with the wrong date files recordings under that date.
 3. **Disk state.** Present, initialized, read-write, not full with overwriting turned off.
@@ -53,4 +55,4 @@ If a disk reports SMART errors, export the important footage first, then replace
 
 ## Time is wrong
 
-`clock_offset_seconds` above zero means the recorder is ahead. Set the time zone, then NTP with a server it can reach, and check again after an hour. Cameras may keep their own time and draw it on the picture. Large corrections leave gaps or overlaps in the timeline, so tell the user and note the old offset for past footage.
+`clock_offset_seconds` above zero means the recorder is ahead. The best fix is NTP with a server it can reach, set in the menus after the time zone. Check again after an hour. `set-time` is the quick correction and will drift again. Cameras may keep their own time and draw it on the picture. Large corrections leave gaps or overlaps in the timeline, so tell the user and note the old offset for past footage.

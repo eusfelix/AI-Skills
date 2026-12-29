@@ -6,7 +6,7 @@ Browser control is supplied by the agent host. No PiKVM API key, browser extensi
 
 | User request | Procedure |
 | --- | --- |
-| “Folosește browserul intern” | Prefer the client's native browser skill and tools. In OpenCode use its own browser instructions when available. The catalog's `in-app-browser` is a fallback for session handling. Inspect supported actions, list tabs and bind the chosen tab handle. |
+| “Use the built-in browser” or „Folosește browserul intern” | Prefer the client's native browser skill and tools. In OpenCode use its own browser instructions when available. The catalog's `in-app-browser` is a fallback for session handling. Inspect supported actions, list tabs and bind the chosen tab handle. |
 | “Use my Chrome / Edge / Firefox / Safari window” | Find the named browser and the user-selected profile or window through an attached browser connector. Reuse its tab by identity. If it has no connector, use supported desktop interaction only within the requested surface and authorization. Check the foreground window before every system-level input. |
 | “Use another browser” | Choose a supported, attached alternative within scope. Establish a separate authenticated session there. Keep the original quiet while testing. Compare the same appliance, port and mode without driving both sessions. |
 | “I am already signed in” | Locate the original tab. If it is unavailable, identify the missing attachment or let the user complete that part. A new private profile cannot be assumed to share the session. |

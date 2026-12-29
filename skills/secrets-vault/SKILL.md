@@ -5,6 +5,8 @@ description: "Use a stored API token or full connection details by name in scrip
 
 # Secrets vault
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 Work with connections by name. One entry holds everything a service needs, such as the address, user name and token. The [vault helper](scripts/vault.py) keeps it outside every project and places it in the environment of one program. You can see visible fields such as the host. You never see passwords, tokens or keys.
 
 It opens no windows and has no master password, so the same command works in a conversation and in a scheduled job.
@@ -16,10 +18,10 @@ It uses Python 3.9+, which includes the version Apple ships with its developer t
 “Activează seiful”, “activate secrets-vault” or any task that needs a credential means run start yourself. Use `py -3` or `python` on Windows and `python3` elsewhere.
 
 ```text
-python -I -B "<skill_dir>/scripts/vault.py" start --lang ro
+python -I -B "<skill_dir>/scripts/vault.py" start --lang en
 ```
 
-Start checks protection, prepares the vault and returns the available names. It also installs a stable copy of the helper and returns its path as `vault`. Use that path, shown below as VAULT, for everything else. Repeating start is safe and updates the copy. Set `--lang` to `ro` or `en` to match the user. The prompts of the add command then use that language. Write your own replies in it too, and explain error codes instead of pasting JSON. Tell the user in one line that the vault is ready and which names exist.
+Start checks protection, prepares the vault and returns the available names. It also installs a stable copy of the helper and returns its path as `vault`. Use that path, shown below as VAULT, for everything else. Repeating start is safe and updates the copy. Set `--lang ro` for a user who writes in Romanian and `--lang en` for everyone else. The prompts of the add command then use that language. For a user of another language, explain the English prompts before giving the command. Write your own replies in the language of the user, and explain error codes instead of pasting JSON. Tell the user in one line that the vault is ready and which names exist.
 
 ## Add a missing entry
 

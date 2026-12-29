@@ -5,6 +5,8 @@ description: "Administer, audit, repair and upgrade WordPress and WooCommerce. D
 
 # WordPress operations
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 Start with the exact installation, user-visible symptom, last known good state and last change. A dashboard, a filesystem tree and a database can belong to three different sites. Match the domain, document root, site URL, table prefix and multisite blog before touching state. Use aliases for sensitive identifiers.
 
 **A rollback can rewind customer activity.** Separate code, schema, uploads, scheduled actions and orders written after the restore point. On a private copy test whether the previous plugin works against the current schema. If it does, prefer the narrow reversible correction. Otherwise plan a compatible forward fix or a reconciled restore. Check order counts, newest IDs and pending actions with outbound mail and payments disabled in the copy.

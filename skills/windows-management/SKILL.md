@@ -5,6 +5,8 @@ description: "Manage Windows 10, Windows 11 and Windows Server including Server 
 
 # Windows workstation and server management
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 Cover Windows 10 and 11, Windows Server including Server Core, Desktop Experience and mixed-version estates. Detect the actual release and capabilities before selecting commands. A legacy host may lack newer cmdlets, policy support or servicing options. For documentation-only requests work from supplied evidence and do not connect to systems.
 
 For a matching case, see [Diagnose a setting that returns after every refresh](references/advanced.md).

@@ -5,6 +5,8 @@ description: "Find the owner, schema, aspects and relationships of a dataset or 
 
 # Knowledge Catalog discovery
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 For a matching case, see [Prove the row grain before recommending a join](references/advanced.md).
 
 **An empty search may be a visibility boundary.** Verify catalog environment, location, resource type and caller visibility with a known, permitted reference entry. Repeat one filter at a time. If the reference disappears too, report the exact coverage gap. If it survives, distinguish an absent catalog entry from missing source data. Avoid broadening access or reading table rows to settle a metadata question.

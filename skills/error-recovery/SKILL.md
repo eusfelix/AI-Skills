@@ -5,6 +5,8 @@ description: Recover a failed command, interrupted job, partial batch or uncerta
 
 # Recover an interrupted operation
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 Use when an attempted action failed, stalled, partly completed or returned an uncertain outcome. Preserve the user's goal and active limits. For an unexplained service outage start with `troubleshooting`. For a known product, retain its specialist.
 
 **A batch failed between two durable steps.** For each item compare the authoritative receipt, downstream state and checkpoint. A committed payment with a missing notification needs a notification repair only. If the second system has no lookup by operation ID, hold that item as uncertain and continue independent work. Reuse an existing idempotency key only within its documented scope and lifetime.

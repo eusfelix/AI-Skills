@@ -5,6 +5,8 @@ description: "Create, improve, evaluate or package portable SKILL.md workflows f
 
 # Skill Creator for Agent Skills clients
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 For a matching case, see [Run a blind comparison for a smaller model](references/advanced.md).
 
 **When a helper is optional.** State which runtime and minimum version the helper actually needs, which machine runs it and what can still be checked without it. For missing software offer an authorized installation from a verified source and retest the capability. Distinguish missing access from missing software. Trial the absent-runtime branch in a clean fixture, then rerun the same input after setup. Fail the trial if the agent invents output or changes the wrong machine.

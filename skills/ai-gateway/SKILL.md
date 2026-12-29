@@ -5,6 +5,8 @@ description: "Use when an LLM works in one app but the IDE reports model not fou
 
 # LLM gateways and model routing
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 Use the client’s actual OS, network and trust store. On Windows call `curl.exe` explicitly, on Linux or macOS use `curl`, or use the installed SDK. Keep request JSON in a private UTF-8 file and credentials in the client’s secret store.
 
 For a matching case, see [Diagnose missing or duplicated tool calls](references/advanced.md).

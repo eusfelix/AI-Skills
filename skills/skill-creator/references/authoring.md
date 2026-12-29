@@ -14,6 +14,15 @@ Frontmatter is selection metadata. Prefer “Find and inspect Google Cloud catal
 - Distinguish handoff from collaboration. “For a failed build use the CI skill” redirects the task. “Pair with the CI skill to test this release” makes sense only if both tasks were requested. Check that named neighbors exist in the target catalog.
 - Treat 250–500 characters as a writing target for this bilingual collection. Follow the destination's metadata limits. Preserve short descriptions elsewhere when they already route well.
 
+## Serve users in any language
+
+Write the skill in English. The agent uses it for requests in English, Romanian or any other language and replies in the language of the user. Do not create a second translated skill, because both copies would compete for selection and drift apart.
+
+- Include a natural English trigger and a short Romanian example in the description. Test both in the selection fixtures. Other languages rely on the model matching the meaning.
+- Keep the shared **Language** paragraph from the initializer at the top of the body.
+- Give fixed user-facing wording in English, with a Romanian version when the exact phrase matters. Tell the agent to translate it for other languages.
+- Keep helper output and errors in English. The agent explains them in the language of the user.
+
 ## Choose the right instruction strength
 
 | Situation | Instruction style |

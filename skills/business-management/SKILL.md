@@ -5,6 +5,8 @@ description: "Use to organize people and day-to-day operations. Plan shifts, ass
 
 # Business management and operations
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 Use the team’s existing tools. If formats differ, provide a plain Markdown action table or UTF-8 CSV with explicit dates, time zone and units. Check that the recipient can read it.
 
 For a matching case, see [Separate throughput gains from a growing service backlog](references/advanced.md).

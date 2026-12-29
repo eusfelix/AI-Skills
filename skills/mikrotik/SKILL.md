@@ -5,6 +5,8 @@ description: "Configure or diagnose MikroTik RouterOS when WinBox access breaks,
 
 # MikroTik RouterOS
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 For a matching case, see [Separate failover of new flows from existing sessions](references/advanced.md).
 
 **The router is reachable but a VLAN client is isolated.** Trace one client MAC and VLAN ID from the ingress port to its intended destination. Compare intended and effective tagged and untagged membership, ingress PVID and learned forwarding entry. Include the bridge interface when the router terminates that VLAN. A working router-originated probe omits client ingress. Before a change prove an independent management path. Verify one allowed flow and one required isolation boundary from client endpoints.

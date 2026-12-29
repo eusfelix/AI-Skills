@@ -5,6 +5,8 @@ description: "Design or review a network before changing it. Plan IP addressing,
 
 # Network engineering
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 Run the offline helper with Python 3 (`py -3` or `python` on Windows, `python3` on Linux or macOS). Run device-specific checks at the intended endpoint using that platform’s tools.
 
 For a matching case, see [Verify redundancy under shared-path failure](references/advanced.md).

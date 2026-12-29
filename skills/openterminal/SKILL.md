@@ -5,6 +5,8 @@ description: "Use OpenTerminal to run a bounded local task in a disposable Linux
 
 # OpenTerminal in local Docker
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 For a matching case, see [Prove the exported file came from this run](references/advanced.md).
 
 **Creation returned an error after submission.** Keep the run ID and manifest. Rediscover the recorded local daemon, then look up only the exact pending container name. Confirm labels and immutable ID before stopping an owned match. If the daemon changed or ownership is uncertain, report cleanup as unverified. A missing response does not justify a second job. Check artifact integrity independently of cleanup.

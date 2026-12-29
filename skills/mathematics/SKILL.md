@@ -5,6 +5,8 @@ description: "Use for a proof, counterexample, equation, optimization, probabili
 
 # Mathematics
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 No OS-specific software is required. Keep intermediate values exact where feasible. State decimal conventions, units and rounding when transferring results between software or locales.
 
 For a matching case, see [Check conditional probability with a count table](references/advanced.md).

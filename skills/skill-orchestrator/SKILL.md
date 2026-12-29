@@ -5,6 +5,8 @@ description: "Select skills on request or when a mixed task needs multiple speci
 
 # Select skills for a mixed request
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 Use for explicit routing questions or genuinely mixed tasks. Skip orchestration when one obvious skill covers the work. This guide helps select procedures. It does not install skills, change client configuration or enable automatic loading.
 
 For a matching case, see [Route a partial job without loading every helper](references/advanced.md).

@@ -78,6 +78,10 @@ The offline check normalizes case, accents and punctuation, drops common words a
 
 This is a lexical regression test. It has no network or model dependency and does not change agent routing. It cannot infer intent, negation, unseen synonyms or native client behavior. For model trials keep expected labels hidden, log the client and model, and compare unfamiliar requests before and after the edit using the [behavioral scenarios](evaluation/scenarios.md).
 
+## Language support
+
+Skills are written in English and serve users in any language from one source. [tests/test_languages.py](tests/test_languages.py) fails when a skill lacks the shared language paragraph or a Romanian example in its description. Script output stays in English and the agent explains it. The selection fixtures cover the triggers. These checks do not show which language a model will actually use. Confirm that with the [behavioral scenarios](evaluation/scenarios.md).
+
 ## Maintenance
 
 1. Edit the canonical `SKILL.md` and supporting files for one skill. Keep the description specific and concise, with activation boundaries.

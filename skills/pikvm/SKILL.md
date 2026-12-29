@@ -5,6 +5,8 @@ description: "Operate a PiKVM (Pi KVM) hardware console in the integrated or ext
 
 # PiKVM remote console
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 Operate the hardware console through the user's chosen browser on Windows, Linux or macOS. Separate three environments throughout the task.
 
 | Surface | What an action affects |
@@ -13,7 +15,7 @@ Operate the hardware console through the user's chosen browser on Windows, Linux
 | PiKVM dashboard, System, Drive or Web Terminal | PiKVM appliance and its attached interfaces |
 | Focused KVM video and forwarded keyboard or mouse | Selected physical target, including firmware and bootloader |
 
-**First decision.** Does the user want a plan, observation, input, virtual media or power control? For a plan use supplied evidence only. “Vezi de ce nu pornește” permits diagnosis within scope. It does not imply a reset, boot change or installation. Use `safe-mode` for consequential actions and reuse existing scoped authorization. Follow the [expert-team contract](references/expert-team.md) with a console operator and an independent reviewer of target identity, impact and recovery. Only the primary agent drives the browser. Share redacted facts only.
+**First decision.** Does the user want a plan, observation, input, virtual media or power control? For a plan use supplied evidence only. “See why it won't boot” or „Vezi de ce nu pornește” permits diagnosis within scope. It does not imply a reset, boot change or installation. Use `safe-mode` for consequential actions and reuse existing scoped authorization. Follow the [expert-team contract](references/expert-team.md) with a console operator and an independent reviewer of target identity, impact and recovery. Only the primary agent drives the browser. Share redacted facts only.
 
 ## Establish control
 
@@ -31,9 +33,9 @@ Operate the hardware console through the user's chosen browser on Windows, Linux
 | Change port, check power, restart, attach ISO/IMG or boot recovery media | [Check switch mapping, ATX and Drive state](references/power-media.md) |
 | Rehearse a case without a connected device | [Offline exercises](references/lab.md) |
 
-For a first read-only inspection report the actual browser, selected port, signal state, visible boot stage and one next check. Avoid copying serial numbers or private screen text. For example, “Portul 2.3 are semnal HDMI. Văd meniul UEFI. Nu am trimis taste și nu am schimbat setări.”
+For a first read-only inspection report the actual browser, selected port, signal state, visible boot stage and one next check. Avoid copying serial numbers or private screen text. For example, “Port 2.3 has an HDMI signal. I can see the UEFI menu. I sent no keys and changed no settings.” In Romanian, „Portul 2.3 are semnal HDMI. Văd meniul UEFI. Nu am trimis taste și nu am schimbat setări.”
 
-Example. “În Chrome văd BIOS-ul, iar în browserul intern am ecran negru.” Verify both observations concern the same machine and time. Inspect stream mode and the integrated browser's ability to display video. Keep the requested browser and avoid changing the host's power.
+Example. “Chrome shows the BIOS, but the built-in browser is black” or „În Chrome văd BIOS-ul, iar în browserul intern am ecran negru.” Verify both observations concern the same machine and time. Inspect stream mode and the integrated browser's ability to display video. Keep the requested browser and avoid changing the host's power.
 
 ## Finish
 

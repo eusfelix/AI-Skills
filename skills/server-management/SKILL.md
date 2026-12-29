@@ -5,6 +5,8 @@ description: "Plan maintenance windows, rolling updates, capacity and availabili
 
 # Server management
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 Separate the controller from each managed OS. Use SSH, an approved Windows management session or the provider console as appropriate. Confirm the target hostname before interpreting service, reboot or package state.
 
 For a matching case, see [Size a maintenance wave against simultaneous failures](references/advanced.md).

@@ -5,6 +5,8 @@ description: "Audit unsupported claims in a draft against supplied evidence. Ide
 
 # Audit claims against evidence
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 Use when a particular claim, citation, command or field may be invented. Work from the supplied material and authorized evidence. For open-ended source discovery use `deep-research`. Ordinary creative writing needs no factual audit unless requested.
 
 For a matching case, see [Check a claim against the exact evidence](references/advanced.md).

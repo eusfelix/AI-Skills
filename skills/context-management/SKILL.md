@@ -5,6 +5,8 @@ description: "Summarize a long conversation into a compact handoff or resume int
 
 # Resume a long task safely
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 Use for a handoff, a context limit or resuming interrupted work. Preserve enough state to choose the next action. Avoid recording a play-by-play or changing persistent memory without authorization.
 
 For a matching case, see [Resume safely when the handoff is stale](references/advanced.md).

@@ -5,6 +5,8 @@ description: Measure workload regressions and diagnose slow requests, high laten
 
 # Performance engineering
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 Start with a user-visible symptom, a matched healthy interval and a target. Use supplied evidence for offline work. Select the affected operation, workload class, environment and measurement boundary. Keep client latency, server time and queue time distinct.
 
 For a matching case, see [Detect a regression hidden by a faster average](references/advanced.md).

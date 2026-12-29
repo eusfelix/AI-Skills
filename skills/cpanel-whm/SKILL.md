@@ -5,6 +5,8 @@ description: "Use for hosting account or reseller administration in cPanel and W
 
 # cPanel and WHM operations
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 Start with the exact account, owner or reseller, domain, server, software build and intended effect. From Windows, Linux or macOS use the authorized panel, verified HTTPS API or existing SSH connection. Linux commands belong on the identified hosting server. For documentation or planning use supplied evidence only.
 
 For a matching case, see [Trace split ownership after an account transfer](references/advanced.md).

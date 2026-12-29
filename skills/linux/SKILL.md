@@ -5,6 +5,8 @@ description: "Diagnose Linux kernel panic, failed boot, cgroup memory kills, I/O
 
 # Advanced Linux administration
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 For a matching case, see [Distinguish a local memory limit from a host-wide kill](references/advanced.md).
 
 **A write succeeds on the host but fails in a service.** Compare how the same path resolves inside the unit's mount namespace and on the host. Check the service identity, mount flags, bind mappings and sandbox write paths. Distinguish read-only filesystem errors from permission denials and storage exhaustion. A host-side administrator write proves little about the service context. Verify the narrow fix through the original application path.

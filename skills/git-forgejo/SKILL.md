@@ -5,6 +5,8 @@ description: "Use for Git commits, branches, merge conflicts, pull requests, rel
 
 # Git and Forgejo
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 Use Git on Windows, Linux or macOS. Inspect repository attributes, line endings, filename case and executable modes before staging. Check which SSH client, agent and known-hosts store the actual Git process uses.
 
 For a matching case, see [Classify an interrupted push when the remote has moved](references/advanced.md).

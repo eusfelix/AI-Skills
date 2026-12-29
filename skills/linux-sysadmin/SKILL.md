@@ -5,6 +5,8 @@ description: "Use for everyday work on one Linux host. Check systemd service sta
 
 # Linux systems administration
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 From Windows, Linux or macOS, run Linux probes in an authorized session on the target. Confirm the hostname and init system first. A local WSL distribution, VM or container is a separate target.
 
 For a matching case, see [Explain why disk usage and directory totals disagree](references/advanced.md).

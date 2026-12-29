@@ -5,6 +5,8 @@ description: "Choose a target market, position a new service, design a pricing m
 
 # Business strategy and pricing
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 No desktop application is required. Present offers and assumptions in a portable comparison table. Keep currency, market and billing period visible when transferring to a worksheet.
 
 For a matching case, see [Test whether an add-on grows total contribution](references/advanced.md).

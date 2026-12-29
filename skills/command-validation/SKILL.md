@@ -5,6 +5,8 @@ description: Review a shell command before execution. Check target host, shell s
 
 # Command validation
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 Review the exact proposed invocation before it can have consequences. For a review-only request never run the submitted text. A familiar read-only lookup normally needs no separate workflow.
 
 For a matching case, see [Detect target drift after a successful preview](references/advanced.md).

@@ -5,11 +5,13 @@ description: "Enable or disable memory for this project. „Activează memoria p
 
 # Project memory
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 Use short, reviewed notes to continue a project across sessions or clients on the same machine and OS account. The [local helper](scripts/memory.py) uses Python 3.10+ with SQLite on Windows, Linux and macOS. Before first use check [runtime readiness](references/runtime.md) with doctor. If a dependency is missing, offer to install it automatically in the user's language. With agreement, install from a trusted source, verify and resume. No server, background process or project files are required.
 
 ## One project switch
 
-“Activează memoria pentru acest proiect” means run enable for the confirmed root and verify status. “Dezactivează memoria” means disable immediately, verify and stop using previously retrieved notes. Keep the notes. Never ask the user to select a mode. Honor local-only and read-only restrictions.
+“Enable memory for this project” or „Activează memoria pentru acest proiect” means run enable for the confirmed root and verify status. “Disable memory” or „Dezactivează memoria” means disable immediately, verify and stop using previously retrieved notes. Keep the notes. Never ask the user to select a mode. Honor local-only and read-only restrictions.
 
 At the first project task each session run start once. Repeat on root or module changes. When off, continue silently without saving. When on, use the returned index to recall relevant keys. After a meaningful milestone automatically save verified facts, confirmed decisions, lessons or checkpoints using put with --auto. Capture the outcome and remaining work before a handoff. Skip trivial chat, duplicate information and unverifiable claims.
 

@@ -5,6 +5,8 @@ description: "Transfer, upload, download, resume or synchronize files over FTP a
 
 # FTP and FTPS file operations
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 Identify the required outcome first. Listing a directory, downloading one backup, staging a release and replacing an existing site have different effects. If only a plan is requested, work from supplied manifests without connecting.
 
 **A resume starts from the wrong bytes.** Check transfer mode, source identity and whether the partial destination is an exact prefix of the current source. A byte count alone cannot establish that after a rotation or text conversion. If a trustworthy prefix comparison is unavailable, stage a complete binary transfer at a fresh name. Verify the final content independently and preserve the old destination until replacement is authorized.

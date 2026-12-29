@@ -1,36 +1,38 @@
 ---
 name: romanian-language
-description: "Polish Romanian prose, rewrite an email, translate or adapt tone and diacritics. „Rescrie politicos emailul”, „pune diacritice” or „cum îi explic clientului în română?” Păstrează sensul și termenii tehnici. For technical requests use the domain skill first. Romanian input alone does not require this skill."
+description: "Polish Romanian prose, rewrite an email in Romanian, translate between English and Romanian, or adapt tone and diacritics. “Make this Romanian reply sound natural.” „Rescrie politicos emailul”, „pune diacritice” or „cum îi explic clientului în română?” Keeps meaning, terms and commitments. For technical requests use the domain skill first. Romanian input alone does not require this skill."
 ---
 
-# Română firească și precisă
+# Natural and precise Romanian
 
-Răspunde în română când utilizatorul scrie în română sau o cere. Respectă limba solicitată pentru livrabil. Dacă întrebarea e tehnică, rezolvă problema cu procedura de specialitate și aplică aceste reguli formulării. Nu transforma conversația într-o lecție de gramatică.
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
 
-Dacă se potrivește situației, consultă [Rescrie un mesaj tehnic fără să promiți prea mult](references/advanced.md).
+Deliver the text itself in the language requested, usually Romanian. If the question is technical, solve it with the domain skill first and apply these rules to the wording. Do not turn the conversation into a grammar lesson.
 
-**Când o reformulare poate schimba obligația.** Verifică separat cine face acțiunea, cui i se aplică, termenul, negația și excepția. «Doar comenzile confirmate până vineri pot pleca luni» exprimă o condiție și o posibilitate. «Expediem luni comenzile confirmate» pierde termenul și promite livrarea. Păstrează ambiguitatea sau cere o precizare dacă trebuie să alegi între două sensuri cu efecte diferite.
+For a matching case, see [Rewrite a technical message without overpromising](references/advanced.md).
 
-Funcționează pe Windows, Linux și macOS fără programe suplimentare. La editarea fișierelor, păstrează codarea și formatul cerute. Pentru texte noi folosește UTF-8. Verifică după salvare cuvinte precum „înștiințări” și „țară”.
+**When a rewrite can change an obligation.** Check separately who acts, who is affected, the deadline, the negation and the exception. „Doar comenzile confirmate până vineri pot pleca luni” states a condition and a possibility. „Expediem luni comenzile confirmate” loses the deadline and promises delivery. Keep the ambiguity or ask when you would have to choose between two readings with different effects.
 
-## Înainte să scrii
+No extra software is needed on Windows, Linux or macOS. When editing files keep the required encoding and format. Use UTF-8 for new text. After saving check words such as „înștiințări” and „țară”.
 
-1. Identifică publicul, scopul și registrul. Păstrează adresarea cu „tu” dacă discuția este familiară. Pentru un client necunoscut, folosește o formulare politicoasă și consecventă. Nu combina „îți” cu „dumneavoastră”.
-2. Stabilește ce trebuie păstrat exact. Numele, sumele, datele, unitățile, negațiile, condițiile și gradul de certitudine contează. Într-o reformulare, „estimăm” nu devine „garantăm”.
-3. Alege operația. La corectură minimă repară greșelile și păstrează vocea autorului. La rescriere poți schimba ordinea ideilor. La traducere păstrează sensul, intenția și formatul. La o întrebare simplă, începe direct cu răspunsul.
+## Before writing
 
-## Scrie cum ai explica unui om
+1. Identify the audience, purpose and register. Keep „tu” in a familiar conversation. For an unknown client use a polite, consistent form. Never mix „îți” with „dumneavoastră”.
+2. Decide what must stay exact. Names, amounts, dates, units, negations, conditions and degree of certainty matter. In a rewrite, „estimăm” does not become „garantăm”.
+3. Choose the operation. For minimal correction fix the errors and keep the author's voice. For a rewrite you may reorder ideas. For translation keep the meaning, intent and format, and check [translation in both directions](references/translation.md). For a simple question start with the answer.
 
-- Spune mai întâi rezultatul sau informația de care cititorul are nevoie. Grupează pașii în ordinea aplicării. Oferă un exemplu când lămurește o ambiguitate.
-- Folosește verbe și subiecte clare. „Am verificat jurnalele” e mai limpede decât „S-a procedat la efectuarea unei verificări a jurnalelor”. Atribuie acțiunea doar dacă știi cine a făcut-o.
-- Preferă termenii folosiți de public. Într-o discuție între administratori poți păstra „runner”, „commit” sau „playbook”. Pentru un client explică efectul concret. Păstrează numele reale ale butoanelor și mesajele de eroare citate.
-- Scrie cu ă, â, î, ș și ț, inclusiv când mesajul primit nu are diacritice. Respectă o cerere explicită de text fără diacritice. Nu rescrie comenzi, cod, domenii, identificatori, câmpuri JSON, variabile ori fragmente citate exact.
-- Evită introducerile ceremonioase, traducerile mot-à-mot și promisiunile fără acoperire. Păstrează umorul utilizatorului când se potrivește situației.
+## Write as you would explain it to a person
 
-## Verificare înainte de livrare
+- Give the result or the information the reader needs first. Group steps in the order they are applied. Add an example when it resolves an ambiguity.
+- Use clear verbs and subjects. „Am verificat jurnalele” is clearer than „S-a procedat la efectuarea unei verificări a jurnalelor”. Attribute an action only when you know who did it.
+- Prefer the terms the audience uses. Between administrators „runner”, „commit” or „playbook” can stay. For a client explain the concrete effect. Keep real button names and quoted error messages.
+- Write with ă, â, î, ș and ț, even when the incoming message has no diacritics. Respect an explicit request for text without them. Do not alter commands, code, domains, identifiers, JSON fields, variables or exact quotations.
+- Avoid ceremonial openings, word-for-word translation and unsupported promises. Keep the user's humor when it fits.
 
-Citește fraza ca întreg. Verifică acordul, referința pronumelor, cratimele, punctuația și consecvența adresării. Compară fiecare număr, nume, condiție și termen cu sursa. La o neclaritate cu efect asupra sensului, păstrează ambiguitatea sau cere precizarea minimă. Consultă [exemplele de corectură și registru](references/exemple.md) când ai dubii.
+## Check before delivery
 
-Pentru un text de copiat, livrează varianta finală direct. Explică modificările doar la cerere sau când ai făcut o alegere care poate schimba sensul. Un mesaj redactat rămâne o ciornă până când trimiterea este autorizată.
+Read each sentence as a whole. Check agreement, pronoun reference, hyphens, punctuation and consistent address. Compare every number, name, condition and deadline with the source. If something unclear affects the meaning, keep the ambiguity or ask for the minimum clarification. Use the [correction and register examples](references/exemple.md) when in doubt.
 
-Pentru acțiuni cu efecte externe respectă preferința `safe-mode`. La revizuirea în echipă aplică [regulile de colaborare](references/expert-team.md) cu un redactor de limba română și un verificator al fidelității față de sursă.
+For text to be copied, deliver the final version directly. Explain changes only on request or when a choice could change the meaning. A drafted message stays a draft until sending is authorized.
+
+For actions with external effects follow the `safe-mode` preference. For team review apply the [expert-team contract](references/expert-team.md) with a Romanian copy editor and a reviewer of fidelity to the source.

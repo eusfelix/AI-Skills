@@ -199,3 +199,5 @@ ro	secrets-vault	Mută parola din seif, o vreau globală, nu doar pentru proiect
 en	secrets-vault	Make the stored token available only for this project in the vault.
 ro	secrets-vault	Loghează-te pe site cu parola din seif.
 en	secrets-vault	Fill the browser login with the password stored in the vault.
+en	romanian-language	Translate this message from English to Romanian and keep the commitments.
+ro	romanian-language	Tradu mesajul în română și pune diacritice, fără să schimbi termenul.

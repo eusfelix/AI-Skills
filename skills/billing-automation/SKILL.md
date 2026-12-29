@@ -5,6 +5,8 @@ description: "Trace duplicate invoices, missing payment callbacks, refunds and s
 
 # Billing and subscription automation
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 Use a sandbox provider or offline fixtures on any OS. Preserve raw payload bytes across transports. Avoid shell pipelines that re-encode JSON, change line endings or convert identifiers to numbers.
 
 For a matching case, see [Reconcile split payments, reversals and late events](references/advanced.md).

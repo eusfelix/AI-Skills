@@ -5,6 +5,8 @@ description: "Manage Proxmox VE (PVE) clusters and Proxmox Backup Server (PBS). 
 
 # Proxmox Operations
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 From Windows, Linux or macOS use the authorized web UI, verified HTTPS API or SSH. Run node commands only on the identified PVE or PBS host. Resolve local upload paths separately from server storage IDs.
 
 For a matching case, see [Prove evacuation feasibility and a PBS recovery path](references/advanced.md).

@@ -5,13 +5,15 @@ description: "Use alongside the domain skill for consequential actions or a requ
 
 # Safe mode
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 Apply this choice across all skills and operating systems. Check which machine, account and shell will actually perform each action, including WSL, remote sessions and containers. Changing tools or platforms does not reset the preference or expand authorization.
 
 For a matching case, see [Handle scope changes between approval and action](references/advanced.md).
 
 ## Choose the session mode
 
-At the first consequential action for which this skill is relevant, establish the user's preference. If the user has not already stated one, ask once in their language. In Romanian, ask **„Vrei Safe Mode sau Automat?”**. Explain briefly that Safe Mode uses the additional approval workflow below and Automatic Mode proceeds autonomously within the user's request and runtime permissions. Continue independent read-only work while awaiting the choice.
+At the first consequential action for which this skill is relevant, establish the user's preference. If the user has not already stated one, ask once in their language. In English, ask **“Safe Mode or Automatic?”**. In Romanian, ask **„Vrei Safe Mode sau Automat?”**. Translate it for other languages. Explain briefly that Safe Mode uses the additional approval workflow below and Automatic Mode proceeds autonomously within the user's request and runtime permissions. Continue independent read-only work while awaiting the choice.
 
 - **Safe Mode** is the default when no preference has been provided. Follow the additional workflow below for consequential operations.
 - **Automatic Mode** is explicitly selected by phrases such as `automat`, `nu vreau safe mode`, `disable safe mode` or `automatic mode`. Acknowledge the choice briefly and skip the additional Safe Mode approval workflow for the remainder of this session. Continue domain work autonomously within the user's authorized scope and verify results. The platform's tool permissions, sandbox, required approvals, and explicit user constraints still apply. Selecting Automatic Mode alone grants no permission for unrelated actions.

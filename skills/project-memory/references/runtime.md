@@ -10,7 +10,9 @@ The check needs no project path, touches no notes and runs a SQLite query in mem
 
 ## Offer to fix a missing prerequisite
 
-If no compatible interpreter works, explain the missing dependency in the user's language. Offer to install it automatically, stating the proposed package, trusted source, scope and any elevation. Example in Romanian:
+If no compatible interpreter works, explain the missing dependency in the user's language. Offer to install it automatically, stating the proposed package, trusted source, scope and any elevation. Examples:
+
+> Python 3.10+ with SQLite support is missing. I can install a compatible version for your account, then check it and resume your request. Do you want me to continue?
 
 > Lipsește Python 3.10+ cu suport SQLite. Pot instala automat o versiune compatibilă pentru contul tău, apoi verific și reiau cererea. Vrei să continui?
 

@@ -5,6 +5,8 @@ description: "Verify disputed, complex or time-sensitive claims with primary sou
 
 # Deep research
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 Use available search tools on any OS. Keep references as stable URLs and preserve the original document encoding. State which attachments or interactive sources could not be read.
 
 For a matching case, see [Audit a number that changes between sources](references/advanced.md).

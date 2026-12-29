@@ -5,6 +5,8 @@ description: "Implement features, debug application code, refactor modules, asse
 
 # Software engineering
 
+**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
+
 Identify the requested deliverable first. A review produces findings. An implementation produces a tested change. A design request produces a decision and its consequences. Preserve the user's scope when switching modes. Review-only means no edits, staging, commits or publication.
 
 For a matching case, see [Prove rollback across a mixed-version release](references/advanced.md).

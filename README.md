@@ -32,7 +32,7 @@ Pick the closest match. For a smaller model, name the skill, the target, what it
 | Skill | When to use |
 | --- | --- |
 | [safe-mode](skills/safe-mode/SKILL.md) | Apply the session choice to consequential actions in **every** domain, from publishing Git changes to restoring backups or issuing refunds |
-| [romanian-language](skills/romanian-language/SKILL.md) | Write naturally in Romanian, adapt tone, restore diacritics or polish technical and business messages |
+| [romanian-language](skills/romanian-language/SKILL.md) | Write naturally in Romanian, translate to or from English, adapt tone, restore diacritics or polish technical and business messages |
 
 Ordinary explanations, calculations and drafting can proceed directly. Before a consequential action, reuse the user's existing choice or ask once. Changing skills or operating systems does not change modes. The [neutral catalog](catalog.json) declares `safe-mode` as a dependency for every other skill. Clients vary in how they load instructions. This is agent guidance, not an operating-system permission control.
 

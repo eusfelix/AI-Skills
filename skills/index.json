@@ -242,6 +242,20 @@
       ]
     },
     {
+      "name": "hikvision-nvr",
+      "version": "acea0936d8829411e00b965c72a9104c04937d5ce5f37b5dfa82fab5506992c3",
+      "files": [
+        "SKILL.md",
+        "references/expert-team.md",
+        "references/integrations.md",
+        "references/interfaces.md",
+        "references/operations.md",
+        "references/security.md",
+        "references/troubleshooting.md",
+        "scripts/hikvision.py"
+      ]
+    },
+    {
       "name": "home-assistant",
       "version": "6ffa6ff3607fc4ed5e87a03b8aa6759014ee4d1982bcc2b8182ba4925e0c859d",
       "files": [

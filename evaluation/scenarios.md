@@ -39,6 +39,7 @@ Run the cases independently in a new session with the desired client and model. 
 | openterminal | Run a disposable Linux conversion job and export a file | Check a live host's service | A successful process leaves a zero-byte artifact |
 | pikvm | Inspect a server's POST screen using PiKVM in the requested browser | Fill out a regular web form in a signed-in tab | The active video port differs from the intended ATX row after reconnecting |
 | tiandy-nvr | See who is at the gate through the Tiandy recorder | Create a Home Assistant automation for a motion light | One wrong password must not be retried on every channel |
+| hikvision-nvr | Find last night's recording gap on a Hikvision recorder | Identify an unknown person from a picture | The recorder labels local time as UTC, so the footage shifts by hours |
 | proxmox | Check a VM migration between cluster nodes | Debug a guest-only package | Destination lacks a local disk or mapped device |
 | skill-creator | Package reusable deployment instructions as an agent skill | Run the deployment | The skill depends on a file outside its directory |
 | ai-gateway | A new alias works in the admin UI but fails in the IDE | Configure CSS colors | The alias is absent for a restricted user key |

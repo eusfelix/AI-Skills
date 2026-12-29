@@ -354,6 +354,25 @@
       ]
     },
     {
+      "id": "hikvision-nvr",
+      "description": "Work with a Hikvision NVR or DVR (also HiLook) over ISAPI. Check disks, offline cameras, clock and recording gaps, save a snapshot, find and download footage, watch live alarms, verify RTSP, go to a PTZ preset, change a setting or reboot after confirmation. „Descarcă înregistrarea de aseară de la camera 2 Hikvision”, „verifică discurile și camerele de pe Hikvision”. Temporary files clean themselves up. For stored logins add secrets-vault.",
+      "version": "acea0936d8829411e00b965c72a9104c04937d5ce5f37b5dfa82fab5506992c3",
+      "path": "skills/hikvision-nvr/SKILL.md",
+      "files": [
+        "skills/hikvision-nvr/SKILL.md",
+        "skills/hikvision-nvr/references/expert-team.md",
+        "skills/hikvision-nvr/references/integrations.md",
+        "skills/hikvision-nvr/references/interfaces.md",
+        "skills/hikvision-nvr/references/operations.md",
+        "skills/hikvision-nvr/references/security.md",
+        "skills/hikvision-nvr/references/troubleshooting.md",
+        "skills/hikvision-nvr/scripts/hikvision.py"
+      ],
+      "dependencies": [
+        "safe-mode"
+      ]
+    },
+    {
       "id": "home-assistant",
       "description": "Use when a Home Assistant automation fails, a light works manually, a Zigbee sensor goes offline or energy totals look wrong. Trace triggers, YAML, Jinja, helpers, dashboards, MQTT, ESPHome, Z-Wave, Matter and Thread. Plan upgrades and recovery. „În HA lumina nu se aprinde când intru.” For high availability of VM clusters use proxmox.",
       "version": "6ffa6ff3607fc4ed5e87a03b8aa6759014ee4d1982bcc2b8182ba4925e0c859d",

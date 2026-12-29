@@ -42,4 +42,4 @@ If only local validation was possible, say runtime discovery is unverified. Neve
 
 ## Tool runtime
 
-The bundled authoring tools use Python 3.10+ and PyYAML. Check `python -c "import yaml"` if needed. If the dependency is missing, report it and use an existing environment or manual inspection; do not install packages into unrelated projects. Helpers do not install skills, change configuration/permissions or contact external services.
+The bundled authoring tools use Python 3.10+ and its standard library. They read simple frontmatter only: one line per key, quoted text, folded or literal blocks and one nested level for metadata. Helpers do not install skills, change configuration/permissions or contact external services.

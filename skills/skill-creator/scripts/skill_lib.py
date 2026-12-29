@@ -7,33 +7,12 @@ from pathlib import Path
 import re
 from urllib.parse import unquote, urlsplit
 
-try:
-    import yaml
-except ImportError:
-    raise SystemExit('PyYAML is required. Use a Python environment with PyYAML; no files were changed.')
+from frontmatter import parse
 
 NAME = re.compile(r'[a-z0-9]+(?:-[a-z0-9]+)*\Z')
 FIELDS = {'name', 'description', 'license', 'compatibility', 'metadata', 'disable-model-invocation'}
 SKIP_DIRS = {'.git', '.hg', '.svn', '__pycache__', 'node_modules', '.venv', 'venv', '.pytest_cache'}
 LINK = re.compile(r'\[[^\]\n]*\]\((<[^>\n]+>|[^\s)]+)(?:\s+["\'][^\n]*["\'])?\)')
-
-class UniqueLoader(yaml.SafeLoader):
-    """Reject duplicate keys instead of silently selecting their last value."""
-
-def unique_mapping(loader, node, deep=False):
-    mapping = {}
-    for key_node, value_node in node.value:
-        key = loader.construct_object(key_node, deep=deep)
-        try:
-            duplicate = key in mapping
-        except TypeError:
-            raise ValueError('YAML mapping keys must be scalar values.')
-        if duplicate:
-            raise ValueError(f'Duplicate YAML key at line {key_node.start_mark.line + 1}.')
-        mapping[key] = loader.construct_object(value_node, deep=deep)
-    return mapping
-
-UniqueLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, unique_mapping)
 
 def valid_name(name):
     return isinstance(name, str) and 1 <= len(name) <= 64 and NAME.fullmatch(name) is not None
@@ -109,11 +88,9 @@ def validate(root):
     if not match:
         error('SKILL.md must start with --- YAML frontmatter (UTF-8 without BOM).'); return report
     try:
-        front = yaml.load(match.group(1), Loader=UniqueLoader)
-    except (yaml.YAMLError, ValueError, TypeError):
-        error('Invalid YAML or duplicate keys in frontmatter.'); return report
-    if not isinstance(front, dict):
-        error('Frontmatter must be a mapping.'); return report
+        front = parse(match.group(1))
+    except ValueError as exc:
+        error(f'Invalid YAML or duplicate keys in frontmatter. {exc}'); return report
     name = front.get('name')
     report['name'] = name if isinstance(name, str) else None
     if not valid_name(name): error('name must be 1..64 lowercase alphanumeric characters with single hyphens.')

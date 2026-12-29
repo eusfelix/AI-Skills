@@ -30,7 +30,7 @@ class TerminalTests(unittest.TestCase):
         self.docker = Mock(spec=terminal.DockerClient)
         self.docker.discover.return_value = dict(context="fixture", endpoint="unix:///tmp/example",
                                                  daemon_id="test-daemon")
-        self.docker.ensure_image.return_value = {"id": "sha256:" + "b" * 64}
+        self.docker.image_info.return_value = {"id": "sha256:" + "b" * 64}
         self.docker.create.return_value = CID
         self.docker.start.return_value = 4321
         self.docker.stop_owned.return_value = {"stopped_verified": True, "errors": []}
@@ -49,6 +49,14 @@ class TerminalTests(unittest.TestCase):
             client.discover("fixture")
         self.assertEqual(runner.call_count, 1)
         self.assertEqual(runner.call_args.args[0], ["docker", "context", "inspect", "fixture"])
+
+    def test_run_never_downloads_a_missing_image(self):
+        self.docker.image_info.return_value = None
+        result, code = self.run_fake()
+        self.assertNotEqual(code, 0)
+        self.assertIn("install", json.dumps(result))
+        self.docker.ensure_image.assert_not_called()
+        self.docker.create.assert_not_called()
 
     def test_invalid_transfers_and_duplicate_fields_never_start(self):
         (self.root / "source").write_bytes(b"fixture")

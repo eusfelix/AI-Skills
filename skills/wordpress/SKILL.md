@@ -11,7 +11,7 @@ Start with the exact installation, user-visible symptom, last known good state a
 
 **A rollback can rewind customer activity.** Separate code, schema, uploads, scheduled actions and orders written after the restore point. On a private copy test whether the previous plugin works against the current schema. If it does, prefer the narrow reversible correction. Otherwise plan a compatible forward fix or a reconciled restore. Check order counts, newest IDs and pending actions with outbound mail and payments disabled in the copy.
 
-Use an available administrative view for inspection when WP-CLI is absent. The offline patch checker requires Python 3.10+ on the controller only. If software is missing, offer to install it automatically from a trusted source. With approval, verify it in the same environment after setup.
+Use an available administrative view for inspection when WP-CLI is absent. The offline patch checker requires Python 3.10+ on the controller only. If a program is missing, follow the missing dependency rule in `safe-mode`.
 
 ## Pick the shortest useful path
 

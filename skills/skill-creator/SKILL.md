@@ -9,9 +9,9 @@ description: "Create, improve, evaluate or package portable SKILL.md workflows f
 
 For a matching case, see [Run a blind comparison for a smaller model](references/advanced.md).
 
-**When a helper is optional.** State which runtime and minimum version the helper actually needs, which machine runs it and what can still be checked without it. For missing software offer an authorized installation from a verified source and retest the capability. Distinguish missing access from missing software. Trial the absent-runtime branch in a clean fixture, then rerun the same input after setup. Fail the trial if the agent invents output or changes the wrong machine.
+**When a helper is optional.** State which runtime and minimum version the helper actually needs, which machine runs it and what can still be checked without it. Helpers use only the standard library of Python or Node and programs the user already has. Never make a skill need npm, npx, pip or another package registry. For a missing runtime offer an authorized installation from its official vendor and retest the capability. Distinguish missing access from missing software. Trial the absent-runtime branch in a clean fixture, then rerun the same input after setup. Fail the trial if the agent invents output or changes the wrong machine.
 
-Check Python 3.10+ and the PyYAML import in the same interpreter used for packaging. Prefer an isolated environment. If software is missing, offer to install it automatically from a trusted source. With approval, verify it in the same environment after setup.
+Check Python 3.10+ in the interpreter used for packaging. No packages are needed. If a program is missing, follow the missing dependency rule in `safe-mode`.
 
 ## Design for a small context window
 
@@ -41,7 +41,7 @@ Choose the requested location. For OpenCode-only global installation use `~/.con
 
 For product-specific procedures link the official reference near the decision it supports. Treat it as guidance. Verify installed version, environment, overrides and observed behavior before applying a recommendation. When evidence differs, state the conflict and resolve it without inventing syntax.
 
-Design for agents on Windows, Linux and macOS. Separate the operator system from the target OS. Prefer portable runtimes, UTF-8, relative links and quoted argument arrays. Include fallbacks for OS-specific commands. Run examples from a scratch workspace with Python 3.10+ and PyYAML. Replace `python` with `python3` or `py -3` as installed. Check paths with spaces, non-ASCII text and case-sensitive filenames. Report exactly which platforms were exercised.
+Design for agents on Windows, Linux and macOS. Separate the operator system from the target OS. Prefer portable runtimes, UTF-8, relative links and quoted argument arrays. Include fallbacks for OS-specific commands. Run examples from a scratch workspace with Python 3.10+. Replace `python` with `python3` or `py -3` as installed. Check paths with spaces, non-ASCII text and case-sensitive filenames. Report exactly which platforms were exercised.
 
 For a new skill, work in a staging directory and initialize only the resources it needs:
 

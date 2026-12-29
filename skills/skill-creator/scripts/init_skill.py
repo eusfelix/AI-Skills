@@ -4,7 +4,8 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 import sys
-from skill_lib import valid_name, yaml
+from frontmatter import dump
+from skill_lib import valid_name
 
 LANGUAGES = "**Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language."
 
@@ -22,7 +23,7 @@ def create(name, parent, description, resources=(), slash=False):
     front = {'name': name, 'description': description.strip()}
     if slash: front['metadata'] = {'opencode/slash': 'true'}
     title = name.replace('-', ' ').title()
-    content = '---\n' + yaml.safe_dump(front, sort_keys=False, allow_unicode=True, width=4096).rstrip() + '\n---\n\n'
+    content = '---\n' + dump(front) + '\n---\n\n'
     content += f'# {title}\n\n' + LANGUAGES + '\n\n[TODO: State the concrete outcome and relevant context.]\n\n'
     content += 'Use `safe-mode` for consequential actions and honor the selected session mode; respect runtime permissions.\n\n'
     content += '## Required expert team\n\nFollow [references/expert-team.md](references/expert-team.md) for every top-level invocation. The primary agent is manager and sole live executor; assigned child reviewers do not recursively delegate.\n\n[TODO: Assign a domain specialist and an independent verification/recovery specialist appropriate to this workflow.]\n\n'

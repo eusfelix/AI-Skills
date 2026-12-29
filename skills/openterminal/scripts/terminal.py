@@ -773,7 +773,9 @@ def run_job(workspace: str | Path, job_file: str | Path, *, image: str = DEFAULT
         try:
             manifest["docker"] = docker.discover()
             persist()
-            manifest["image"] = docker.ensure_image(image)
+            manifest["image"] = docker.image_info(image)
+            if manifest["image"] is None:
+                raise TerminalError("Image is not on this computer. Ask the user, then use install to download it.")
             resolved_image_id = check_image_id(manifest["image"]["id"])
             creation_attempted = True
             manifest["status"] = "creating"

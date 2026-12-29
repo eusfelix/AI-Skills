@@ -7,7 +7,7 @@ description: "Work with a Hikvision NVR or DVR (also HiLook) over ISAPI. Check d
 
 **Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
 
-Check the recorder, look through the cameras, recover footage and make small confirmed changes. The [helper](scripts/hikvision.py) talks to ISAPI, the recorder's own web interface. It needs Python 3.9+ and nothing else, on Windows, Linux and macOS. If Python is missing, offer to install it from a trusted source and wait for agreement.
+Check the recorder, look through the cameras, recover footage and make small confirmed changes. The [helper](scripts/hikvision.py) talks to ISAPI, the recorder's own web interface. It needs Python 3.9+ and nothing else, on Windows, Linux and macOS. If Python is missing, offer to install it from its official vendor or the signed packages of the operating system and wait for agreement.
 
 Use `safe-mode` for consequential actions. Follow the [expert-team contract](references/expert-team.md) for a significant change or incident, with a video surveillance specialist and an independent reviewer of impact, privacy and recovery. A picture or a read-only check needs only your own second look.
 

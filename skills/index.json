@@ -2,7 +2,7 @@
   "skills": [
     {
       "name": "ai-gateway",
-      "version": "9ed71b7ca82a07f8e1e7a7f45609b488fe3fd937faaf30932361bd02b331241e",
+      "version": "355e0405610be2d63ecc47d63e816a288c12ec6496bbeaa4096d2ee94756c9dd",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -11,7 +11,7 @@
     },
     {
       "name": "ansible",
-      "version": "6496f216bc43c27f304a9f6ff472739d809abdfea1f3095e65feee13e14a26db",
+      "version": "2d6903d3727e0d4934e5c87fbc4ad6fc6dad2ef574491ce119abe44514e41669",
       "files": [
         "SKILL.md",
         "examples/inventory.yml",
@@ -108,7 +108,7 @@
     },
     {
       "name": "cpanel-whm",
-      "version": "98f55057f89376db773c862ed42dcdb289fe67da2bb4f78883d0d628cfa7bd0f",
+      "version": "f11a07c691a650afd841c4efa0e3c3daa437e32bcbf7336fa3c0898743ab5597",
       "files": [
         "SKILL.md",
         "references/accounts.md",
@@ -167,7 +167,7 @@
     },
     {
       "name": "docker",
-      "version": "522283218e6981333a8235c019a881d1faa350c7805a5d9c909073eaf2e96b30",
+      "version": "014bba652917f54ac34863ec6d9246957059138aa52acc78a76c627979c3fa79",
       "files": [
         "SKILL.md",
         "examples/Dockerfile",
@@ -182,7 +182,7 @@
     },
     {
       "name": "docker-compose",
-      "version": "0e45ef3425667c8d337abbc7d2fad1af02d7fa2427df73f570bc57403d212c71",
+      "version": "f0bef8c13039ca4078683c4c8b3f7bfba1d0e5390eb74ff33efa00a4c1e36257",
       "files": [
         "SKILL.md",
         "examples/compose.yaml",
@@ -220,7 +220,7 @@
     },
     {
       "name": "ftp",
-      "version": "d084a332327628eb05c537078d9bbd824492b583e8b829986fe07f12736350e6",
+      "version": "f4b6282b703393fd6b8387cda48c9181e95199f10a6afd1fe3cd6199998c7695",
       "files": [
         "SKILL.md",
         "examples/transfer.json",
@@ -233,7 +233,7 @@
     },
     {
       "name": "git-forgejo",
-      "version": "46d93502c434a3c303b2555b1c08115f820cbdf8a136ea10df946a2fd271ca19",
+      "version": "fa0b7f0a444a6565de7a42d48f359be3dd5affb8df8bdbdacf0758bbf5cbaa05",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -243,7 +243,7 @@
     },
     {
       "name": "hikvision-nvr",
-      "version": "acea0936d8829411e00b965c72a9104c04937d5ce5f37b5dfa82fab5506992c3",
+      "version": "c222ec3aa2ad2e535b8142d3615ea47ee7525438d23f775745dab90f99400727",
       "files": [
         "SKILL.md",
         "references/expert-team.md",
@@ -283,7 +283,7 @@
     },
     {
       "name": "knowledge-catalog-discovery",
-      "version": "3914c55a01572c385fafdfb697a68492c1b98f7470857842a02596cc42d13270",
+      "version": "554bee5bdd44235175948cf634e5169315624fa1a10c5dd4956dce935298d3fd",
       "files": [
         "LICENSE",
         "NOTICE",
@@ -360,7 +360,7 @@
     },
     {
       "name": "mikrotik",
-      "version": "6c1a38179b1d556aeff0943056bdcb02dc016b703d07ce9f1015c67a435fadc9",
+      "version": "8dcd71fbcc2e9a0fad67bd2aa6188b16c9950691570625df4a2fc9c56df2e1ee",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -400,7 +400,7 @@
     },
     {
       "name": "openterminal",
-      "version": "747d71a51a79edcfc948bca44ed17cbb31db89f6e7bab5f007518d897b91714b",
+      "version": "7b3951d3f0184093d4b6befe6822e0cc4da06570046976e84d4035002f19719b",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -425,7 +425,7 @@
     },
     {
       "name": "pikvm",
-      "version": "4f458bd0d5b029a3cd5e145ec8f2fc3dd3201eac2a77c78766c94042345e3fb5",
+      "version": "c07b017447363d24281425e52e686fe3ba138bc9fa8efb351a73d78fa3b116d6",
       "files": [
         "SKILL.md",
         "references/browser.md",
@@ -439,7 +439,7 @@
     },
     {
       "name": "project-memory",
-      "version": "50b74bbe87acec83903a4468b447edd90cd2a402d865d677379c016c380eaf49",
+      "version": "f25264d1edd4124acccc6de471f32453fab6bda15b9c4baa2424f2438e53fbca",
       "files": [
         "SKILL.md",
         "references/commands.md",
@@ -497,7 +497,7 @@
     },
     {
       "name": "safe-mode",
-      "version": "2dedb56d0bc3acc46d1803d8753fc25f31844de72c6d97f550cda4e380823e9a",
+      "version": "da3009d9cea6bd411c93582dd0ad3a8d958bb43493a8983fd85b38a6b0485477",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -507,7 +507,7 @@
     },
     {
       "name": "secrets-vault",
-      "version": "ff948f18f15eade170538c5545a310df38c650ec172721a18bf6baae327a6c68",
+      "version": "bcdb925eb6fb40ef9aff2d30def9a0c7cf0fd433fe97e3169cfe1fc5f2c28a8d",
       "files": [
         "SKILL.md",
         "examples/ha_state.py",
@@ -544,7 +544,7 @@
     },
     {
       "name": "skill-creator",
-      "version": "d603b3e4af6d7db012cc6b8faedd5574aad410df8c86ce047b2c575684233b9a",
+      "version": "d2179fc2fd1675b87cf0c90373143052434e0331d946528bbf491d3c9b1b21f0",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -554,6 +554,7 @@
         "references/opencode.md",
         "references/paired.md",
         "scripts/compare_trials.py",
+        "scripts/frontmatter.py",
         "scripts/init_skill.py",
         "scripts/package_skill.py",
         "scripts/self_test.py",
@@ -572,7 +573,7 @@
     },
     {
       "name": "software-engineering",
-      "version": "ea534f7abe526f6bade4173d580e112b4a29660cf8480a088c245edfdbb51e94",
+      "version": "c1ce32d0644a3e8503068c7f6b803b984e8db0dd259017528aafd3085725b910",
       "files": [
         "SKILL.md",
         "examples/baseline.py",
@@ -613,7 +614,7 @@
     },
     {
       "name": "tiandy-nvr",
-      "version": "be9f0247deb4f699cd5ebab308f03b2510aa2bef38734a21b2cb1e0e3120d58e",
+      "version": "99476c1482e86956c407476b883074c517cd5a8be3eec523225acc62563b2495",
       "files": [
         "SKILL.md",
         "references/expert-team.md",
@@ -680,7 +681,7 @@
     },
     {
       "name": "windows-management",
-      "version": "f6f8ddcd0e971c574d1bb94812dde8f46f5e200fabc9cac682890e11a8967dca",
+      "version": "8966c92fa789440340e768c34b212fb86174c9b958f47a1409814939d1ec18ae",
       "files": [
         "SKILL.md",
         "references/advanced.md",
@@ -693,7 +694,7 @@
     },
     {
       "name": "wordpress",
-      "version": "29791a6288a637af0aa68452deefc8ee0cb74b31676f6f799501a3664c6791d2",
+      "version": "fd01c09564f11b676dac4167f09fbb20c0365a2373885d114fa94a8bfe79cc7d",
       "files": [
         "SKILL.md",
         "examples/patch.json",

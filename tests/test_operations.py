@@ -7,7 +7,10 @@ import sys
 import tempfile
 import unittest
 
-import yaml
+try:
+    import yaml  # Test only, from the signed python3-yaml package in CI.
+except ImportError:
+    yaml = None
 
 
 ROOT = Path(__file__).resolve().parents[1] / "skills"
@@ -77,6 +80,7 @@ class DrainTests(unittest.TestCase):
 
 
 class LabTests(unittest.TestCase):
+    @unittest.skipUnless(yaml, "needs PyYAML")
     def test_compose_lab_boundaries(self):
         folder = ROOT / "docker-compose/examples"
         lab = yaml.safe_load((folder / "compose.yaml").read_bytes())

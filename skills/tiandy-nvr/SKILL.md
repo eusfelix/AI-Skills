@@ -9,7 +9,7 @@ description: "Work with a Tiandy NVR and its cameras. Save a camera snapshot, mo
 
 Look through the cameras, find out what is wrong, get the footage and connect the NVR to other systems. The [helper](scripts/tiandy.py) mostly reads. Only `ptz goto`, `ptz move`, `set-time` and `reboot` change something, and they refuse to run without `--approved`. It cannot delete recordings, format disks or change users. For those, guide the user through the [menus](references/operations.md).
 
-It needs Python 3.9+ and nothing else, on Windows, Linux and macOS. If Python is missing, offer to install it from a trusted source and wait for agreement.
+It needs Python 3.9+ and nothing else, on Windows, Linux and macOS. If Python is missing, offer to install it from its official vendor or the signed packages of the operating system and wait for agreement.
 
 Use `safe-mode` for consequential actions. Follow the [expert-team contract](references/expert-team.md) for a significant change or incident, with a video surveillance specialist and an independent reviewer of impact, privacy and recovery. A single picture or a read-only check needs only your own second look.
 

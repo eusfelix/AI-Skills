@@ -11,7 +11,7 @@ For a matching case, see [Separate failover of new flows from existing sessions]
 
 **The router is reachable but a VLAN client is isolated.** Trace one client MAC and VLAN ID from the ingress port to its intended destination. Compare intended and effective tagged and untagged membership, ingress PVID and learned forwarding entry. Include the bridge interface when the router terminates that VLAN. A working router-originated probe omits client ingress. Before a change prove an independent management path. Verify one allowed flow and one required isolation boundary from client endpoints.
 
-Check Node.js 22+ for the JavaScript helpers and OpenSSH for the SSH path on the controller. A missing local helper dependency requires no RouterOS package change. If software is missing, offer to install it automatically from a trusted source. With approval, verify it in the same environment after setup.
+Check Node.js 22+ for the JavaScript helpers and OpenSSH for the SSH path on the controller. A missing local helper dependency requires no RouterOS package change. If a program is missing, follow the missing dependency rule in `safe-mode`.
 
 ## Trace a real client flow
 

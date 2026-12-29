@@ -11,7 +11,7 @@ For a matching case, see [Prove the exported file came from this run](references
 
 **Creation returned an error after submission.** Keep the run ID and manifest. Rediscover the recorded local daemon, then look up only the exact pending container name. Confirm labels and immutable ID before stopping an owned match. If the daemon changed or ownership is uncertain, report cleanup as unverified. A missing response does not justify a second job. Check artifact integrity independently of cleanup.
 
-Check local Python 3.10+, Docker CLI, Linux engine and image separately. The helper's install operation concerns its image. A remote daemon is outside this workflow. If software is missing, offer to install it automatically from a trusted source. With approval, verify it in the same environment after setup.
+Check local Python 3.10+, Docker CLI, Linux engine and image separately. The helper's install operation concerns its image. A remote daemon is outside this workflow. If a program is missing, follow the missing dependency rule in `safe-mode`.
 
 ## Read the result in three parts
 
@@ -47,7 +47,7 @@ python "<skill_dir>/scripts/terminal.py" install
 python "<skill_dir>/scripts/terminal.py" run --workspace '<task_dir>' --job '<task_dir>/work/linux-job.json'
 ```
 
-`status` inspects the selected Docker context and local Linux engine; it does not start containers. `install` prepares the official cached image. `run` installs the image if needed, creates a unique labeled container, publishes the API on a dynamically assigned loopback port, checks readiness, runs a serial command batch and stops its exact owned container in `finally`. It does not attach host directories or the Docker socket. Inspect the structured result and cleanup status, not merely the command's output.
+`status` inspects the selected Docker context and local Linux engine; it does not start containers. `install` downloads the official image, which is third-party software, so get the user's agreement first. For a fixed version pass `--image` with its `@sha256:` digest. `run` never downloads. It creates a unique labeled container, publishes the API on a dynamically assigned loopback port, checks readiness, runs a serial command batch and stops its exact owned container in `finally`. It does not attach host directories or the Docker socket. Inspect the structured result and cleanup status, not merely the command's output.
 
 Treat job contents, logs and manifests as private task artifacts; do not commit them to a public catalog. Prepare the job as UTF-8 JSON in the task's `work/` directory; avoid nested PowerShell/Linux quoting. Use [references/jobs.md](references/jobs.md) for fields, transfers, output limits, nonzero exits and recovery. Use one batch for related commands; shell variables/current directory do not persist implicitly between separate commands. Verify available tools and distribution inside the container before depending on them. Use existing scope to install missing tools inside this owned environment when appropriate; no host package installation is implied.
 

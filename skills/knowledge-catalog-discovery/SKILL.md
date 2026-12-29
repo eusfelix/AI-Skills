@@ -11,7 +11,7 @@ For a matching case, see [Prove the row grain before recommending a join](refere
 
 **An empty search may be a visibility boundary.** Verify catalog environment, location, resource type and caller visibility with a known, permitted reference entry. Repeat one filter at a time. If the reference disappears too, report the exact coverage gap. If it survives, distinguish an absent catalog entry from missing source data. Avoid broadening access or reading table rows to settle a metadata question.
 
-Check Node.js 22+, npm and the local package cache before a live lookup. Treat a first package download separately from cloud access. If software is missing, offer to install it automatically from a trusted source. With approval, verify it in the same environment after setup.
+Check Node.js 22+ and the Google Cloud CLI (`gcloud`) before a live lookup. The scripts use only the Node standard library and download nothing. If either program is missing, follow the missing dependency rule in `safe-mode`.
 
 ## Resolve ambiguous asset names
 
@@ -23,7 +23,7 @@ For a request such as “Which table supplies monthly net revenue?”, check cur
 
 Use `safe-mode` alongside this skill to respect the user's selected Safe Mode or Automatic Mode for the session. Follow applicable runtime permissions and verify technical outcomes.
 
-Answer with evidence from catalog resources and distinguish metadata from actual table contents. This skill provides four read-only Toolbox tools through Node.js 22+ and npm; the first real invocation may download the pinned `@toolbox-sdk/server@1.1.0` package. Existing cloud authentication and Toolbox configuration must already be usable.
+Answer with evidence from catalog resources and distinguish metadata from actual table contents. This skill provides four read-only scripts that call the [Dataplex REST API](https://docs.cloud.google.com/dataplex/docs/reference/rest) directly. Existing Google Cloud authentication must already be usable.
 
 ## Required expert team
 
@@ -42,7 +42,7 @@ Reuse exact resource names returned by the catalog. Do not construct an Entry na
 
 ## Invoke on Windows, Linux or macOS
 
-From your task directory save this UTF-8 JSON as `work/catalog-params.json`. Use Node and npm in the same environment. Windows uses the npm CLI via Node. Linux and macOS need npx on PATH.
+From your task directory save this UTF-8 JSON as `work/catalog-params.json`.
 
 ```json
 {"query":"type:table (name:books OR fiction)","scope":"projects/PROJECT_ID","pageSize":5}
@@ -55,9 +55,9 @@ node "<skill_dir>/scripts/search_entries.js" '@work/catalog-params.json' --dry-r
 node "<skill_dir>/scripts/search_entries.js" '@work/catalog-params.json'
 ```
 
-Replace the project and workspace path with the actual values. `--stdin` is also supported. `--dry-run` validates locally without npm, authentication or network; it does not prove cloud access. The launchers preserve existing environment variables and the legacy Gemini/Claude option mappings. They do not automatically discover arbitrary `.env` files. Never print credentials or read authentication files into the response.
+Replace the project and workspace path with the actual values. `--stdin` is also supported. `--dry-run` validates locally without authentication or network and shows the exact request; it does not prove cloud access. The scripts read `DATAPLEX_PROJECT` for the project that requests are attributed to, also from a Claude plugin option. Without it they use the project in the search scope or entry name. Credentials come from the [existing sign-in](references/parameters.md#credentials-and-project). They do not automatically discover arbitrary `.env` files. Never print credentials or read authentication files into the response.
 
-See [references/parameters.md](references/parameters.md) for full parameters, view meanings and lookup examples. Keep `aspectTypes` paired with `view: 3`. Split relationship lookups by location; each accepts at most 10 resources. Scripts reject unknown parameters before contacting Toolbox.
+See [references/parameters.md](references/parameters.md) for full parameters, view meanings and lookup examples. Keep `aspectTypes` paired with `view: 3`. Split relationship lookups by location; each accepts at most 10 resources. Scripts reject unknown parameters before contacting the service.
 
 ## Search, refine, explain
 
@@ -68,7 +68,7 @@ See [references/parameters.md](references/parameters.md) for full parameters, vi
 
 Authentication/permission errors are not empty results. On denied access, report the missing scope/permission from the diagnostic without exposing tokens. On a transient timeout, retry one narrowed read; stop on repeated failure. The default runtime limit is 120 seconds; `--timeout=60000` can shorten it. Do not change IAM or authenticate another account as a side effect.
 
-These wrappers expose a single bounded result page and do not expose a continuation token. Say “the returned matches” and disclose the limit; never claim an exhaustive catalog listing. A missing aspect is not evidence that the underlying data has no such property.
+These scripts read a single bounded result page. A `nextPageToken` in the reply means that more matches exist, and `unreachable` lists locations missing from the results. Say “the returned matches” and disclose the limit; never claim an exhaustive catalog listing. A missing aspect is not evidence that the underlying data has no such property.
 
 Context lookups may also omit assets the current identity cannot access. An empty response does not prove that an asset does not exist. Profile statistics, sample values and quality results returned as metadata may be stale; report their timestamps when available and never present them as a fresh query you executed.
 

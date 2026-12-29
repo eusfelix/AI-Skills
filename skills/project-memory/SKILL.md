@@ -7,7 +7,7 @@ description: "Enable or disable memory for this project. „Activează memoria p
 
 **Language.** Reply in the language the user writes in, whether English, Romanian or another one. Apply this to questions, approval prompts, headings, report labels and explanations of helper results or errors, even though this skill is written in English. Use English when the language is unclear. A requested output language takes priority. Keep commands, code, identifiers, JSON fields and quoted messages unchanged. Use the correct diacritics of the language.
 
-Use short, reviewed notes to continue a project across sessions or clients on the same machine and OS account. The [local helper](scripts/memory.py) uses Python 3.10+ with SQLite on Windows, Linux and macOS. Before first use check [runtime readiness](references/runtime.md) with doctor. If a dependency is missing, offer to install it automatically in the user's language. With agreement, install from a trusted source, verify and resume. No server, background process or project files are required.
+Use short, reviewed notes to continue a project across sessions or clients on the same machine and OS account. The [local helper](scripts/memory.py) uses Python 3.10+ with SQLite on Windows, Linux and macOS. Before first use check [runtime readiness](references/runtime.md) with doctor. If a dependency is missing, offer to install it automatically in the user's language. With agreement, install from the official vendor or the signed packages of the operating system, verify and resume. No server, background process or project files are required.
 
 ## One project switch
 

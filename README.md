@@ -126,14 +126,14 @@ Start with the skill for the job. Add one of these helpers when you need its par
 
 ### Windows, Linux and macOS
 
-Use the same catalog from all three systems. Identify the workstation, the actual execution environment and the target before choosing a command. Replace paths with quoted native paths. Keep JSON, YAML and scripts in UTF-8. Launch helpers with their interpreter so downloaded files need no executable bit.
+Use the same catalog from all three systems. Identify the workstation, the actual execution environment and the target before choosing a command. Replace paths with quoted native paths. Keep JSON, YAML and scripts in UTF-8. Launch helpers with their interpreter so downloaded files need no executable bit. Skills install no packages: helpers use the Python or Node standard library and programs you already have.
 
 | Task | Windows | Linux | macOS |
 | --- | --- | --- | --- |
 | Documentation, reasoning and Romanian writing | Any compatible client | Any compatible client | Any compatible client |
 | Python helpers | `py -3` or `python` | `python3` | `python3` |
 | MikroTik SSH | Node 22+ and OpenSSH, optional PowerShell adapter | Node 22+ and OpenSSH | Node 22+ and OpenSSH |
-| Cloud catalog | Node 22+ and npm | Node 22+ and npx | Node 22+ and npx |
+| Cloud catalog | Node 22+ and Google Cloud CLI | Node 22+ and Google Cloud CLI | Node 22+ and Google Cloud CLI |
 | Ansible controller | WSL, execution image or remote Linux controller | Compatible Python and Ansible | Compatible Python and Ansible |
 | Docker labs | Docker Desktop with Linux containers | Linux Engine with Buildx and Compose | Docker Desktop with Linux containers |
 | OpenTerminal | Local Docker Linux engine | Local Docker Linux engine | Local Docker Linux engine |

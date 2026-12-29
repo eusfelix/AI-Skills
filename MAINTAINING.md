@@ -26,10 +26,9 @@ Run `python -I -B tests/test_project_memory.py` with synthetic homes and tempora
 
 ## Build and validate
 
-The repository runner uses Python 3.10+, PyYAML and Node.js 22+ for the JavaScript tests. Use the installed Python launcher listed in the [platform table](README.md#windows-linux-and-macos). No network is needed for the build after the dependency is available.
+The repository runner uses Python 3.10+ and Node.js 22+ for the JavaScript tests, without packages. Use the installed Python launcher listed in the [platform table](README.md#windows-linux-and-macos). No network is needed. Two example tests read nested YAML and are skipped where PyYAML is absent. CI installs it from the signed Debian package `python3-yaml` and always runs them.
 
 ```sh
-python -m pip install -r requirements.txt
 python scripts/catalog.py build
 python scripts/catalog.py check
 python -B scripts/check_selection.py
@@ -77,6 +76,10 @@ The runner uses [selection.tsv](evaluation/selection.tsv) against the generated 
 The offline check normalizes case, accents and punctuation, drops common words and scores shared words and adjacent pairs by inverse document frequency. It reads only IDs and descriptions. Prompt labels are used for scoring after ranking. Similar vocabulary in two descriptions can make selection ambiguous. The check flags descriptions outside 200–500 characters, placeholders, low vocabulary and near duplicates. Aim for 250–500 characters, with an English goal, a Romanian example and a boundary or companion when relevant.
 
 This is a lexical regression test. It has no network or model dependency and does not change agent routing. It cannot infer intent, negation, unseen synonyms or native client behavior. For model trials keep expected labels hidden, log the client and model, and compare unfamiliar requests before and after the edit using the [behavioral scenarios](evaluation/scenarios.md).
+
+## No external dependencies
+
+Skills must work without installing packages, because every package is a possible supply chain attack. [tests/test_dependencies.py](tests/test_dependencies.py) fails when a helper imports anything outside the Python or Node standard library, when a skill starts npm, npx, pip or a similar tool, when text tells the agent to run one, or when a package manifest appears in the repository. The only exception is `effect` in the OpenCode plugin of secrets-vault, which OpenCode itself provides. Programs the user already runs, such as Git, OpenSSH, Docker or gcloud, are allowed.
 
 ## Language support
 

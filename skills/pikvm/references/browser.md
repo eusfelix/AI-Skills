@@ -19,7 +19,7 @@ A user's choice of an external browser can be fulfilled with live controls when 
 - Use the supplied or independently verified management address. Confirm scheme, host, port and any expected reverse-proxy path. Avoid guessing addresses or discovering devices. Stop on an unexpected redirect or certificate change. Verify the appliance and certificate through a trusted channel. Do not dismiss a certificate warning solely because the device is local.
 - Use the host's manual takeover for credentials, MFA, client certificates or target unlock. Do not ask for passwords, recovery keys or one-time codes in notes. Suspend screenshots, OCR and input recording during private entry. If the tool cannot keep private entry private, return control to the user.
 - After handoff, reselect the tab and check origin, PiKVM name, operator role, active port and host. A browser login says nothing about the identity or authorization of the target OS. Respect view-only access.
-- If an essential local component is genuinely missing, offer to install it automatically from a trusted source in the correct client environment. Explain scope, permissions and restart effects. Obtain agreement if needed and verify the feature in that browser. A policy denial or missing profile attachment is a separate issue.
+- If an essential local component is genuinely missing, offer to install it automatically from its official vendor in the correct client environment. Explain scope, permissions and restart effects. Obtain agreement if needed and verify the feature in that browser. A policy denial or missing profile attachment is a separate issue.
 
 ## First connection or return to an existing session
 

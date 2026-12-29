@@ -13,7 +13,7 @@ For a matching case, see [Diagnose a setting that returns after every refresh](r
 
 **A scheduled task succeeds only interactively.** Compare the task principal, logon type, working directory, executable path, architecture and effective share plus filesystem access. Mapped drives can be session-specific. Verify a permitted UNC path under the task identity and inspect the application's own result and output timestamp. Keep secrets out of arguments. Do not promote the task to administrator as a diagnostic shortcut.
 
-Distinguish a missing local management module from a target feature or missing delegation. Check the actual PowerShell edition and available command first. If software is missing, offer to install it automatically from a trusted source. With approval, verify it in the same environment after setup.
+Distinguish a missing local management module from a target feature or missing delegation. Check the actual PowerShell edition and available command first. If a program is missing, follow the missing dependency rule in `safe-mode`.
 
 ## Start with scope and ownership
 

@@ -7,7 +7,10 @@ import sys
 import tempfile
 import unittest
 
-import yaml
+try:
+    import yaml  # Test only, from the signed python3-yaml package in CI.
+except ImportError:
+    yaml = None
 
 
 SKILLS = Path(__file__).resolve().parents[1] / "skills"
@@ -95,6 +98,7 @@ def matches(condition, inputs):
     raise AssertionError(kind)
 
 
+@unittest.skipUnless(yaml, "needs PyYAML")
 class DemandLabTests(unittest.TestCase):
     def setUp(self):
         package = yaml.safe_load((SKILLS / "home-assistant/examples/demand_lab.yaml").read_bytes())

@@ -13,7 +13,7 @@ For a matching case, see [Recover apparently missing data after a project rename
 
 **A dependency is healthy but clients fail.** Read the health probe from the effective model and identify where it runs. A local socket probe inside the database can succeed while the application resolves a different service or uses the published host port. From the affected service context verify the shared network, service name and container port. Exercise one bounded application read and check reconnection after an authorized replacement.
 
-Check the Compose implementation and its version in the invoking shell. A working Docker CLI alone does not establish Compose availability. If software is missing, offer to install it automatically from a trusted source. With approval, verify it in the same environment after setup.
+Check the Compose implementation and its version in the invoking shell. A working Docker CLI alone does not establish Compose availability. If a program is missing, follow the missing dependency rule in `safe-mode`.
 
 ## Identify the project before acting
 

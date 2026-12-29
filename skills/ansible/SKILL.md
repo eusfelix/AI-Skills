@@ -13,7 +13,7 @@ For a matching case, see [Detect false convergence and partial rollouts](referen
 
 **A canary succeeds but the shared action repeats.** Draw the execution map for one batch first. Count selected hosts, actual delegates and shared resources. A delegated operation can still be scheduled by multiple hosts. For a one-time migration across batches, isolate an explicit singleton phase with a version guard and verify the resulting schema before resuming the fleet. Test a retry after the first batch and count real effects in the fixture.
 
-Check the controller's Ansible version and required collections there. A missing controller collection and a target missing its interpreter are separate changes. If software is missing, offer to install it automatically from a trusted source. With approval, verify it in the same environment after setup.
+Check the controller's Ansible version and required collections there. A missing controller collection and a target missing its interpreter are separate changes. If a program is missing, follow the missing dependency rule in `safe-mode`.
 
 ## Select the right hosts
 

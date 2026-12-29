@@ -11,7 +11,7 @@ Work with connections by name. One entry holds everything a service needs, such 
 
 It opens no windows and has no master password, so the same command works in a conversation and in a scheduled job.
 
-It uses Python 3.9+, which includes the version Apple ships with its developer tools, and the standard library on Windows, Linux and macOS. If Python is missing, offer to install it from a trusted source and wait for agreement.
+It uses Python 3.9+, which includes the version Apple ships with its developer tools, and the standard library on Windows, Linux and macOS. If Python is missing, offer to install it from its official vendor or the signed packages of the operating system and wait for agreement.
 
 ## Start without asking the user to configure anything
 

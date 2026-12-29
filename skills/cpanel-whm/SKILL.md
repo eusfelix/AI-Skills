@@ -13,7 +13,7 @@ For a matching case, see [Trace split ownership after an account transfer](refer
 
 **A PHP change appears to have no effect.** Compare the exact domain and document root, its assigned handler, effective web PHP version and active pool with the shell runtime. Use panel evidence or a bounded private diagnostic. Do not publish a configuration dump. If CLI and web differ, locate the owner of the domain-level override before changing a server-wide default. Recheck the affected path and one sibling domain.
 
-Prefer an available panel view for inspection. Check feature access before considering any missing server-side component. If software is missing, offer to install it automatically from a trusted source. With approval, verify it in the same environment after setup.
+Prefer an available panel view for inspection. Check feature access before considering any missing server-side component. If a program is missing, follow the missing dependency rule in `safe-mode`.
 
 ## Find the control that owns the setting
 

@@ -7,14 +7,17 @@ import json
 from pathlib import Path
 import re
 import shutil
+import sys
 import tempfile
 from urllib.parse import unquote, urlsplit
 from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
-import yaml
-
-
 ROOT = Path(__file__).resolve().parents[1]
+sys.dont_write_bytecode = True  # A cache folder inside a skill would fail the build.
+sys.path.insert(0, str(ROOT / "skills/skill-creator/scripts"))
+
+from frontmatter import parse  # noqa: E402
+
 SKILLS = ROOT / "skills"
 INDEX = SKILLS / "index.json"
 CATALOG = ROOT / "catalog.json"
@@ -35,7 +38,7 @@ def load_metadata(path):
     parts = text.split("---\n", 2)
     if len(parts) != 3 or parts[0] or not parts[2].strip():
         raise ValueError(f"Invalid or empty skill frontmatter: {path}")
-    metadata = yaml.safe_load(parts[1])
+    metadata = parse(parts[1])
     if not isinstance(metadata, dict) or set(metadata) - ALLOWED_FIELDS:
         raise ValueError(f"Unsupported metadata fields: {path}")
     name = metadata.get("name")

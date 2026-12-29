@@ -10,6 +10,7 @@ import unittest
 from unittest.mock import patch
 import zipfile
 
+from frontmatter import dump, parse
 from init_skill import create, main as init_main
 from package_skill import package, main as package_main
 from skill_lib import collect_files, passed, validate
@@ -61,6 +62,20 @@ class SkillToolsTests(unittest.TestCase):
     def test_invalid_yaml(self):
         self.write('name: [broken\ndescription: Notes')
         self.assertTrue(any('YAML' in e for e in self.errors()))
+
+    def test_frontmatter_reads_text_exactly_or_refuses(self):
+        good = {'a: "x: \\"y\\" # z"  # note': 'x: "y" # z', "a: 'it''s'": "it's", 'a: plain text # note': 'plain text',
+                'a: http://x/#y': 'http://x/#y', 'a: >\n  one\n  two\n\n  three\n': 'one two\nthree\n',
+                'a: |-\n  one\n    two\n': 'one\n  two', 'a: true': True, 'a:': None, 'a:\n  b: "c"': {'b': 'c'}}
+        for text, value in good.items():
+            with self.subTest(text=text): self.assertEqual(parse(text), {'a': value})
+        for text in ['a: b: c', 'a: [b]', 'a: {b: c}', 'a: &x b', 'a: *x', 'a: !!str b', 'a: "b', 'a: "b" c', 'a: yes',
+                     'a: b\n  c', 'a:\n  - b', 'a:\n  b:\n    c: d', 'a:\n\tb: c', '- a', 'a']:
+            with self.subTest(text=text), self.assertRaises(ValueError): parse(text)
+
+    def test_frontmatter_written_text_is_read_back(self):
+        values = {'name': 'sample', 'description': 'Say "x: y" # „ț”\nand \\ more', 'metadata': {'opencode/slash': 'true'}}
+        self.assertEqual(parse(dump(values)), values)
 
     def test_bom_rejected_crlf_supported(self):
         file = self.root / 'SKILL.md'

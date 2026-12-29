@@ -73,3 +73,73 @@ test('RouterOS API and catalog lookups can be previewed offline', () => {
   assert.equal(lookup.network, false);
   assert.equal(lookup.parameters.query, data.query);
 });
+
+test('OpenCode vault plugin fills only the matching site and masks later output', async () => {
+  const box = fs.mkdtempSync(path.join(os.tmpdir(), 'vault-plugin-'));
+  try {
+    // The host supplies effect. This stand-in lets the plugin run without OpenCode or a download.
+    const effect = path.join(box, 'node_modules/effect');
+    fs.mkdirSync(effect, { recursive: true });
+    fs.writeFileSync(path.join(effect, 'package.json'), '{"type":"module","exports":"./index.js"}');
+    fs.writeFileSync(path.join(effect, 'index.js'), 'export const Effect = { runPromise: (value) => value }');
+    // Stands in for vault.py hand and checks the site the same way.
+    const helper = path.join(box, 'helper.cjs');
+    fs.writeFileSync(helper, `const key = require('fs').readFileSync(0);
+      const args = process.argv.slice(2);
+      if (args[args.indexOf('--origin') + 1] !== 'https://shop.test') {
+        console.error(JSON.stringify({ error: 'wrong-site:SHOP' })); process.exit(2);
+      }
+      const raw = Buffer.from(JSON.stringify({ values: { user: 'ana', password: 'demo-"pw"-1' },
+        masks: ['demo-"pw"-1'], secret: ['password'] }));
+      console.log(JSON.stringify({ name: 'SHOP', sealed: raw.map((b, i) => b ^ key[i]).toString('base64') }));`);
+    const source = fs.readFileSync(path.join(__dirname, '../skills/secrets-vault/scripts/opencode_browser.js'), 'utf8');
+    assert.ok(source.includes('const SETTINGS = null'));
+    const file = path.join(box, 'plugin.mjs');
+    fs.writeFileSync(file, source
+      .replace('const SETTINGS = null', `const SETTINGS = ${JSON.stringify({ python: process.execPath, vault: helper })}`)
+      .replace('["-I", "-B", SETTINGS.vault', '[SETTINGS.vault'));
+    const plugin = (await import(require('node:url').pathToFileURL(file))).default;
+    let tool;
+    let after;
+    await plugin.setup({ location: { directory: box }, tool: {
+      transform: async (edit) => edit({ namespace() {}, add: (item) => { tool = item; } }),
+      hook: async (name, callback) => { assert.equal(name, 'execute.after'); after = callback; },
+    } });
+    const filled = [];
+    const typed = {};
+    let lose = 0;
+    const page = (site, frame = site) => ({ tool: { call: async (name, input) => {
+      if (name === 'browser.frames') return { output: { frames: [{ id: '0', url: `${frame}/login` }] } };
+      if (name === 'browser.evaluate' && input.script.includes('.length'))
+        return { output: { value: (typed[input.ref] ?? '').length } };
+      if (name === 'browser.evaluate')
+        return { output: { value: `${site} ${input.ref === 'e2' ? 'password' : 'text'}` } };
+      assert.equal(name, 'browser.fill');
+      filled.push([input.ref, input.text]);
+      typed[input.ref] = lose-- > 0 ? '' : input.text;
+      return { output: {} };
+    } } });
+    const ask = (fields, context) => tool.execute({ tabID: 't', name: 'shop', fields }, context);
+    await assert.rejects(ask({ password: 'e2' }, page('https://evil.test')), /wrong-site/);
+    await assert.rejects(ask({ password: 'e2' }, page('https://shop.test', 'https://evil.test')), /wrong-site/);
+    await assert.rejects(ask({ password: 'e1' }, page('https://shop.test')), /not-a-password-field/);
+    assert.deepEqual(filled, []);
+    const result = await ask({ user: 'e1', password: 'e2' }, page('https://shop.test'));
+    assert.deepEqual(filled, [['e1', 'ana'], ['e2', 'demo-"pw"-1']]);
+    assert.ok(!JSON.stringify(result).includes('demo-'));
+    lose = 1; // The browser reports success, but the first field stays empty.
+    filled.length = 0;
+    await ask({ user: 'e1', password: 'e2' }, page('https://shop.test'));
+    assert.deepEqual(filled.map(([ref]) => ref), ['e1', 'e2', 'e1']);
+    lose = 9;
+    await assert.rejects(ask({ password: 'e2' }, page('https://shop.test')), /fill-failed:password/);
+    const event = { status: 'completed', result: { output: { value: 'x demo-"pw"-1' }, content: 'demo-\\"pw\\"-1' } };
+    await after(event);
+    assert.deepEqual(event.result, { output: { value: 'x [SHOP]' }, content: '[SHOP]' });
+    const failure = { status: 'error', error: new Error('page said demo-"pw"-1') };
+    await after(failure);
+    assert.equal(failure.error.message, 'page said [SHOP]');
+  } finally {
+    fs.rmSync(box, { recursive: true, force: true });
+  }
+});

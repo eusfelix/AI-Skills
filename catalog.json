@@ -697,16 +697,18 @@
     },
     {
       "id": "secrets-vault",
-      "description": "Use a stored API token or full connection details by name in scripts and scheduled jobs. One private entry holds the URL or host, port, user, password and token, outside the project. “Activate the vault”, “save this password”, “use my Home Assistant token”. „Activează seiful”, „folosește tokenul”, „salvează o parolă în seif”, „ce tokeni am salvați?” Import from .env, replace, remove, scan for leaks. For project notes use project-memory.",
-      "version": "809c36b676d30e2356a2e94e3b20bdae58bad2dab5f0471584221504a400ac1d",
+      "description": "Use a stored API token or full connection details by name in scripts and scheduled jobs. One private entry holds the URL or host, port, user, password and token, outside the project. “Activate the vault”, “save this password”, “use my Home Assistant token”. „Activează seiful”, „folosește tokenul”, „salvează o parolă în seif”, „ce tokeni am salvați?”, „loghează-te pe site cu parola din seif”. Browser login, .env import, replace, remove, leak scan. For project notes use project-memory.",
+      "version": "4abacf09b3e407a7783975d6d649d3c7403c86de793959bff642ab715b8410b0",
       "path": "skills/secrets-vault/SKILL.md",
       "files": [
         "skills/secrets-vault/SKILL.md",
         "skills/secrets-vault/examples/ha_state.py",
+        "skills/secrets-vault/references/browser.md",
         "skills/secrets-vault/references/expert-team.md",
         "skills/secrets-vault/references/home-assistant.md",
         "skills/secrets-vault/references/scheduled.md",
         "skills/secrets-vault/references/storage.md",
+        "skills/secrets-vault/scripts/opencode_browser.js",
         "skills/secrets-vault/scripts/vault.py"
       ],
       "dependencies": [

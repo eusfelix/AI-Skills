@@ -492,14 +492,16 @@
     },
     {
       "name": "secrets-vault",
-      "version": "809c36b676d30e2356a2e94e3b20bdae58bad2dab5f0471584221504a400ac1d",
+      "version": "4abacf09b3e407a7783975d6d649d3c7403c86de793959bff642ab715b8410b0",
       "files": [
         "SKILL.md",
         "examples/ha_state.py",
+        "references/browser.md",
         "references/expert-team.md",
         "references/home-assistant.md",
         "references/scheduled.md",
         "references/storage.md",
+        "scripts/opencode_browser.js",
         "scripts/vault.py"
       ]
     },

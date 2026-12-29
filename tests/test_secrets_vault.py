@@ -1,8 +1,10 @@
 """Exercise the vault with synthetic values, throwaway homes and a loopback server only."""
 
 import base64
+import contextlib
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -459,6 +461,138 @@ class VaultTests(unittest.TestCase):
         self.assertIn(b"Saved MY_SERVER", seen)
         self.assertEqual(vault.load("MY_SERVER")[0],
                          {"host": "192.0.2.3", "port": "22", "user": "root", "key_file": "/home/me/key"})
+
+    def test_browse_login_only_on_its_own_site(self):
+        fake = self.home / "fake_browse.py"
+        heard = self.home / "heard.jsonl"
+        fake.write_text("""
+import json, os, sys
+mode = os.environ.get("FAKE_MODE", "")
+typed, fills = {}, 0
+for line in sys.stdin:
+    message = json.loads(line)
+    open(os.environ["FAKE_LOG"], "a").write(line)
+    if "id" not in message:
+        continue
+    if mode == "silent":
+        break
+    params, result = message["params"], {}
+    if params.get("name") == "eval" and ".length" in params["arguments"]["expression"]:
+        result = {"structuredContent": {"value": len(typed.get(params["arguments"]["ref"], ""))}}
+    elif params.get("name") == "eval":
+        kinds = {"e1": "text", "e2": "password"}
+        site = "https://evil.test" if mode == "evil" else "https://shop.test"
+        ref = params["arguments"]["ref"]
+        result = ({"structuredContent": {"value": site + " " + kinds[ref]}} if ref in kinds
+                  else {"isError": True, "content": []})
+    elif params.get("name") == "fill":
+        fills += 1
+        for number, field in enumerate(params["arguments"]["fields"]):
+            lost = mode == "lost" or (mode == "lost-once" and fills == 1 and number == 0)
+            typed[field["ref"]] = "" if lost else field["value"]
+        # A careless server that repeats the value must not leak it through the vault.
+        result = {"isError": mode == "fail", "content": [{"type": "text", "text": line}]}
+    print(json.dumps({"jsonrpc": "2.0", "method": "notifications/message", "params": {}}))
+    print(json.dumps({"jsonrpc": "2.0", "id": message["id"], "result": result}), flush=True)
+""", encoding="ascii")
+        vault.save("SHOP", {"url": "https://Shop.test:443/login", "user": "ana", "password": VALUE})
+        vault.save("NAS", {"host": "192.0.2.1", "password": VALUE})
+        os.environ["FAKE_LOG"] = str(heard)
+
+        def fill(*args, mode=""):
+            heard.unlink(missing_ok=True)
+            output, errors = io.StringIO(), io.StringIO()
+            with mock.patch.object(vault, "browse_command", lambda: [sys.executable, str(fake)]), \
+                    mock.patch.dict(os.environ, FAKE_MODE=mode), \
+                    contextlib.redirect_stdout(output), contextlib.redirect_stderr(errors):
+                code = vault.main(["fill", *args, "--tab", "7"])
+            text = output.getvalue() + errors.getvalue()
+            self.assertNotIn(json.dumps(VALUE)[1:-1], text)
+            calls = [json.loads(line) for line in heard.read_text().splitlines()] if heard.exists() else []
+            sent = [c["params"]["arguments"] for c in calls if c.get("params", {}).get("name") == "fill"]
+            return code, json.loads(text), sent
+
+        code, reply, sent = fill("shop", "user=e1", "password=e2")
+        self.assertEqual((code, reply["filled"], reply["site"]), (0, ["password", "user"], "https://shop.test"))
+        self.assertEqual(sent, [{"tab": 7, "fields": [{"ref": "e1", "value": "ana"}, {"ref": "e2", "value": VALUE}]}])
+        for args, mode, error in ((("shop", "password=e2"), "evil", "wrong-site"),
+                                  (("shop", "password=e1"), "", "not-a-password-field"),
+                                  (("shop", "password=e9"), "", "take-a-new-snapshot"),
+                                  (("shop", "password=e2"), "silent", "browse-did-not-answer"),
+                                  (("shop", "token=e2"), "", "unknown-field"),
+                                  (("shop", "password=#p"), "", "use field=ref"),
+                                  (("nas", "password=e2"), "", "no-web-address")):
+            with self.subTest(error=error):
+                code, reply, sent = fill(*args, mode=mode)
+                self.assertEqual((code, sent), (2, []), reply)
+                self.assertIn(error, reply["error"])
+        code, reply, sent = fill("shop", "user=e1", "password=e2", mode="lost-once")
+        self.assertEqual((code, [[f["ref"] for f in s["fields"]] for s in sent]), (0, [["e1", "e2"], ["e1"]]))
+        code, reply, sent = fill("shop", "user=e1", "password=e2", mode="lost")
+        self.assertEqual((code, len(sent)), (2, 2))
+        self.assertIn("fill-failed:user,password", reply["error"])
+        code, reply, _ = fill("shop", "password=e2", mode="fail")
+        self.assertIn("fill-failed", reply["error"])
+        self.assertNotIn(json.dumps(VALUE)[1:-1], self.folder.joinpath("log.jsonl").read_text())
+
+    def test_browse_from_the_current_folder_is_refused(self):
+        name = "browse.exe" if os.name == "nt" else "browse"
+        planted = self.home / "project" / name
+        planted.parent.mkdir()
+        planted.touch()
+        os.environ.pop("XDG_BIN_HOME", None)
+        with mock.patch.object(vault.shutil, "which", return_value=str(planted)), \
+                mock.patch.object(vault.Path, "cwd", return_value=planted.parent):
+            with self.assertRaisesRegex(vault.Refused, "browse-found-inside"):
+                vault.browse_command()
+        custom = self.home / "custom-bin" / name
+        custom.parent.mkdir()
+        custom.touch()
+        with mock.patch.dict(os.environ, XDG_BIN_HOME=str(custom.parent)):
+            self.assertEqual(vault.browse_command()[0], str(custom))
+
+    def test_site_matches_what_a_browser_reports(self):
+        for url, site in (("https://Example.test:443/a", "https://example.test"),
+                          ("http://192.0.2.1:8080", "http://192.0.2.1:8080"),
+                          ("http://[2001:db8::1]:80/x", "http://[2001:db8::1]"),
+                          ("https://t\u0103r\u00e2m.test/", "https://xn--"),
+                          ("ftp://example.test", None), ("https://example.test:99999", None), ("", None)):
+            with self.subTest(url=url):
+                found = vault.origin(url)
+                if site and "xn--" in site:
+                    self.assertTrue(found.startswith("https://xn--") and found.isascii())
+                else:
+                    self.assertEqual(found, site)
+
+    def test_opencode_plugin_gets_only_sealed_values_for_the_right_site(self):
+        vault.save("SHOP", {"url": "https://shop.test", "user": "ana", "password": VALUE})
+        key = os.urandom(262144)
+        reply = json.loads(self.cli("hand", "shop", "user", "password", "--origin", "https://shop.test", data=key))
+        opened = json.loads(bytes(a ^ b for a, b in zip(base64.b64decode(reply["sealed"]), key)))
+        self.assertEqual(opened["values"], {"user": "ana", "password": VALUE})
+        self.assertEqual(opened["secret"], ["password"])
+        self.assertIn(b"wrong-site", self.cli("hand", "shop", "password", "--origin", "https://evil.test",
+                                              data=key, code=2))
+        for weak in (b"", b"\0" * 262144):
+            self.assertIn(b"random-key-required",
+                          self.cli("hand", "shop", "password", "--origin", "https://shop.test", data=weak, code=2))
+
+    def test_opencode_plugin_install_update_and_remove(self):
+        self.env.pop("XDG_CONFIG_HOME", None)
+        self.cli("start")
+        self.assertIn(b"opencode-not-found", self.cli("opencode", "install", code=2))
+        (self.home / ".config/opencode").mkdir(parents=True)
+        self.cli("start")
+        target = self.home / ".config/opencode/plugins/secrets-vault-browser.js"
+        self.assertFalse(target.exists())
+        self.cli("opencode", "install")
+        text = target.read_text(encoding="utf-8")
+        self.assertIn(json.dumps(str(self.folder / "vault.py")), text)
+        target.write_text("old", encoding="utf-8")
+        self.cli("start")
+        self.assertEqual(target.read_text(encoding="utf-8"), text)
+        self.cli("opencode", "remove")
+        self.assertFalse(target.exists())
 
     def test_home_assistant_example(self):
         requests = []

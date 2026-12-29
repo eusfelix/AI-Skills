@@ -197,3 +197,5 @@ en	secrets-vault	Activate the vault for tokens and passwords.
 ro	secrets-vault	Salvează în seif hostul, portul, utilizatorul și parola de la server.
 ro	secrets-vault	Mută parola din seif, o vreau globală, nu doar pentru proiectul ăsta.
 en	secrets-vault	Make the stored token available only for this project in the vault.
+ro	secrets-vault	Loghează-te pe site cu parola din seif.
+en	secrets-vault	Fill the browser login with the password stored in the vault.

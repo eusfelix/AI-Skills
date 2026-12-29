@@ -50,7 +50,7 @@ Start with the skill for the job. Add one of these helpers when you need its par
 | [anti-hallucination](skills/anti-hallucination/SKILL.md) | Identify unsupported claims, invented flags or missing evidence in a draft |
 | [task-planning](skills/task-planning/SKILL.md) | Order dependent steps and [check a plan offline](skills/task-planning/references/checker.md) |
 | [project-memory](skills/project-memory/SKILL.md) | [Remember project decisions by folder](#private-project-memory) across agents and sessions, outside Git |
-| [secrets-vault](skills/secrets-vault/SKILL.md) | Use tokens, passwords and full connection details [by name, outside the project](#private-secrets-vault), including in scheduled jobs |
+| [secrets-vault](skills/secrets-vault/SKILL.md) | Use tokens, passwords and full connection details [by name, outside the project](#private-secrets-vault), including in scheduled jobs and browser logins |
 | [context-management](skills/context-management/SKILL.md) | Resume interrupted work with a compact handoff and current constraints |
 | [skill-orchestrator](skills/skill-orchestrator/SKILL.md) | Choose a primary skill and only the companions needed for a mixed request |
 | [root-cause-analysis](skills/root-cause-analysis/SKILL.md) | Explain recurring incidents and test prevention measures after recovery |
@@ -190,6 +190,13 @@ Or say “Activate the vault. I want you to read a Home Assistant sensor.” The
 
 **Global or per project.** The agent guesses where an entry belongs, tells you and asks. Your Home Assistant is usually global. A customer's server or database stays with its project. Say “fă-l global” or “make it only for this project” and it moves, without typing the secret again. This prevents mix-ups and is no barrier against a hostile program.
 
+**Sign in with a browser.** Say “log in to the shop with the password from the vault” or „loghează-te pe site cu parola din seif”. The vault types the password into the page and the agent gets only a confirmation. It works in two browsers:
+
+- the one inside the OpenCode desktop app, through a small plugin that the agent installs on first use
+- your own browser connected with [OpenCode Browse](https://opencode.ai/product/browse), its MCP server and extension
+
+It fills a password only on the site saved in the entry and only into a password field, so a fake login page gets nothing. Codes sent by SMS or an app stay with you. See [browser sign-in](skills/secrets-vault/references/browser.md).
+
 **Scheduled jobs.** The job contains only the entry's name, so you can replace a token without editing the job. It must run under the account that saved the secret. If the secret is missing, the job fails at once instead of waiting for an answer. See [scheduled jobs](skills/secrets-vault/references/scheduled.md).
 
 **Protection.** Secrets are encrypted for your account on Windows and with the host key for root on Linux with systemd 250+. **On macOS and for other Linux users they are unencrypted, with owner-only permissions.** Addresses and user names stay readable, also for the agent. The vault prevents accidental exposure. It cannot stop a hostile program running under your account, and masking misses a secret that a program has transformed. Requires Python 3.9+. See [storage and limits](skills/secrets-vault/references/storage.md).
@@ -217,7 +224,7 @@ before any rollback that might affect new orders. Do not connect or write.
 
 For product-specific work, the skills link to vendor documentation and ask the agent to check the installed version and effective configuration. For an offline review, supply redacted examples and specify that no systems may be contacted.
 
-**Compare smaller models** · Try the [blind Romanian trials](evaluation/scenarios.md#blind-romanian-trials) with 115 synthetic tasks, at least two per skill. Export prompts separately from the answer key and compare the same model with optional routing on and off.
+**Compare smaller models** · Try the [blind Romanian trials](evaluation/scenarios.md#blind-romanian-trials) with 117 synthetic tasks, at least two per skill. Export prompts separately from the answer key and compare the same model with optional routing on and off.
 
 **Worked examples** · [Plan a Proxmox evacuation](skills/proxmox/references/advanced.md) · [Spot a misleading benchmark](skills/performance-engineering/references/advanced.md) · [Test a mixed-version rollback](skills/software-engineering/references/advanced.md)
 

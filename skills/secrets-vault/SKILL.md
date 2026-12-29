@@ -1,6 +1,6 @@
 ---
 name: secrets-vault
-description: "Use a stored API token or full connection details by name in scripts and scheduled jobs. One private entry holds the URL or host, port, user, password and token, outside the project. “Activate the vault”, “save this password”, “use my Home Assistant token”. „Activează seiful”, „folosește tokenul”, „salvează o parolă în seif”, „ce tokeni am salvați?” Import from .env, replace, remove, scan for leaks. For project notes use project-memory."
+description: "Use a stored API token or full connection details by name in scripts and scheduled jobs. One private entry holds the URL or host, port, user, password and token, outside the project. “Activate the vault”, “save this password”, “use my Home Assistant token”. „Activează seiful”, „folosește tokenul”, „salvează o parolă în seif”, „ce tokeni am salvați?”, „loghează-te pe site cu parola din seif”. Browser login, .env import, replace, remove, leak scan. For project notes use project-memory."
 ---
 
 # Secrets vault
@@ -40,6 +40,7 @@ python -I -B "VAULT" prepare shop --project "ROOT" --fields url+client_id+client
 | `ssh`, `ssh-key` | host, port, user and a password, or a key file with optional passphrase |
 | `database` | host, port, database, user, password |
 | `mail` | host, port, user, password |
+| `website` | url of the login page, user, password. For signing in with a browser |
 
 For anything else use `--fields` with plus signs, `port=22` for a default and `name:optional`. A field with an unfamiliar name is always treated as secret. Name a webhook address `webhook_url`, because its path often contains a key.
 
@@ -112,6 +113,17 @@ Work from the project folder. The vault then looks for the project's own entry f
 Change an address with `update NAME --set host=192.0.2.11`, only on the user's request, because the secret will be sent there. Replace a secret through the same routes as a new one. The add command keeps any field the user leaves unchanged. Save and import need `--replace`. Run `remove NAME` only on request and remind the user to revoke the token at the service. `log` shows recent use by name, program and exit code.
 
 Use `safe-mode` for consequential actions. Storing a token does not approve writes with it. Follow the [expert-team contract](references/expert-team.md) for significant changes and give reviewers names only.
+
+## Sign in on a website
+
+Never type a stored password with a browser tool yourself. The vault fills it, only on the site saved in the entry's `url` and only into a password field. Take a snapshot, then name the refs:
+
+| Browser | Fill with |
+| --- | --- |
+| Inside the OpenCode desktop app, `tools.browser` | `tools.vault.fill({ tabID, name: "shop", fields: { user: "e3", password: "e4" } })` |
+| OpenCode Browse, the MCP server with an extension | `python -I -B "VAULT" fill shop --tab TAB user=e3 password=e4` |
+
+If `tools.vault` is missing, run `python -I -B "VAULT" opencode install` once and tell the user in one line that it adds a small OpenCode plugin. Then click the sign-in button yourself. Read [browser sign-in](references/browser.md) before the first use, for other browsers and for errors such as `wrong-site`.
 
 ## Scheduled jobs
 

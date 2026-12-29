@@ -1,6 +1,6 @@
 """Local secret vault. Saves a connection once, then hands it to child processes by name.
 
-No command prints a secret field or opens a window. Only add waits for a person, who
+No command prints a readable secret field or opens a window. Only add waits for a person, who
 runs it in their own terminal. The file is not named secrets.py because that would shadow
 the standard library module of the same name.
 """
@@ -22,7 +22,7 @@ import sys
 import tempfile
 import threading
 import time
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 
 NAME = re.compile(r"[A-Z][A-Z0-9_]{1,63}")
@@ -45,6 +45,7 @@ TYPES = {
     "ssh-key": "host+port=22+user+key_file+passphrase:optional",
     "database": "host+port+database+user+password",
     "mail": "host+port=587+user+password",
+    "website": "url+user+password",
 }
 MIN_LENGTH, MAX_LENGTH, MAX_FIELDS = 4, 4096, 16
 MAX_SCAN, MAX_LOG = 5 * 1024**2, 1024**2
@@ -52,6 +53,8 @@ WARN_DAYS = 30
 SYSTEMD = "/usr/bin/systemd-creds"
 WINDOWS = os.name == "nt"
 RUN_FAILED = 125  # The wrapper failed. Every other code belongs to the child.
+PLUGIN = "opencode_browser.js"
+BROWSE_SECONDS = 60
 
 
 # Text for the person running add. Replies for agents stay in JSON with fixed codes.
@@ -705,6 +708,11 @@ def start(args):
     stable, source = folder / "vault.py", Path(__file__).resolve()
     if source != stable and (info(stable) is None or stable.read_bytes() != source.read_bytes()):
         replace_file(stable, source.read_bytes())
+    plugin = source.with_name(PLUGIN)
+    if source != stable and info(plugin):
+        replace_file(folder / PLUGIN, plugin.read_bytes())
+    if info(plugin_target()) is not None:
+        write_plugin()  # Keep an installed plugin in step with this version.
     windowless = Path(sys.executable).with_name("pythonw.exe")
     scheduler = windowless if WINDOWS and windowless.exists() else sys.executable
     return {"ready": True, "scheduler_python": str(scheduler), "language": language(),
@@ -775,6 +783,195 @@ def import_file(args):
     for name, fields in chosen.items():
         save(name, fields, places[name])
     return {"imported": [describe(name, scope) for name, scope in places.items()], "source": "unchanged"}
+
+
+def origin(url):
+    """Return the site part of an address the way a browser writes location.origin."""
+    try:
+        parts = urlsplit(url)
+        host, port = (parts.hostname or "").rstrip("."), parts.port
+        host = host if host.isascii() else host.encode("idna").decode("ascii")
+    except ValueError:
+        return None
+    if parts.scheme not in ("http", "https") or not host:
+        return None
+    host = f"[{host}]" if ":" in host else host
+    default = {"http": 80, "https": 443}[parts.scheme]
+    return f"{parts.scheme}://{host}" + (f":{port}" if port and port != default else "")
+
+
+def login_fields(name, project, wanted):
+    """Return the site an entry may be typed into and the requested values."""
+    name = canonical(name)
+    scope = find(name, project)
+    fields = load(name, scope)[0]
+    site = origin(fields.get("url", ""))
+    require(site, f"no-web-address:{name}")
+    require(wanted and wanted <= fields.keys(), f"unknown-field:{name}")
+    return name, scope, site, {field: fields[field] for field in wanted}
+
+
+def field_refs(items):
+    """Read user=e1 password=e2, where each ref comes from a browser snapshot."""
+    refs = {}
+    for item in items:
+        field, separator, ref = item.partition("=")
+        require(separator and FIELD.fullmatch(field) and field not in refs
+                and re.fullmatch(r"[a-z]{0,2}[0-9]{0,4}[a-z][0-9]{1,8}", ref), "use field=ref from a snapshot")
+        refs[field] = ref
+    return refs
+
+
+def browse_command():
+    """Find OpenCode Browse. A copy in the current project must never receive a password."""
+    file = "browse.exe" if WINDOWS else "browse"
+    # The installer on macOS and Linux honors XDG_BIN_HOME. Jobs may lack both folders in PATH.
+    folders = [Path(os.environ["XDG_BIN_HOME"])] if os.environ.get("XDG_BIN_HOME") else []
+    for folder in (*folders, Path.home() / ".local" / "bin"):
+        if folder.is_absolute() and (folder / file).is_file():
+            return [str(folder / file), "mcp", "--tools", "plain"]
+    found = shutil.which("browse")
+    require(found, "browse-not-installed")
+    # samefile, because macOS and Windows accept the same folder in another letter case.
+    require(not any(os.path.samefile(parent, Path.cwd()) for parent in Path(found).resolve().parents),
+            "browse-found-inside-this-folder")
+    return [found, "mcp", "--tools", "plain"]
+
+
+class Browse:
+    """Minimal MCP client. Values travel through a private pipe, not the command line."""
+
+    def __init__(self):
+        self.child = subprocess.Popen(browse_command(), stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                                      stderr=subprocess.DEVNULL,
+                                      creationflags=subprocess.CREATE_NO_WINDOW if WINDOWS else 0)
+        self.count = 0
+        self.timer = threading.Timer(BROWSE_SECONDS, self.child.kill)
+        self.timer.daemon = True
+        self.timer.start()
+
+    def __enter__(self):
+        try:
+            self.request("initialize", {"protocolVersion": "2025-06-18", "capabilities": {},
+                                        "clientInfo": {"name": "secrets-vault", "version": "1"}})
+            self.send({"method": "notifications/initialized"})
+        except BaseException:
+            self.__exit__()
+            raise
+        return self
+
+    def __exit__(self, *_):
+        self.timer.cancel()
+        for close in (self.child.stdin.close, self.child.kill, self.child.wait, self.child.stdout.close):
+            try:
+                close()
+            except OSError:
+                pass
+
+    def send(self, message):
+        self.child.stdin.write(json.dumps({"jsonrpc": "2.0", **message}).encode("ascii") + b"\n")
+        self.child.stdin.flush()
+
+    def request(self, method, params):
+        self.count += 1
+        try:
+            self.send({"id": self.count, "method": method, "params": params})
+            for line in self.child.stdout:
+                reply = json.loads(line)
+                if reply.get("id") == self.count and "method" not in reply:
+                    require("result" in reply, "browse-refused")
+                    return reply["result"]
+        except (OSError, ValueError, AttributeError):
+            pass
+        raise Refused("browse-did-not-answer")
+
+    def tool(self, name, arguments):
+        return self.request("tools/call", {"name": name, "arguments": arguments})
+
+
+def filled_in(browser, tab, ref, field, value):
+    """Compare lengths only, so the value never comes back. A page may reformat a visible field."""
+    seen = browser.tool("eval", {"tab": tab, "ref": ref, "expression": "(el) => (el.value || '').length"})
+    length = (seen.get("structuredContent") or {}).get("value")
+    if seen.get("isError") or type(length) not in (int, float):
+        return False
+    return length > 0 if field in VISIBLE else length == len(value.encode("utf-16-le")) // 2
+
+
+def fill(args):
+    """Type an entry into a login page open in OpenCode Browse, only on the site it belongs to."""
+    refs = field_refs(args.fields)
+    name, scope, site, values = login_fields(args.name, args.project, refs.keys())
+    tab = int(args.tab) if args.tab.isdigit() else args.tab
+    with Browse() as browser:
+        for field, ref in refs.items():
+            # This runs in the element's own frame, in a world the page cannot reach.
+            seen = browser.tool("eval", {"tab": tab, "ref": ref, "expression":
+                                         "(el) => location.origin + ' ' + (el.type || '')"})
+            answer = (seen.get("structuredContent") or {}).get("value")
+            require(not seen.get("isError") and type(answer) is str, "take-a-new-snapshot")
+            page, _, kind = answer.partition(" ")
+            require(page == site, f"wrong-site:{name} belongs to {site}")
+            require(field in VISIBLE or kind == "password", f"not-a-password-field:{field}")
+        # Refs die with their page, so a navigation after the check cannot receive the values.
+        # Browse can report success for a field that stayed empty, so look and try once more.
+        missing = list(refs)
+        for _ in range(2):
+            done = browser.tool("fill", {"tab": tab, "fields": [{"ref": refs[field], "value": values[field]}
+                                                                for field in missing]})
+            if done.get("isError"):
+                break
+            missing = [field for field in refs if not filled_in(browser, tab, refs[field], field, values[field])]
+            if not missing:
+                break
+    note("fill", [name], site=site, ok=not missing, **log_scope(scope))
+    require(not missing, f"fill-failed:{','.join(missing)}. Take a new snapshot")
+    return {"filled": sorted(refs), "name": name, "site": site}
+
+
+def hand(args):
+    """Give the OpenCode plugin values it can read and an accidental call cannot.
+
+    The caller sends random bytes on standard input and gets the values combined with them, so
+    nothing readable is printed. This prevents accidents. It is no barrier against a hostile program.
+    """
+    key = sys.stdin.buffer.read(2 * MAX_LENGTH * 4 * MAX_FIELDS)
+    name, scope, site, values = login_fields(args.name, args.project, set(args.fields))
+    require(args.origin == site, f"wrong-site:{name} belongs to {site}")
+    raw = json.dumps({"values": values, "masks": list(secrets_in(name, values).values()),
+                      "secret": sorted(values.keys() - VISIBLE)}).encode("ascii")
+    require(len(key) >= len(raw) and len(set(key[:64])) > 16, "random-key-required")
+    note("fill", [name], site=site, **log_scope(scope))
+    return {"name": name, "site": site,
+            "sealed": base64.b64encode(bytes(a ^ b for a, b in zip(raw, key))).decode("ascii")}
+
+
+def plugin_target():
+    config = os.environ.get("XDG_CONFIG_HOME")
+    base = Path(config) if config else Path.home() / ".config"
+    return base / "opencode" / "plugins" / "secrets-vault-browser.js"
+
+
+def write_plugin():
+    source = store() / PLUGIN
+    require(info(source) is not None, "run-start-from-the-skill-first")
+    settings = json.dumps({"python": sys.executable, "vault": str(store() / "vault.py")})
+    text = read_text(source).replace("const SETTINGS = null", f"const SETTINGS = {settings}", 1)
+    target = plugin_target()
+    if info(target) is None or read_text(target) != text:
+        target.parent.mkdir(parents=True, exist_ok=True)
+        replace_file(target, text.encode("utf-8"))
+    return target
+
+
+def opencode(args):
+    """Add or remove the plugin that lets OpenCode's own browser use the vault."""
+    if args.action == "remove":
+        plugin_target().unlink(missing_ok=True)
+        return {"removed": str(plugin_target())}
+    require(plugin_target().parent.parent.is_dir(), "opencode-not-found")
+    return {"installed": str(write_plugin()), "tool": "tools.vault.fill",
+            "next": "if the tool is missing, ask the user to restart OpenCode once"}
 
 
 def names_in(scope, kind="secret"):
@@ -1039,13 +1236,23 @@ def main(argv):
         target = commands.choices[name].add_mutually_exclusive_group()
         target.add_argument("--global", dest="everywhere", action="store_true", help="usable in all projects")
         target.add_argument("--project", metavar="FOLDER", help="usable only in this project")
-    for name in ("add", "update", "remove", "list"):
+    entry = commands.add_parser("fill", help="type an entry into a login page in OpenCode Browse")
+    entry.add_argument("name")
+    entry.add_argument("fields", nargs="+", metavar="FIELD=REF", help="for example user=e1 password=e2")
+    entry.add_argument("--tab", required=True)
+    entry = commands.add_parser("hand", help="used by the OpenCode plugin")
+    entry.add_argument("name")
+    entry.add_argument("fields", nargs="+")
+    entry.add_argument("--origin", required=True)
+    entry = commands.add_parser("opencode", help="let the browser inside OpenCode use the vault")
+    entry.add_argument("action", choices=("install", "remove"))
+    for name in ("add", "update", "remove", "list", "fill", "hand"):
         commands.choices[name].add_argument("--project", metavar="FOLDER")
     commands.choices["list"].add_argument("--all", action="store_true", help="include other projects")
     args = parser.parse_args(argv)
     action = {"start": start, "add": add, "prepare": prepare, "update": update, "move": move, "save": save_secret,
               "import": import_file, "list": list_secrets, "remove": remove,
-              "scan": scan, "log": show_log}[args.command]
+              "scan": scan, "log": show_log, "fill": fill, "hand": hand, "opencode": opencode}[args.command]
     code = 0
     if args.command == "add":
         for stream in (sys.stdout, sys.stderr):
